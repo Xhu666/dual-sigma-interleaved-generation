@@ -1,0 +1,201 @@
+{
+  "validation": "short-validation.jsonl",
+  "epoch": 41,
+  "device": "cuda",
+  "teacher_forced": {
+    "targets": 97273,
+    "joint_nll": -4.851313591003418,
+    "type_correct": 97273,
+    "symbol": {
+      "correct": 36373,
+      "targets": 36959
+    },
+    "scalar": {
+      "correct": 37657,
+      "targets": 37657
+    },
+    "point": {
+      "correct": 22657,
+      "targets": 22657
+    },
+    "scalar_mae": {
+      "count": 37657,
+      "mean": 0.555431067943573
+    },
+    "point_mean_distance": {
+      "count": 22657,
+      "mean": 0.03497438505291939
+    },
+    "return_scalar_mae": {
+      "count": 5000,
+      "mean": 0.0016139587387442589
+    },
+    "return_point_distance": {
+      "count": 5000,
+      "mean": 0.01048493292182684
+    },
+    "reflect_point_distance": {
+      "count": 9462,
+      "mean": 0.07490166276693344
+    },
+    "by_symbol": {
+      "REFLECT": {
+        "correct": 9397,
+        "targets": 9462
+      },
+      "EXPAND": {
+        "correct": 1562,
+        "targets": 1588
+      },
+      "CONTRACT_OUT": {
+        "correct": 1253,
+        "targets": 1441
+      },
+      "CONTRACT_IN": {
+        "correct": 4940,
+        "targets": 5006
+      },
+      "SHRINK": {
+        "correct": 67,
+        "targets": 80
+      },
+      "ACCEPT_REFLECT": {
+        "correct": 2586,
+        "targets": 2701
+      },
+      "ACCEPT_EXPAND": {
+        "correct": 311,
+        "targets": 314
+      },
+      "ACCEPT_CONTRACT": {
+        "correct": 6357,
+        "targets": 6367
+      },
+      "RETURN": {
+        "correct": 4900,
+        "targets": 5000
+      },
+      "<EOS>": {
+        "correct": 5000,
+        "targets": 5000
+      }
+    },
+    "next_decision_after": {
+      "REFLECT": {
+        "correct": 9072,
+        "targets": 9462
+      },
+      "EXPAND": {
+        "correct": 1580,
+        "targets": 1588
+      },
+      "CONTRACT_OUT": {
+        "correct": 1434,
+        "targets": 1441
+      },
+      "CONTRACT_IN": {
+        "correct": 4990,
+        "targets": 5006
+      }
+    }
+  },
+  "max_positions": 128,
+  "free": {
+    "seconds": 17.450776799999403,
+    "samples": 5000,
+    "tolerance": 0.1,
+    "parseable": 4999,
+    "eos": 5000,
+    "matched": 3891,
+    "legal": 2744,
+    "joint": 2718,
+    "converged": 476,
+    "replay_pass": 2839,
+    "mean_updates": 1.9004,
+    "reference_mean_updates": 1.8924,
+    "first_layout_errors": {
+      "CONTRACT_OUT -> EXPAND": 19,
+      "CONTRACT_OUT -> CONTRACT_IN": 87,
+      "CONTRACT_IN -> EXPAND": 92,
+      "ACCEPT_REFLECT -> ACCEPT_EXPAND": 27,
+      "ACCEPT_REFLECT -> EXPAND": 114,
+      "CONTRACT_IN -> ACCEPT_REFLECT": 158,
+      "ACCEPT_REFLECT -> CONTRACT_OUT": 83,
+      "CONTRACT_IN -> CONTRACT_OUT": 118,
+      "EXPAND -> ACCEPT_REFLECT": 64,
+      "RETURN -> REFLECT": 99,
+      "ACCEPT_REFLECT -> CONTRACT_IN": 15,
+      "CONTRACT_OUT -> ACCEPT_REFLECT": 110,
+      "REFLECT -> RETURN": 65,
+      "ACCEPT_EXPAND -> ACCEPT_REFLECT": 13,
+      "ACCEPT_CONTRACT -> SHRINK": 9,
+      "EXPAND -> CONTRACT_OUT": 7,
+      "SHRINK -> ACCEPT_CONTRACT": 15,
+      "EXPAND -> CONTRACT_IN": 14
+    },
+    "first_replay_error_positions": {
+      "20": 100,
+      "13": 475,
+      "17": 87,
+      "12": 458,
+      "14": 113,
+      "19": 362,
+      "26": 131,
+      "9": 10,
+      "28": 35,
+      "11": 95,
+      "8": 9,
+      "25": 35,
+      "21": 70,
+      "23": 54,
+      "16": 33,
+      "18": 38,
+      "22": 7,
+      "24": 19,
+      "27": 12,
+      "10": 5,
+      "33": 10,
+      "34": 1,
+      "31": 1,
+      "30": 1
+    },
+    "point_error": {
+      "count": 4999,
+      "mean": 0.07903175447221503,
+      "median": 0.005593156820655428,
+      "p90": 0.27330411188060494
+    },
+    "value_error": {
+      "count": 4999,
+      "mean": 0.039522953659998666,
+      "median": 0.00424185342830527,
+      "p90": 0.09170221170610526
+    },
+    "self_error": {
+      "count": 4999,
+      "mean": 0.0014665119743092515,
+      "median": 0.0007468611706616425,
+      "p90": 0.0029254907217394002
+    },
+    "thresholds": {
+      "1.0": {
+        "point": 4963,
+        "value": 4983,
+        "both": 4949,
+        "matched_point": 3889
+      },
+      "0.1": {
+        "point": 4086,
+        "value": 4535,
+        "both": 4029,
+        "matched_point": 3639
+      },
+      "0.01": {
+        "point": 3032,
+        "value": 3256,
+        "both": 2775,
+        "matched_point": 2741
+      }
+    }
+  }
+}

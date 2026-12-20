@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="748">
+<rect width="100%" height="100%" fill="white"/>
+<text x="48.0" y="60.0" font-size="36" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="700">整链成功率离拟合上限还有多远？</text>
+<text x="50.0" y="103.0" font-size="22" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="400">原验证集 5,000 题   ·   双对数坐标   ·   纵轴为拟合上限 68.23% 减去整链成功率</text>
+<text x="1308.0" y="59.0" font-size="25" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="700">斜率 −0.593</text>
+<text x="49.0" y="159.0" font-size="20" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="400">差距（百分点）</text>
+<text x="1308.0" y="159.0" font-size="20" fill="#B44A1D" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">虚线表示 10M 外推</text>
+<line x1="139" y1="182.0" x2="1195" y2="182.0" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="113.0" y="189.0" font-size="21" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">32</text>
+<line x1="139" y1="272.0" x2="1195" y2="272.0" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="113.0" y="279.0" font-size="21" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">16</text>
+<line x1="139" y1="362.0" x2="1195" y2="362.0" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="113.0" y="369.0" font-size="21" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">8</text>
+<line x1="139" y1="452.0" x2="1195" y2="452.0" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="113.0" y="459.0" font-size="21" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">4</text>
+<line x1="139" y1="542.0" x2="1195" y2="542.0" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="113.0" y="549.0" font-size="21" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">2</text>
+<line x1="139.0" y1="182" x2="139.0" y2="542" stroke="#CCDCE5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="139.0" y="584.0" font-size="23" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" text-anchor="middle" font-weight="600">333K</text>
+<line x1="479.4469554720586" y1="182" x2="479.4469554720586" y2="542" stroke="#CCDCE5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="479.4" y="584.0" font-size="23" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" text-anchor="middle" font-weight="600">1M</text>
+<line x1="836.8638938657914" y1="182" x2="836.8638938657914" y2="542" stroke="#CCDCE5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="836.9" y="584.0" font-size="23" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" text-anchor="middle" font-weight="600">3.16M</text>
+<line x1="1195.0" y1="182" x2="1195.0" y2="542" stroke="#CCDCE5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="1195.0" y="584.0" font-size="23" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="middle" font-weight="600">10M</text>
+<text x="1312.0" y="584.0" font-size="19" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="end" font-weight="400">参数量</text>
+<line x1="139.0" y1="206.1541148276528" x2="836.8638938657914" y2="379.1886503987156" stroke="#006F68" stroke-width="4.5" stroke-dasharray="none"/>
+<line x1="836.8638938657914" y1="379.1886503987156" x2="1195.0" y2="467.98807868390946" stroke="#B44A1D" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="139.0" cy="206.1541148276528" r="10" fill="#006F68" stroke="white" stroke-width="4"/>
+<text x="163.0" y="194.2" font-size="26" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="700">26.57</text>
+<circle cx="479.4469554720586" cy="290.56753891292146" r="10" fill="#006F68" stroke="white" stroke-width="4"/>
+<text x="503.4" y="278.6" font-size="26" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="700">13.87</text>
+<circle cx="836.8638938657914" cy="379.1886503987156" r="10" fill="#006F68" stroke="white" stroke-width="4"/>
+<text x="860.9" y="367.2" font-size="26" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="700">7.01</text>
+<circle cx="1195.0" cy="467.98807868390946" r="10" fill="white" stroke="#B44A1D" stroke-width="4"/>
+<text x="1219.0" y="456.0" font-size="26" fill="#B44A1D" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="700">3.54</text>
+<line x1="50" y1="620" x2="1310" y2="620" stroke="#D9E4E9" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="50.0" y="662.0" font-size="22" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="600">这三个规模中，参数量每增至约 3 倍，整链成功率与拟合上限的差距就缩小约一半。</text>
+<text x="50.0" y="707.0" font-size="20" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" text-anchor="start" font-weight="400">上限、系数和指数由同三个观测点拟合得到。三点共线不能独立验证幂律，也不能证明模型的性能上限。</text>
+</svg>

@@ -1,0 +1,196 @@
+{
+  "validation": "/Users/xhu/Desktop/\u8bfe\u7a0b/\u9ad8\u6027\u80fd\u8ba1\u7b97\u4e0e\u4eba\u5de5\u667a\u80fd\u5e94\u7528/final-program/outputs/nelder-mead-short-scaling-probe/short-validation.jsonl",
+  "checkpoint": "/Users/xhu/Desktop/\u8bfe\u7a0b/\u9ad8\u6027\u80fd\u8ba1\u7b97\u4e0e\u4eba\u5de5\u667a\u80fd\u5e94\u7528/final-program/outputs/nelder-mead-split-sigma-333k/split/last.pt",
+  "epoch": 3,
+  "teacher_forced": {
+    "targets": 97273,
+    "joint_nll": -2.1443097591400146,
+    "type_correct": 97263,
+    "symbol": {
+      "correct": 33183,
+      "targets": 36959
+    },
+    "scalar": {
+      "correct": 37650,
+      "targets": 37657
+    },
+    "point": {
+      "correct": 22655,
+      "targets": 22657
+    },
+    "scalar_mae": {
+      "count": 37657,
+      "mean": 0.7926309704780579
+    },
+    "point_mean_distance": {
+      "count": 22657,
+      "mean": 0.27882999181747437
+    },
+    "return_scalar_mae": {
+      "count": 5000,
+      "mean": 0.02370845153927803
+    },
+    "return_point_distance": {
+      "count": 5000,
+      "mean": 0.2444736361503601
+    },
+    "reflect_point_distance": {
+      "count": 9462,
+      "mean": 0.496676504611969
+    },
+    "by_symbol": {
+      "REFLECT": {
+        "correct": 7746,
+        "targets": 9462
+      },
+      "EXPAND": {
+        "correct": 1392,
+        "targets": 1588
+      },
+      "CONTRACT_OUT": {
+        "correct": 951,
+        "targets": 1441
+      },
+      "CONTRACT_IN": {
+        "correct": 4784,
+        "targets": 5006
+      },
+      "SHRINK": {
+        "correct": 23,
+        "targets": 80
+      },
+      "ACCEPT_REFLECT": {
+        "correct": 2171,
+        "targets": 2701
+      },
+      "ACCEPT_EXPAND": {
+        "correct": 289,
+        "targets": 314
+      },
+      "ACCEPT_CONTRACT": {
+        "correct": 6350,
+        "targets": 6367
+      },
+      "RETURN": {
+        "correct": 4477,
+        "targets": 5000
+      },
+      "<EOS>": {
+        "correct": 5000,
+        "targets": 5000
+      }
+    },
+    "next_decision_after": {
+      "REFLECT": {
+        "correct": 8056,
+        "targets": 9462
+      },
+      "EXPAND": {
+        "correct": 1531,
+        "targets": 1588
+      },
+      "CONTRACT_OUT": {
+        "correct": 1420,
+        "targets": 1441
+      },
+      "CONTRACT_IN": {
+        "correct": 4953,
+        "targets": 5006
+      }
+    }
+  },
+  "max_positions": 128,
+  "device": "mps",
+  "free": {
+    "seconds": 4.593954666001082,
+    "samples": 5000,
+    "tolerance": 0.1,
+    "parseable": 4992,
+    "eos": 5000,
+    "matched": 1174,
+    "legal": 13,
+    "joint": 11,
+    "converged": 539,
+    "replay_pass": 18,
+    "mean_updates": 1.6142,
+    "reference_mean_updates": 1.8924,
+    "first_layout_errors": {
+      "CONTRACT_IN -> ACCEPT_REFLECT": 447,
+      "REFLECT -> RETURN": 630,
+      "CONTRACT_IN -> EXPAND": 568,
+      "RETURN -> REFLECT": 304,
+      "ACCEPT_EXPAND -> ACCEPT_REFLECT": 73,
+      "CONTRACT_OUT -> CONTRACT_IN": 125,
+      "CONTRACT_IN -> CONTRACT_OUT": 346,
+      "ACCEPT_REFLECT -> EXPAND": 401,
+      "ACCEPT_REFLECT -> ACCEPT_EXPAND": 129,
+      "EXPAND -> ACCEPT_REFLECT": 211,
+      "CONTRACT_OUT -> EXPAND": 141,
+      "SHRINK -> ACCEPT_CONTRACT": 29,
+      "ACCEPT_REFLECT -> CONTRACT_OUT": 120,
+      "EXPAND -> CONTRACT_IN": 16,
+      "CONTRACT_OUT -> ACCEPT_REFLECT": 231,
+      "scalar -> RETURN": 1,
+      "ACCEPT_REFLECT -> CONTRACT_IN": 19,
+      "EXPAND -> CONTRACT_OUT": 27,
+      "ACCEPT_CONTRACT -> SHRINK": 7,
+      "scalar -> REFLECT": 1
+    },
+    "first_replay_error_positions": {
+      "12": 2455,
+      "10": 408,
+      "11": 131,
+      "14": 82,
+      "19": 253,
+      "9": 594,
+      "8": 727,
+      "13": 158,
+      "16": 83,
+      "23": 1,
+      "20": 2,
+      "18": 40,
+      "21": 1,
+      "15": 41,
+      "17": 5,
+      "22": 1
+    },
+    "point_error": {
+      "count": 4992,
+      "mean": 0.34951029151453056,
+      "median": 0.2904036023799621,
+      "p90": 0.6668062660911699
+    },
+    "value_error": {
+      "count": 4992,
+      "mean": 0.20905359460151485,
+      "median": 0.10434845510912943,
+      "p90": 0.5067006572726895
+    },
+    "self_error": {
+      "count": 4992,
+      "mean": 0.01938426959044385,
+      "median": 0.011827505792112392,
+      "p90": 0.042164975913169866
+    },
+    "thresholds": {
+      "1.0": {
+        "point": 4871,
+        "value": 4873,
+        "both": 4771,
+        "matched_point": 1170
+      },
+      "0.1": {
+        "point": 446,
+        "value": 2430,
+        "both": 399,
+        "matched_point": 106
+      },
+      "0.01": {
+        "point": 6,
+        "value": 359,
+        "both": 4,
+        "matched_point": 1
+      }
+    }
+  }
+}

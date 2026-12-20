@@ -1,0 +1,58 @@
+<svg width="1460" height="824" viewBox="0 0 1460 824" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" fill="white"/>
+<text x="52.0" y="64.0" text-anchor="start" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" font-size="39" font-weight="700">验证损失随模型规模的变化</text>
+<text x="53.0" y="104.0" text-anchor="start" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="21" font-weight="400">原验证集 5,000 题   ·   给定真实前缀，按 97,273 个目标对象计算平均联合 NLL，越低越好</text>
+<text x="1406.0" y="61.0" text-anchor="end" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" font-size="23" font-weight="600">双 σ   /   Nelder–Mead</text>
+<text x="1406.0" y="103.0" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">迭代预算 1–3 轮</text>
+<polyline points="56.00,149.00 113.00,149.00" fill="none" stroke="#006F68" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84.0" cy="149.0" r="6.5" fill="#006F68" stroke="white" stroke-width="3.5"/>
+<text x="130.0" y="156.0" text-anchor="start" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="600">实测点及饱和幂律拟合</text>
+<polyline points="485.00,149.00 542.00,149.00" fill="none" stroke="#B44A1D" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+<circle cx="513.0" cy="149.0" r="6.5" fill="white" stroke="#B44A1D" stroke-width="3.5"/>
+<text x="559.0" y="156.0" text-anchor="start" fill="#B44A1D" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="600">按幂律外推</text>
+<polyline points="833.00,149.00 890.00,149.00" fill="none" stroke="#5452AE" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 8"/>
+<circle cx="861.0" cy="149.0" r="6.5" fill="white" stroke="#5452AE" stroke-width="3.5"/>
+<text x="907.0" y="156.0" text-anchor="start" fill="#5452AE" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="600">延续 1M 到 3.16M 的对数斜率</text>
+<rect x="823.6467746637878" y="196" width="586.3532253362122" height="455" fill="#F4F6FA"/>
+<polyline points="139.00,651.00 1175.00,651.00" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="658.0" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−5.1</text>
+<polyline points="139.00,575.17 1175.00,575.17" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="582.2" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−4.9</text>
+<polyline points="139.00,499.33 1175.00,499.33" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="506.3" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−4.7</text>
+<polyline points="139.00,423.50 1175.00,423.50" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="430.5" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−4.5</text>
+<polyline points="139.00,347.67 1175.00,347.67" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="354.7" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−4.3</text>
+<polyline points="139.00,271.83 1175.00,271.83" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="278.8" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−4.1</text>
+<polyline points="139.00,196.00 1175.00,196.00" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.0" y="203.0" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">−3.9</text>
+<polyline points="139.00,196.00 139.00,651.00" fill="none" stroke="#D9E4E9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="139.0" y="694.0" text-anchor="middle" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" font-size="24" font-weight="600">333K</text>
+<polyline points="473.00,196.00 473.00,651.00" fill="none" stroke="#D9E4E9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="473.0" y="694.0" text-anchor="middle" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" font-size="24" font-weight="600">1M</text>
+<polyline points="823.65,196.00 823.65,651.00" fill="none" stroke="#C8D6E1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="823.6" y="694.0" text-anchor="middle" fill="#142F42" font-family="Arial, PingFang SC, sans-serif" font-size="24" font-weight="600">3.16M</text>
+<polyline points="1175.00,196.00 1175.00,651.00" fill="none" stroke="#D9E4E9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="1175.0" y="694.0" text-anchor="middle" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="24" font-weight="600">10M（外推）</text>
+<text x="1408.0" y="694.0" text-anchor="end" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="19" font-weight="400">参数量</text>
+<polyline points="139.00,270.24 145.85,286.17 152.69,301.29 159.54,315.63 166.39,329.23 173.23,342.13 180.08,354.37 186.93,365.98 193.77,376.99 200.62,387.44 207.46,397.35 214.31,406.75 221.16,415.67 228.00,424.13 234.85,432.16 241.70,439.78 248.54,447.00 255.39,453.85 262.24,460.35 269.08,466.52 275.93,472.37 282.78,477.91 289.62,483.18 296.47,488.17 303.32,492.91 310.16,497.40 317.01,501.66 323.85,505.71 330.70,509.54 337.55,513.18 344.39,516.63 351.24,519.91 358.09,523.02 364.93,525.96 371.78,528.76 378.63,531.41 385.47,533.92 392.32,536.31 399.17,538.57 406.01,540.72 412.86,542.76 419.71,544.69 426.55,546.52 433.40,548.26 440.24,549.91 447.09,551.48 453.94,552.96 460.78,554.37 467.63,555.71 474.48,556.97 481.32,558.18 488.17,559.32 495.02,560.40 501.86,561.43 508.71,562.40 515.56,563.32 522.40,564.20 529.25,565.03 536.10,565.82 542.94,566.57 549.79,567.27 556.63,567.95 563.48,568.59 570.33,569.19 577.17,569.77 584.02,570.31 590.87,570.83 597.71,571.32 604.56,571.78 611.41,572.23 618.25,572.64 625.10,573.04 631.95,573.42 638.79,573.78 645.64,574.11 652.49,574.44 659.33,574.74 666.18,575.03 673.02,575.31 679.87,575.57 686.72,575.81 693.56,576.05 700.41,576.27 707.26,576.48 714.10,576.68 720.95,576.87 727.80,577.05 734.64,577.22 741.49,577.38 748.34,577.54 755.18,577.68 762.03,577.82 768.88,577.95 775.72,578.08 782.57,578.20 789.41,578.31 796.26,578.41 803.11,578.51 809.95,578.61 816.80,578.70 823.65,578.79" fill="none" stroke="#006F68" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="823.65,578.79 827.16,578.83 830.67,578.87 834.19,578.91 837.70,578.95 841.21,578.99 844.73,579.02 848.24,579.06 851.76,579.10 855.27,579.13 858.78,579.16 862.30,579.20 865.81,579.23 869.32,579.26 872.84,579.29 876.35,579.32 879.86,579.35 883.38,579.37 886.89,579.40 890.40,579.43 893.92,579.45 897.43,579.48 900.94,579.50 904.46,579.52 907.97,579.55 911.49,579.57 915.00,579.59 918.51,579.61 922.03,579.63 925.54,579.65 929.05,579.67 932.57,579.69 936.08,579.71 939.59,579.73 943.11,579.74 946.62,579.76 950.13,579.78 953.65,579.79 957.16,579.81 960.67,579.82 964.19,579.84 967.70,579.85 971.22,579.87 974.73,579.88 978.24,579.89 981.76,579.91 985.27,579.92 988.78,579.93 992.30,579.94 995.81,579.95 999.32,579.97 1002.84,579.98 1006.35,579.99 1009.86,580.00 1013.38,580.01 1016.89,580.02 1020.40,580.03 1023.92,580.04 1027.43,580.05 1030.95,580.05 1034.46,580.06 1037.97,580.07 1041.49,580.08 1045.00,580.09 1048.51,580.09 1052.03,580.10 1055.54,580.11 1059.05,580.12 1062.57,580.12 1066.08,580.13 1069.59,580.14 1073.11,580.14 1076.62,580.15 1080.13,580.16 1083.65,580.16 1087.16,580.17 1090.68,580.17 1094.19,580.18 1097.70,580.18 1101.22,580.19 1104.73,580.19 1108.24,580.20 1111.76,580.20 1115.27,580.21 1118.78,580.21 1122.30,580.22 1125.81,580.22 1129.32,580.22 1132.84,580.23 1136.35,580.23 1139.86,580.24 1143.38,580.24 1146.89,580.24 1150.41,580.25 1153.92,580.25 1157.43,580.25 1160.95,580.26 1164.46,580.26 1167.97,580.26 1171.49,580.27 1175.00,580.27" fill="none" stroke="#B44A1D" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+<polyline points="823.65,578.79 1175.00,600.91" fill="none" stroke="#5452AE" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 8"/>
+<circle cx="139.0" cy="270.2" r="9.5" fill="#006F68" stroke="white" stroke-width="3.5"/>
+<text x="156.0" y="254.2" text-anchor="start" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" font-size="26" font-weight="700">−4.096</text>
+<circle cx="473.0" cy="556.7" r="9.5" fill="#006F68" stroke="white" stroke-width="3.5"/>
+<text x="473.0" y="534.7" text-anchor="middle" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" font-size="26" font-weight="700">−4.851</text>
+<circle cx="823.6" cy="578.8" r="9.5" fill="#006F68" stroke="white" stroke-width="3.5"/>
+<text x="823.6" y="556.8" text-anchor="middle" fill="#006F68" font-family="Arial, PingFang SC, sans-serif" font-size="26" font-weight="700">−4.910</text>
+<polyline points="1185.00,580.27 1208.00,564.59 1224.00,564.59" fill="none" stroke="#B44A1D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1175.0" cy="580.3" r="8" fill="white" stroke="#B44A1D" stroke-width="3.5"/>
+<text x="1236.0" y="572.6" text-anchor="start" fill="#B44A1D" font-family="Arial, PingFang SC, sans-serif" font-size="26" font-weight="700">−4.913</text>
+<polyline points="1185.00,600.91 1208.00,616.59 1224.00,616.59" fill="none" stroke="#5452AE" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1175.0" cy="600.9" r="8" fill="white" stroke="#5452AE" stroke-width="3.5"/>
+<text x="1236.0" y="624.6" text-anchor="start" fill="#5452AE" font-family="Arial, PingFang SC, sans-serif" font-size="26" font-weight="700">−4.968</text>
+<polyline points="51.00,723.00 1409.00,723.00" fill="none" stroke="#D9E4E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="53.0" y="761.0" text-anchor="start" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">参数量采用对数刻度。333K、1M 取原训练第 29、41 轮，3.16M 取重置 AdamW 动量后续训的第 38 轮。</text>
+<text x="53.0" y="796.0" text-anchor="start" fill="#4B6575" font-family="Arial, PingFang SC, sans-serif" font-size="20" font-weight="400">三点恰好确定三个拟合参数。虚线给出两种假设下的推算，10M 尚无同条件实测结果。</text>
+</svg>
