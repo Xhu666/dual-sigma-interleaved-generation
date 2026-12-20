@@ -1,0 +1,274 @@
+{
+  "runs": [
+    {
+      "size": "333k",
+      "model": "discrete",
+      "parameters": 333589,
+      "train_s": 755.7540622499982,
+      "free_s": 28.127929209000285,
+      "n": 5000,
+      "parseable": 4997,
+      "matched": 193,
+      "answer": 98,
+      "legal": 0,
+      "joint": 0,
+      "initial_three": 5,
+      "mean_prefix": 0.0972,
+      "mean_ref_positions": 217.319,
+      "mean_output_positions": 56.3734,
+      "mean_updates": 0.167,
+      "active_n": 4836,
+      "active_answer": 87,
+      "active_joint": 0
+    },
+    {
+      "size": "333k",
+      "model": "shared",
+      "parameters": 333871,
+      "train_s": 84.68720229200335,
+      "free_s": 4.900342790999275,
+      "n": 5000,
+      "parseable": 4804,
+      "matched": 1177,
+      "answer": 426,
+      "legal": 34,
+      "joint": 23,
+      "initial_three": 3485,
+      "mean_prefix": 4.0476,
+      "mean_ref_positions": 27.4546,
+      "mean_output_positions": 18.9114,
+      "mean_updates": 1.8854,
+      "active_n": 4836,
+      "active_answer": 398,
+      "active_joint": 15
+    },
+    {
+      "size": "333k",
+      "model": "split",
+      "parameters": 333968,
+      "train_s": 82.81820458400034,
+      "free_s": 4.593954666001082,
+      "n": 5000,
+      "parseable": 4992,
+      "matched": 1174,
+      "answer": 399,
+      "legal": 13,
+      "joint": 11,
+      "initial_three": 3271,
+      "mean_prefix": 3.4184,
+      "mean_ref_positions": 27.4546,
+      "mean_output_positions": 17.2928,
+      "mean_updates": 1.6142,
+      "active_n": 4836,
+      "active_answer": 372,
+      "active_joint": 8
+    },
+    {
+      "size": "1m",
+      "model": "discrete",
+      "parameters": 999743,
+      "train_s": 1113.1733012919976,
+      "free_s": 61.82710820799912,
+      "n": 5000,
+      "parseable": 4988,
+      "matched": 356,
+      "answer": 94,
+      "legal": 0,
+      "joint": 0,
+      "initial_three": 6,
+      "mean_prefix": 0.1344,
+      "mean_ref_positions": 217.319,
+      "mean_output_positions": 115.7204,
+      "mean_updates": 1.4586,
+      "active_n": 4836,
+      "active_answer": 87,
+      "active_joint": 0
+    },
+    {
+      "size": "1m",
+      "model": "shared",
+      "parameters": 999896,
+      "train_s": 141.90701824999996,
+      "free_s": 4.914403791997756,
+      "n": 5000,
+      "parseable": 4693,
+      "matched": 1078,
+      "answer": 1317,
+      "legal": 165,
+      "joint": 141,
+      "initial_three": 3805,
+      "mean_prefix": 5.0344,
+      "mean_ref_positions": 27.4546,
+      "mean_output_positions": 18.1918,
+      "mean_updates": 1.7286,
+      "active_n": 4836,
+      "active_answer": 1217,
+      "active_joint": 141
+    },
+    {
+      "size": "1m",
+      "model": "split",
+      "parameters": 1000057,
+      "train_s": 117.51957283299998,
+      "free_s": 5.0849745420055115,
+      "n": 5000,
+      "parseable": 5000,
+      "matched": 1795,
+      "answer": 1524,
+      "legal": 263,
+      "joint": 213,
+      "initial_three": 3761,
+      "mean_prefix": 5.3468,
+      "mean_ref_positions": 27.4546,
+      "mean_output_positions": 18.9466,
+      "mean_updates": 1.86,
+      "active_n": 4836,
+      "active_answer": 1428,
+      "active_joint": 213
+    }
+  ],
+  "discrete_time_over_model_time": {
+    "333k": {
+      "shared": {
+        "train_s": 8.924064578779465,
+        "free_s": 5.739992161500289
+      },
+      "split": {
+        "train_s": 9.125458177295508,
+        "free_s": 6.122813839929535
+      }
+    },
+    "1m": {
+      "shared": {
+        "train_s": 7.844385112305733,
+        "free_s": 12.580795316142664
+      },
+      "split": {
+        "train_s": 9.472237470381733,
+        "free_s": 12.15878421755373
+      }
+    }
+  },
+  "paired": {
+    "answer": {
+      "gain": {
+        "discrete": {
+          "delta_pp": -0.08,
+          "ci95_pp": [
+            -0.52,
+            0.36
+          ],
+          "positive": 62,
+          "negative": 66
+        },
+        "shared": {
+          "delta_pp": 17.82,
+          "ci95_pp": [
+            16.48,
+            19.18
+          ],
+          "positive": 1112,
+          "negative": 221
+        },
+        "split": {
+          "delta_pp": 22.5,
+          "ci95_pp": [
+            21.08,
+            23.9
+          ],
+          "positive": 1338,
+          "negative": 213
+        }
+      },
+      "split_minus_discrete": {
+        "333k": {
+          "delta_pp": 6.02,
+          "ci95_pp": [
+            5.2,
+            6.86
+          ],
+          "positive": 384,
+          "negative": 83
+        },
+        "1m": {
+          "delta_pp": 28.6,
+          "ci95_pp": [
+            27.28,
+            29.92
+          ],
+          "positive": 1485,
+          "negative": 55
+        }
+      },
+      "gain_difference": {
+        "delta_pp": 22.58,
+        "ci95_pp": [
+          21.1,
+          24.06
+        ],
+        "positive": 1357,
+        "negative": 245
+      }
+    },
+    "joint": {
+      "gain": {
+        "discrete": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "positive": 0,
+          "negative": 0
+        },
+        "shared": {
+          "delta_pp": 2.36,
+          "ci95_pp": [
+            1.88,
+            2.86
+          ],
+          "positive": 137,
+          "negative": 19
+        },
+        "split": {
+          "delta_pp": 4.04,
+          "ci95_pp": [
+            3.48,
+            4.62
+          ],
+          "positive": 210,
+          "negative": 8
+        }
+      },
+      "split_minus_discrete": {
+        "333k": {
+          "delta_pp": 0.22,
+          "ci95_pp": [
+            0.1,
+            0.36
+          ],
+          "positive": 11,
+          "negative": 0
+        },
+        "1m": {
+          "delta_pp": 4.26,
+          "ci95_pp": [
+            3.72,
+            4.84
+          ],
+          "positive": 213,
+          "negative": 0
+        }
+      },
+      "gain_difference": {
+        "delta_pp": 4.04,
+        "ci95_pp": [
+          3.48,
+          4.62
+        ],
+        "positive": 210,
+        "negative": 8
+      }
+    }
+  }
+}

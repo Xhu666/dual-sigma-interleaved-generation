@@ -7,8 +7,8 @@ from pathlib import Path
 
 import torch
 
-from simplex.data import Batches, shared_scale, validation_rows
-from simplex.joint_mixed import SplitSigmaDecoder, PAD, PREFIX
+from simplex.data import Batches, validation_rows
+from simplex.joint_mixed import MixedDecoder, SplitSigmaDecoder, PAD, PREFIX
 from simplex.evaluate import evaluate
 from simplex.runtime import check_memory
 
@@ -22,9 +22,10 @@ def learning_rate(step, total_steps, warmup, peak):
 
 
 
-def pilot(size, device, out):
+def pilot(size, device, out, *, shared=False):
     torch.set_num_threads(4)
-    cfg=json.loads((base/'control-3epochs'/size/'config.json').read_text())
+    archive=base/'task4'/'shared' if shared else base/'control-3epochs'
+    cfg=json.loads((archive/size/'config.json').read_text())
     cfg.update(device=device,torch=str(torch.__version__))
     out.mkdir(parents=True,exist_ok=False)
     torch.manual_seed(cfg['seed'])
@@ -32,7 +33,8 @@ def pilot(size, device, out):
         rows=[json.loads(r)['sequence'] for r in f]
     data=Batches(rows, cfg['scale'])
     del rows
-    model=SplitSigmaDecoder(**{k:cfg[k] for k in ('width','ff_width','layers','heads')}).to(device)
+    decoder=MixedDecoder if shared else SplitSigmaDecoder
+    model=decoder(**{k:cfg[k] for k in ('width','ff_width','layers','heads')}).to(device)
     epochs,per=cfg['epochs'],cfg['steps_per_epoch']
     opt=torch.optim.AdamW(model.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'])
     print(json.dumps(cfg),flush=True)
@@ -68,5 +70,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("size", choices=("333k","1m","3.16m","10m","31.6m"))
     ap.add_argument("--device", choices=("mps","cpu","cuda"), default="mps")
+    ap.add_argument("--shared", action="store_true", help="Use the original shared-sigma decoder (333k, 1m or 10m).")
     args=ap.parse_args()
-    pilot(args.size, args.device, base/'work'/'control-3epochs'/args.size)
+    if args.shared and args.size not in ("333k","1m","10m"):
+        ap.error("Shared-sigma configs are available for 333k, 1m and 10m.")
+    group = 'shared' if args.shared else 'control-3epochs'
+    pilot(args.size, args.device, base/'work'/group/args.size, shared=args.shared)

@@ -1,0 +1,346 @@
+{
+  "models": [
+    {
+      "params": 333871,
+      "train_s": 84.68720229200335,
+      "peak_GB": 0.909445904,
+      "epoch_nll": [
+        2.0053237045528687,
+        -1.5773429566597503,
+        -2.037120206531154
+      ],
+      "nll": -2.209073543548584,
+      "symbol_accuracy": 0.9153386184691145,
+      "scalar_mae": 0.6272345185279846,
+      "point_error": 0.26474422216415405,
+      "free_s": 4.900342790999275,
+      "all": {
+        "n": 5000,
+        "parsed": 4804,
+        "matched": 1177,
+        "legal": 34,
+        "joint": 23,
+        "endpoint": 479,
+        "answer": 426
+      },
+      "K1": {
+        "n": 1732,
+        "parsed": 1662,
+        "matched": 931,
+        "legal": 27,
+        "joint": 17,
+        "endpoint": 150,
+        "answer": 131
+      },
+      "K2": {
+        "n": 1607,
+        "parsed": 1549,
+        "matched": 203,
+        "legal": 5,
+        "joint": 4,
+        "endpoint": 145,
+        "answer": 129
+      },
+      "K3": {
+        "n": 1661,
+        "parsed": 1593,
+        "matched": 43,
+        "legal": 2,
+        "joint": 2,
+        "endpoint": 184,
+        "answer": 166
+      },
+      "updates0": {
+        "n": 164,
+        "parsed": 160,
+        "matched": 28,
+        "legal": 8,
+        "joint": 8,
+        "endpoint": 28,
+        "answer": 28
+      },
+      "updates1": {
+        "n": 1731,
+        "parsed": 1661,
+        "matched": 925,
+        "legal": 25,
+        "joint": 14,
+        "endpoint": 160,
+        "answer": 140
+      },
+      "updates2": {
+        "n": 1584,
+        "parsed": 1525,
+        "matched": 198,
+        "legal": 1,
+        "joint": 1,
+        "endpoint": 138,
+        "answer": 122
+      },
+      "updates3": {
+        "n": 1521,
+        "parsed": 1458,
+        "matched": 26,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 153,
+        "answer": 136
+      },
+      "prefix_passes_on_three_updates": [
+        195,
+        3,
+        0
+      ]
+    },
+    {
+      "params": 999896,
+      "train_s": 141.90701824999996,
+      "peak_GB": 0.984632056,
+      "epoch_nll": [
+        1.125998729888625,
+        -1.5871163972196627,
+        -2.1816688772604045
+      ],
+      "nll": -2.3893566131591797,
+      "symbol_accuracy": 0.881733813144295,
+      "scalar_mae": 0.647421658039093,
+      "point_error": 0.17863686382770538,
+      "free_s": 4.914403791997756,
+      "all": {
+        "n": 5000,
+        "parsed": 4693,
+        "matched": 1078,
+        "legal": 165,
+        "joint": 141,
+        "endpoint": 1483,
+        "answer": 1317
+      },
+      "K1": {
+        "n": 1732,
+        "parsed": 1629,
+        "matched": 618,
+        "legal": 152,
+        "joint": 130,
+        "endpoint": 617,
+        "answer": 541
+      },
+      "K2": {
+        "n": 1607,
+        "parsed": 1519,
+        "matched": 430,
+        "legal": 10,
+        "joint": 8,
+        "endpoint": 474,
+        "answer": 423
+      },
+      "K3": {
+        "n": 1661,
+        "parsed": 1545,
+        "matched": 30,
+        "legal": 3,
+        "joint": 3,
+        "endpoint": 392,
+        "answer": 353
+      },
+      "updates0": {
+        "n": 164,
+        "parsed": 159,
+        "matched": 0,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 100,
+        "answer": 100
+      },
+      "updates1": {
+        "n": 1731,
+        "parsed": 1626,
+        "matched": 640,
+        "legal": 156,
+        "joint": 134,
+        "endpoint": 607,
+        "answer": 531
+      },
+      "updates2": {
+        "n": 1584,
+        "parsed": 1498,
+        "matched": 435,
+        "legal": 9,
+        "joint": 7,
+        "endpoint": 448,
+        "answer": 397
+      },
+      "updates3": {
+        "n": 1521,
+        "parsed": 1410,
+        "matched": 3,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 328,
+        "answer": 289
+      },
+      "prefix_passes_on_three_updates": [
+        329,
+        24,
+        0
+      ]
+    },
+    {
+      "params": 10026305,
+      "train_s": 749.3701655829973,
+      "peak_GB": 2.282539912,
+      "epoch_nll": [
+        1.0535977796571518,
+        -1.6434977865087992,
+        -2.286361795622513
+      ],
+      "nll": -2.4454519748687744,
+      "symbol_accuracy": 0.9471035471738954,
+      "scalar_mae": 0.6477366089820862,
+      "point_error": 0.12998703122138977,
+      "free_s": 17.779279792001034,
+      "all": {
+        "n": 5000,
+        "parsed": 4702,
+        "matched": 2152,
+        "legal": 435,
+        "joint": 393,
+        "endpoint": 2325,
+        "answer": 2058
+      },
+      "K1": {
+        "n": 1732,
+        "parsed": 1639,
+        "matched": 1282,
+        "legal": 394,
+        "joint": 357,
+        "endpoint": 1155,
+        "answer": 988
+      },
+      "K2": {
+        "n": 1607,
+        "parsed": 1522,
+        "matched": 694,
+        "legal": 41,
+        "joint": 36,
+        "endpoint": 712,
+        "answer": 655
+      },
+      "K3": {
+        "n": 1661,
+        "parsed": 1541,
+        "matched": 176,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 458,
+        "answer": 415
+      },
+      "updates0": {
+        "n": 164,
+        "parsed": 159,
+        "matched": 0,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 130,
+        "answer": 128
+      },
+      "updates1": {
+        "n": 1731,
+        "parsed": 1636,
+        "matched": 1283,
+        "legal": 394,
+        "joint": 357,
+        "endpoint": 1134,
+        "answer": 968
+      },
+      "updates2": {
+        "n": 1584,
+        "parsed": 1501,
+        "matched": 703,
+        "legal": 41,
+        "joint": 36,
+        "endpoint": 675,
+        "answer": 619
+      },
+      "updates3": {
+        "n": 1521,
+        "parsed": 1406,
+        "matched": 166,
+        "legal": 0,
+        "joint": 0,
+        "endpoint": 386,
+        "answer": 343
+      },
+      "prefix_passes_on_three_updates": [
+        363,
+        52,
+        0
+      ]
+    }
+  ],
+  "log10_params_in_millions": [
+    -0.4764213020805187,
+    -4.516897494534672e-05,
+    1.0011409117075405
+  ],
+  "fits": {
+    "nll": {
+      "link": "identity",
+      "intercept": -2.3227810221685186,
+      "slope": -0.1439732131359384,
+      "observed": [
+        -2.209073543548584,
+        -2.3893566131591797,
+        -2.4454519748687744
+      ]
+    },
+    "answer": {
+      "link": "logit",
+      "intercept": -1.3868613094014604,
+      "slope": 1.1121917154850394,
+      "observed": [
+        0.0852,
+        0.2634,
+        0.4116
+      ]
+    },
+    "joint": {
+      "link": "logit",
+      "intercept": -3.888227712623538,
+      "slope": 1.4606949415587347,
+      "observed": [
+        0.0046,
+        0.0282,
+        0.0786
+      ]
+    }
+  },
+  "paired_10m_vs_1m": {
+    "answer": {
+      "only_1m": 328,
+      "only_10m": 1069,
+      "delta_pp": 14.82,
+      "ci95_pp": [
+        13.4,
+        16.24
+      ]
+    },
+    "joint": {
+      "only_1m": 57,
+      "only_10m": 309,
+      "delta_pp": 5.04,
+      "ci95_pp": [
+        4.3,
+        5.8
+      ]
+    },
+    "matched": {
+      "only_1m": 189,
+      "only_10m": 1263,
+      "delta_pp": 21.48,
+      "ci95_pp": [
+        20.1,
+        22.84
+      ]
+    }
+  }
+}

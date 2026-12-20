@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="660" viewBox="0 0 1420 660">
+<rect width="1420" height="660" fill="white"/>
+<text x="48" y="58" font-size="35" text-anchor="start" fill="#172F42" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">单纯形任务中模型规模对生成结果的影响</text>
+<text x="49" y="101" font-size="21" text-anchor="start" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">迭代预算 1–3 次    /    训练 10 万题，3 个 epoch    /    验证 5,000 题</text>
+<path d="M1020,65 L1060,65" stroke="#08766D" stroke-width="4"/>
+<circle cx="1040" cy="65" r="8.5" fill="#08766D" stroke="white" stroke-width="2"/>
+<text x="1072" y="73" font-size="22" text-anchor="start" fill="#08766D" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">联合仿射</text>
+<path d="M1190,65 L1230,65" stroke="#AB4A21" stroke-width="4"/>
+<rect x="1202" y="57" width="16" height="16" fill="#AB4A21" stroke="white" stroke-width="2"/>
+<text x="1242" y="73" font-size="22" text-anchor="start" fill="#AB4A21" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">纯离散</text>
+<path d="M48,133 L1372,133" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="53" y="180" font-size="26" text-anchor="start" fill="#172F42" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">答案正确率</text>
+<text x="53" y="215" font-size="19" text-anchor="start" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">终点距离和返回函数值误差均小于 0.1</text>
+<path d="M132,523.0 L663,523.0" stroke="#4A6172" stroke-width="1.3"/>
+<text x="119" y="529.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0%</text>
+<path d="M132,480.0 L663,480.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="486.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">5%</text>
+<path d="M132,437.0 L663,437.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="443.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10%</text>
+<path d="M132,394.0 L663,394.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="400.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">15%</text>
+<path d="M132,351.0 L663,351.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="357.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">20%</text>
+<path d="M132,308.0 L663,308.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="314.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">25%</text>
+<path d="M132,265.0 L663,265.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="119" y="271.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">30%</text>
+<text x="224" y="566" font-size="21" text-anchor="middle" fill="#172F42" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">333K</text>
+<text x="556" y="566" font-size="21" text-anchor="middle" fill="#172F42" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1M</text>
+<path d="M224,449.728 L556,296.476" stroke="#08766D" stroke-width="4"/>
+<circle cx="224" cy="449.728" r="8.5" fill="#08766D" stroke="white" stroke-width="2"/>
+<text x="208" y="455.728" font-size="20" text-anchor="end" fill="#08766D" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">8.52%</text>
+<circle cx="556" cy="296.476" r="8.5" fill="#08766D" stroke="white" stroke-width="2"/>
+<text x="572" y="302.476" font-size="20" text-anchor="start" fill="#08766D" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">26.34%</text>
+<path d="M224,506.144 L556,506.832" stroke="#AB4A21" stroke-width="4"/>
+<rect x="216" y="498.144" width="16" height="16" fill="#AB4A21" stroke="white" stroke-width="2"/>
+<text x="208" y="512.144" font-size="20" text-anchor="end" fill="#AB4A21" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1.96%</text>
+<rect x="548" y="498.832" width="16" height="16" fill="#AB4A21" stroke="white" stroke-width="2"/>
+<text x="572" y="512.832" font-size="20" text-anchor="start" fill="#AB4A21" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1.88%</text>
+<text x="747" y="180" font-size="26" text-anchor="start" fill="#172F42" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">联合成功率</text>
+<text x="747" y="215" font-size="19" text-anchor="start" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">答案正确，且整条轨迹通过独立回放与指令检查</text>
+<text x="813" y="529.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0%</text>
+<path d="M826,480.0 L1357,480.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="486.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.5%</text>
+<path d="M826,437.0 L1357,437.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="443.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1%</text>
+<path d="M826,394.0 L1357,394.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="400.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1.5%</text>
+<path d="M826,351.0 L1357,351.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="357.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">2%</text>
+<path d="M826,308.0 L1357,308.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="314.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">2.5%</text>
+<path d="M826,265.0 L1357,265.0" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="813" y="271.0" font-size="17" text-anchor="end" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">3%</text>
+<text x="918" y="566" font-size="21" text-anchor="middle" fill="#172F42" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">333K</text>
+<text x="1250" y="566" font-size="21" text-anchor="middle" fill="#172F42" font-weight="600" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1M</text>
+<path d="M918,483.44 L1250,280.48" stroke="#08766D" stroke-width="4"/>
+<circle cx="918" cy="483.44" r="8.5" fill="#08766D" stroke="white" stroke-width="2"/>
+<text x="902" y="489.44" font-size="20" text-anchor="end" fill="#08766D" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.46%</text>
+<circle cx="1250" cy="280.48" r="8.5" fill="#08766D" stroke="white" stroke-width="2"/>
+<text x="1266" y="286.48" font-size="20" text-anchor="start" fill="#08766D" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">2.82%</text>
+<path d="M918,523.0 L1250,523.0" stroke="#AB4A21" stroke-width="4"/>
+<rect x="910" y="515.0" width="16" height="16" fill="#AB4A21" stroke="white" stroke-width="2"/>
+<text x="902" y="529.0" font-size="20" text-anchor="end" fill="#AB4A21" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.00%</text>
+<rect x="1242" y="515.0" width="16" height="16" fill="#AB4A21" stroke="white" stroke-width="2"/>
+<text x="1266" y="529.0" font-size="20" text-anchor="start" fill="#AB4A21" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.00%</text>
+<path d="M48,593 L1372,593" stroke="#D9E2E8" stroke-width="1.3"/>
+<text x="49" y="633" font-size="19" text-anchor="start" fill="#4A6172" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">两组使用相同题目和训练步数。纯离散模型逐位生成五位小数。连线仅连接实测值，每种设置一个训练种子。</text>
+</svg>

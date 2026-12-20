@@ -228,7 +228,7 @@ $$
 **实际比较时的注意事项**
 
 - 现有 [333K 固定三轮配置](../simplex/control-3epochs/333k/config.json)可作为预算示例。A、C 保持主干、数据顺序、有效批量、优化器、学习率日程、选模方式和解码规则一致。报告新增的尺度参数。早停与固定三轮的结果分列。
-- 仓库已有共享 σ 的 `MixedDecoder` 类。[固定轮次训练](../simplex/train_fixed.py#L35)、[早停训练](../simplex/train.py#L157)与[评估入口](../simplex/simplex/evaluate.py#L162)当前显式构造 `SplitSigmaDecoder`。A 组仍需接入模型构造及对应权重加载，仅改配置字段不会切换模型。
+- [固定轮次训练](../simplex/train_fixed.py)使用 `--shared` 选择 A 组，默认选择 C 组。[评估入口](../simplex/simplex/evaluate.py#L162)根据权重中是否含独立的数值尺度参数选择相应解码器。可直接复用[三轮权重与验证记录](../simplex/task4/)。[早停训练](../simplex/train.py#L157)用于双 σ 主实验。
 - 类型命中率取 `teacher_forced.type_correct / teacher_forced.targets`，它把所有离散指令视作同一大类。具体指令命中率取 `teacher_forced.symbol.correct / teacher_forced.symbol.targets`。用 `reflect_point_distance` 查看真实反射点位置的平均误差，避免只挑选模型判断类型正确的位置。
 - 主测试使用同一份 [5,000 道测试题](../simplex/data/splits.json)，汇报 `free.joint / free.samples`，保留失败题。该批题此前用于选模后的权重比较，沿用这批题时写明这一点。不同规模的 scaling 与 QM9 泛化实验可作补充。
 - 把预测、实际配置、逐题输出和反例一同交给报告撰写人。若类型更准但联合成功率下降，检查具体指令、数值误差和首个回放错误，避免仅凭总分判定原因。

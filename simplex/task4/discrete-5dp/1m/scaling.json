@@ -1,0 +1,159 @@
+{
+  "answer": {
+    "n": 5000,
+    "counts": {
+      "discrete_333k": 98,
+      "discrete_1m": 94,
+      "mixed_333k": 426,
+      "mixed_1m": 1317
+    },
+    "discrete_gain": {
+      "delta_pp": -0.08,
+      "ci95_pp": [
+        -0.52,
+        0.38
+      ]
+    },
+    "mixed_gain": {
+      "delta_pp": 17.82,
+      "ci95_pp": [
+        16.48,
+        19.18
+      ]
+    },
+    "gap_change": {
+      "delta_pp": 17.9,
+      "ci95_pp": [
+        16.48,
+        19.3
+      ]
+    }
+  },
+  "joint": {
+    "n": 5000,
+    "counts": {
+      "discrete_333k": 0,
+      "discrete_1m": 0,
+      "mixed_333k": 23,
+      "mixed_1m": 141
+    },
+    "discrete_gain": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed_gain": {
+      "delta_pp": 2.36,
+      "ci95_pp": [
+        1.86,
+        2.84
+      ]
+    },
+    "gap_change": {
+      "delta_pp": 2.36,
+      "ci95_pp": [
+        1.88,
+        2.8405
+      ]
+    }
+  },
+  "matched": {
+    "n": 5000,
+    "counts": {
+      "discrete_333k": 193,
+      "discrete_1m": 356,
+      "mixed_333k": 1177,
+      "mixed_1m": 1078
+    },
+    "discrete_gain": {
+      "delta_pp": 3.26,
+      "ci95_pp": [
+        2.44,
+        4.08
+      ]
+    },
+    "mixed_gain": {
+      "delta_pp": -1.98,
+      "ci95_pp": [
+        -3.26,
+        -0.68
+      ]
+    },
+    "gap_change": {
+      "delta_pp": -5.24,
+      "ci95_pp": [
+        -6.86,
+        -3.66
+      ]
+    }
+  },
+  "legal": {
+    "n": 5000,
+    "counts": {
+      "discrete_333k": 0,
+      "discrete_1m": 0,
+      "mixed_333k": 34,
+      "mixed_1m": 165
+    },
+    "discrete_gain": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed_gain": {
+      "delta_pp": 2.62,
+      "ci95_pp": [
+        2.1,
+        3.16
+      ]
+    },
+    "gap_change": {
+      "delta_pp": 2.62,
+      "ci95_pp": [
+        2.12,
+        3.14
+      ]
+    }
+  },
+  "initial_three": {
+    "n": 5000,
+    "counts": {
+      "discrete_333k": 5,
+      "discrete_1m": 6,
+      "mixed_333k": 3485,
+      "mixed_1m": 3805
+    },
+    "discrete_gain": {
+      "delta_pp": 0.02,
+      "ci95_pp": [
+        -0.08,
+        0.12
+      ]
+    },
+    "mixed_gain": {
+      "delta_pp": 6.4,
+      "ci95_pp": [
+        5.16,
+        7.62
+      ]
+    },
+    "gap_change": {
+      "delta_pp": 6.38,
+      "ci95_pp": [
+        5.14,
+        7.62
+      ]
+    }
+  },
+  "discrete_answer_active": {
+    "n": 4836,
+    "both": 29,
+    "only_333k": 58,
+    "only_1m": 58,
+    "neither": 4691
+  }
+}

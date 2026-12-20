@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="706" viewBox="0 0 1680 706"><rect width="100%" height="100%" fill="white"/>
+<text x="52" y="63" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="39" fill="#132F42" text-anchor="start" font-weight="700">单纯形求解  /  训练与推理用时</text>
+<text x="54" y="108" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" fill="#4B6272" text-anchor="start" font-weight="400">五位小数逐字符基线与两种混合模型  ·  Apple M5，MPS  ·  批量 64  ·  单位为秒，越短越快</text>
+<rect x="1177" y="51" width="16" height="16" fill="#705097"/>
+<text x="1207" y="67" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#705097" text-anchor="start" font-weight="600">纯离散</text>
+<path d="M1348,47l12,12 -12,12 -12,-12Z" fill="white" stroke="#A45630" stroke-width="3"/>
+<text x="1370" y="67" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#A45630" text-anchor="start" font-weight="600">单 σ</text>
+<circle cx="1511" cy="59" r="7" fill="#006C80" stroke="white" stroke-width="1.5"/>
+<text x="1533" y="67" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#006C80" text-anchor="start" font-weight="600">双 σ</text>
+<path d="M52,140 L1628,140" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="52" y="196" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#132F42" text-anchor="start" font-weight="700">训练 10 万题，3 轮</text>
+<text x="165.0" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">0</text>
+<path d="M165.0,261 L165.0,582" stroke="#9AAEBB" stroke-width="1.4"/>
+<text x="298.5" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">300</text>
+<path d="M298.5,261 L298.5,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="432.0" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">600</text>
+<path d="M432.0,261 L432.0,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="565.5" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">900</text>
+<path d="M565.5,261 L565.5,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="699.0" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">1,200</text>
+<path d="M699.0,261 L699.0,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="52" y="338" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#132F42" text-anchor="start" font-weight="700">333K</text>
+<rect x="165" y="273" width="336.3105577012492" height="26" fill="#705097"><title>333K 纯离散 755.75 秒</title></rect>
+<text x="514.3105577012492" y="294" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#705097" text-anchor="start" font-weight="600">755.75</text>
+<rect x="165" y="317" width="37.68580501994148" height="26" fill="#A45630"><title>333K 单 σ 84.69 秒</title></rect>
+<text x="215.68580501994148" y="338" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45630" text-anchor="start" font-weight="600">84.69</text>
+<rect x="165" y="361" width="36.85410103988016" height="26" fill="#006C80"><title>333K 双 σ 82.82 秒</title></rect>
+<text x="214.85410103988016" y="382" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006C80" text-anchor="start" font-weight="600">82.82</text>
+<text x="52" y="515" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#132F42" text-anchor="start" font-weight="700">1M</text>
+<rect x="165" y="450" width="495.36211907493885" height="26" fill="#705097"><title>1M 纯离散 1113.17 秒</title></rect>
+<text x="673.3621190749388" y="471" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#705097" text-anchor="start" font-weight="600">1,113.17</text>
+<rect x="165" y="494" width="63.14862312124998" height="26" fill="#A45630"><title>1M 单 σ 141.91 秒</title></rect>
+<text x="241.14862312124998" y="515" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45630" text-anchor="start" font-weight="600">141.91</text>
+<rect x="165" y="538" width="52.29620991068498" height="26" fill="#006C80"><title>1M 双 σ 117.52 秒</title></rect>
+<text x="230.29620991068498" y="559" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006C80" text-anchor="start" font-weight="600">117.52</text>
+<path d="M52,418 L795,418" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="870" y="196" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#132F42" text-anchor="start" font-weight="700">自由生成、回放和写盘，5,000 题</text>
+<text x="983.0" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">0</text>
+<path d="M983.0,261 L983.0,582" stroke="#9AAEBB" stroke-width="1.4"/>
+<text x="1135.5714285714287" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">20</text>
+<path d="M1135.5714285714287,261 L1135.5714285714287,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="1288.142857142857" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">40</text>
+<path d="M1288.142857142857,261 L1288.142857142857,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="1440.7142857142858" y="246" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">60</text>
+<path d="M1440.7142857142858,261 L1440.7142857142858,582" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="870" y="338" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#132F42" text-anchor="start" font-weight="700">333K</text>
+<rect x="983" y="273" width="214.57591710865927" height="26" fill="#705097"><title>333K 纯离散 28.13 秒</title></rect>
+<text x="1210.5759171086593" y="294" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#705097" text-anchor="start" font-weight="600">28.13</text>
+<rect x="983" y="317" width="37.38261500562305" height="26" fill="#A45630"><title>333K 单 σ 4.90 秒</title></rect>
+<text x="1033.382615005623" y="338" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45630" text-anchor="start" font-weight="600">4.90</text>
+<rect x="983" y="361" width="35.04531130920827" height="26" fill="#006C80"><title>333K 双 σ 4.59 秒</title></rect>
+<text x="1031.0453113092083" y="382" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006C80" text-anchor="start" font-weight="600">4.59</text>
+<text x="870" y="515" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="24" fill="#132F42" text-anchor="start" font-weight="700">1M</text>
+<rect x="983" y="450" width="471.6525111867361" height="26" fill="#705097"><title>1M 纯离散 61.83 秒</title></rect>
+<text x="1467.652511186736" y="471" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#705097" text-anchor="start" font-weight="600">61.83</text>
+<rect x="983" y="494" width="37.48988035609716" height="26" fill="#A45630"><title>1M 单 σ 4.91 秒</title></rect>
+<text x="1033.4898803560973" y="515" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45630" text-anchor="start" font-weight="600">4.91</text>
+<rect x="983" y="538" width="38.79109150615636" height="26" fill="#006C80"><title>1M 双 σ 5.08 秒</title></rect>
+<text x="1034.7910915061564" y="559" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006C80" text-anchor="start" font-weight="600">5.08</text>
+<path d="M870,418 L1613,418" stroke="#D9E4EB" stroke-width="1.4"/>
+<path d="M52,605 L1628,605" stroke="#D9E4EB" stroke-width="1.4"/>
+<text x="53" y="659" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#132F42" text-anchor="start" font-weight="600">纯离散耗时为双 σ 的 9.13 倍（333K）和 9.47 倍（1M）。</text>
+<text x="871" y="659" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#132F42" text-anchor="start" font-weight="600">纯离散耗时为双 σ 的 6.12 倍（333K）和 12.16 倍（1M）。</text>
+</svg>

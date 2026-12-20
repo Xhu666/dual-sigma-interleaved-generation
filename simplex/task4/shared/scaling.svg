@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="680" viewBox="0 0 1560 680">
+<rect width="100%" height="100%" fill="white"/>
+<text x="52" y="61" font-size="37" fill="#142E42" text-anchor="start" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">单纯形任务的模型规模与生成表现</text>
+<text x="53" y="105" font-size="21" fill="#536777" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">Nelder–Mead    /    迭代预算 1–3 次    /    10 万道训练题    /    3 个 epoch    /    5,000 道验证题</text>
+<circle cx="1130" cy="65" r="8" fill="#142E42" stroke="white" stroke-width="2.5"/>
+<text x="1150" y="72" font-size="20" fill="#142E42" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">实测值</text>
+<path d="M 1265 65 L 1332 65" stroke="#142E42" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="1348" y="72" font-size="20" fill="#142E42" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">区间内拟合</text>
+<path d="M 52 138 L 1508 138" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="54" y="185" font-size="27" fill="#235CAB" text-anchor="start" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">验证集联合负对数似然 ↓</text>
+<text x="54" y="219" font-size="19" fill="#536777" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">给定真实历史，每个目标对象的均值</text>
+<path d="M 119 512.0 L 507 512.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="518.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.52</text>
+<path d="M 119 468.66666666666663 L 507 468.66666666666663" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="474.66666666666663" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.46</text>
+<path d="M 119 425.33333333333326 L 507 425.33333333333326" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="431.33333333333326" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.40</text>
+<path d="M 119 381.99999999999983 L 507 381.99999999999983" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="387.99999999999983" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.34</text>
+<path d="M 119 338.66666666666646 L 507 338.66666666666646" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="344.66666666666646" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.28</text>
+<path d="M 119 295.33333333333303 L 507 295.33333333333303" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="301.33333333333303" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.22</text>
+<path d="M 119 252.0 L 507 252.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="106" y="258.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.16</text>
+<path d="M 119 512 L 507 512" stroke="#93A6B1" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="158.00,320.03 160.56,321.31 163.12,322.59 165.68,323.87 168.23,325.15 170.79,326.43 173.35,327.71 175.91,328.99 178.47,330.27 181.03,331.55 183.58,332.83 186.14,334.11 188.70,335.39 191.26,336.67 193.82,337.95 196.38,339.23 198.93,340.51 201.49,341.79 204.05,343.07 206.61,344.35 209.17,345.63 211.72,346.91 214.28,348.19 216.84,349.47 219.40,350.75 221.96,352.03 224.52,353.31 227.07,354.59 229.63,355.87 232.19,357.15 234.75,358.43 237.31,359.72 239.87,361.00 242.43,362.28 244.98,363.56 247.54,364.84 250.10,366.12 252.66,367.40 255.22,368.68 257.77,369.96 260.33,371.24 262.89,372.52 265.45,373.80 268.01,375.08 270.57,376.36 273.12,377.64 275.68,378.92 278.24,380.20 280.80,381.48 283.36,382.76 285.92,384.04 288.47,385.32 291.03,386.60 293.59,387.88 296.15,389.16 298.71,390.44 301.27,391.72 303.82,393.00 306.38,394.28 308.94,395.56 311.50,396.84 314.06,398.12 316.62,399.41 319.18,400.69 321.73,401.97 324.29,403.25 326.85,404.53 329.41,405.81 331.97,407.09 334.52,408.37 337.08,409.65 339.64,410.93 342.20,412.21 344.76,413.49 347.32,414.77 349.88,416.05 352.43,417.33 354.99,418.61 357.55,419.89 360.11,421.17 362.67,422.45 365.23,423.73 367.78,425.01 370.34,426.29 372.90,427.57 375.46,428.85 378.02,430.13 380.57,431.41 383.13,432.69 385.69,433.97 388.25,435.25 390.81,436.53 393.37,437.81 395.93,439.09 398.48,440.38 401.04,441.66 403.60,442.94 406.16,444.22 408.72,445.50 411.27,446.78 413.83,448.06 416.39,449.34 418.95,450.62 421.51,451.90 424.07,453.18 426.63,454.46 429.18,455.74 431.74,457.02 434.30,458.30 436.86,459.58 439.42,460.86 441.98,462.14 444.53,463.42 447.09,464.70 449.65,465.98 452.21,467.26 454.77,468.54 457.33,469.82 459.88,471.10 462.44,472.38 465.00,473.66" stroke="#235CAB" stroke-width="3.4" stroke-dasharray="9 6" fill="none"/>
+<path d="M 158.0 512 L 158.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="158.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.334M</text>
+<circle cx="158.0" cy="287.4420036739772" r="8" fill="#235CAB" stroke="white" stroke-width="2.5"/>
+<text x="158.0" y="270.4420036739772" font-size="21" fill="#235CAB" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.209</text>
+<path d="M 256.97889340880823 512 L 256.97889340880823 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="256.97889340880823" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1M</text>
+<circle cx="256.97889340880823" cy="417.6464428371853" r="8" fill="#235CAB" stroke="white" stroke-width="2.5"/>
+<text x="256.97889340880823" y="450.6464428371853" font-size="21" fill="#235CAB" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.389</text>
+<path d="M 465.0 512 L 465.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="465.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10.03M</text>
+<circle cx="465.0" cy="458.1597596274481" r="8" fill="#235CAB" stroke="white" stroke-width="2.5"/>
+<text x="465.0" y="441.1597596274481" font-size="21" fill="#235CAB" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">−2.445</text>
+<text x="548" y="185" font-size="27" fill="#087869" text-anchor="start" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">答案正确率 ↑</text>
+<text x="548" y="219" font-size="19" fill="#536777" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">自由生成，终点和函数值误差均小于 0.1</text>
+<path d="M 613 512.0 L 1001 512.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="518.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0%</text>
+<path d="M 613 460.0 L 1001 460.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="466.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10%</text>
+<path d="M 613 408.0 L 1001 408.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="414.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">20%</text>
+<path d="M 613 356.0 L 1001 356.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="362.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">30%</text>
+<path d="M 613 304.0 L 1001 304.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="310.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">40%</text>
+<path d="M 613 252.0 L 1001 252.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="600" y="258.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">50%</text>
+<path d="M 613 512 L 1001 512" stroke="#93A6B1" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="652.00,445.32 654.56,444.52 657.12,443.71 659.67,442.90 662.23,442.07 664.79,441.24 667.35,440.40 669.91,439.55 672.47,438.69 675.02,437.82 677.58,436.95 680.14,436.07 682.70,435.17 685.26,434.27 687.82,433.36 690.38,432.44 692.93,431.52 695.49,430.58 698.05,429.64 700.61,428.68 703.17,427.72 705.73,426.75 708.28,425.77 710.84,424.78 713.40,423.78 715.96,422.77 718.52,421.75 721.08,420.73 723.63,419.69 726.19,418.65 728.75,417.60 731.31,416.53 733.87,415.46 736.42,414.38 738.98,413.29 741.54,412.19 744.10,411.08 746.66,409.96 749.22,408.83 751.77,407.70 754.33,406.55 756.89,405.39 759.45,404.23 762.01,403.05 764.57,401.87 767.12,400.68 769.68,399.47 772.24,398.26 774.80,397.04 777.36,395.81 779.92,394.57 782.47,393.32 785.03,392.06 787.59,390.79 790.15,389.51 792.71,388.23 795.27,386.93 797.83,385.63 800.38,384.31 802.94,382.99 805.50,381.65 808.06,380.31 810.62,378.96 813.17,377.60 815.73,376.23 818.29,374.85 820.85,373.47 823.41,372.07 825.97,370.66 828.52,369.25 831.08,367.83 833.64,366.40 836.20,364.96 838.76,363.51 841.32,362.05 843.88,360.59 846.43,359.11 848.99,357.63 851.55,356.14 854.11,354.64 856.67,353.13 859.23,351.62 861.78,350.10 864.34,348.56 866.90,347.03 869.46,345.48 872.02,343.93 874.58,342.36 877.13,340.79 879.69,339.22 882.25,337.64 884.81,336.04 887.37,334.45 889.92,332.84 892.48,331.23 895.04,329.61 897.60,327.99 900.16,326.36 902.72,324.72 905.27,323.07 907.83,321.42 910.39,319.77 912.95,318.10 915.51,316.44 918.07,314.76 920.62,313.08 923.18,311.40 925.74,309.71 928.30,308.01 930.86,306.31 933.42,304.61 935.98,302.90 938.53,301.18 941.09,299.47 943.65,297.74 946.21,296.02 948.77,294.28 951.33,292.55 953.88,290.81 956.44,289.07 959.00,287.32" stroke="#087869" stroke-width="3.4" stroke-dasharray="9 6" fill="none"/>
+<path d="M 652.0 512 L 652.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="652.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.334M</text>
+<circle cx="652.0" cy="467.696" r="8" fill="#087869" stroke="white" stroke-width="2.5"/>
+<text x="652.0" y="500.696" font-size="21" fill="#087869" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">8.52%</text>
+<path d="M 750.9788934088083 512 L 750.9788934088083 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750.9788934088083" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1M</text>
+<circle cx="750.9788934088083" cy="375.032" r="8" fill="#087869" stroke="white" stroke-width="2.5"/>
+<text x="750.9788934088083" y="358.032" font-size="21" fill="#087869" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">26.34%</text>
+<path d="M 959.0 512 L 959.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="959.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10.03M</text>
+<circle cx="959.0" cy="297.96799999999996" r="8" fill="#087869" stroke="white" stroke-width="2.5"/>
+<text x="959.0" y="330.96799999999996" font-size="21" fill="#087869" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">41.16%</text>
+<text x="1042" y="185" font-size="27" fill="#B44924" text-anchor="start" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">联合成功率 ↑</text>
+<text x="1042" y="219" font-size="19" fill="#536777" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">自由生成，答案正确且整条轨迹合法</text>
+<path d="M 1107 512.0 L 1495 512.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="518.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0%</text>
+<path d="M 1107 460.0 L 1495 460.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="466.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">2%</text>
+<path d="M 1107 408.0 L 1495 408.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="414.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">4%</text>
+<path d="M 1107 356.0 L 1495 356.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="362.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">6%</text>
+<path d="M 1107 304.0 L 1495 304.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="310.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">8%</text>
+<path d="M 1107 252.0 L 1495 252.0" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1094" y="258.0" font-size="18" fill="#536777" text-anchor="end" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10%</text>
+<path d="M 1107 512 L 1495 512" stroke="#93A6B1" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="1146.00,485.72 1148.56,485.24 1151.12,484.76 1153.67,484.27 1156.23,483.78 1158.79,483.27 1161.35,482.75 1163.91,482.23 1166.47,481.70 1169.03,481.15 1171.58,480.60 1174.14,480.04 1176.70,479.46 1179.26,478.88 1181.82,478.29 1184.38,477.68 1186.93,477.07 1189.49,476.44 1192.05,475.81 1194.61,475.16 1197.17,474.50 1199.72,473.83 1202.28,473.15 1204.84,472.45 1207.40,471.75 1209.96,471.03 1212.52,470.30 1215.08,469.55 1217.63,468.79 1220.19,468.02 1222.75,467.24 1225.31,466.44 1227.87,465.63 1230.42,464.80 1232.98,463.96 1235.54,463.11 1238.10,462.24 1240.66,461.35 1243.22,460.45 1245.78,459.53 1248.33,458.60 1250.89,457.65 1253.45,456.69 1256.01,455.70 1258.57,454.70 1261.12,453.69 1263.68,452.65 1266.24,451.60 1268.80,450.53 1271.36,449.44 1273.92,448.34 1276.47,447.21 1279.03,446.06 1281.59,444.90 1284.15,443.71 1286.71,442.51 1289.27,441.28 1291.83,440.03 1294.38,438.76 1296.94,437.47 1299.50,436.16 1302.06,434.82 1304.62,433.46 1307.17,432.08 1309.73,430.68 1312.29,429.25 1314.85,427.79 1317.41,426.32 1319.97,424.81 1322.53,423.29 1325.08,421.73 1327.64,420.15 1330.20,418.54 1332.76,416.91 1335.32,415.25 1337.88,413.56 1340.43,411.84 1342.99,410.10 1345.55,408.32 1348.11,406.51 1350.67,404.68 1353.22,402.81 1355.78,400.92 1358.34,398.99 1360.90,397.03 1363.46,395.03 1366.02,393.01 1368.58,390.95 1371.13,388.86 1373.69,386.73 1376.25,384.57 1378.81,382.37 1381.37,380.14 1383.92,377.87 1386.48,375.56 1389.04,373.22 1391.60,370.84 1394.16,368.42 1396.72,365.96 1399.28,363.46 1401.83,360.92 1404.39,358.34 1406.95,355.72 1409.51,353.05 1412.07,350.35 1414.62,347.60 1417.18,344.81 1419.74,341.97 1422.30,339.09 1424.86,336.17 1427.42,333.20 1429.97,330.18 1432.53,327.11 1435.09,324.00 1437.65,320.84 1440.21,317.63 1442.77,314.37 1445.33,311.06 1447.88,307.70 1450.44,304.29 1453.00,300.82" stroke="#B44924" stroke-width="3.4" stroke-dasharray="9 6" fill="none"/>
+<path d="M 1146.0 512 L 1146.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1146.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.334M</text>
+<circle cx="1146.0" cy="500.04" r="8" fill="#B44924" stroke="white" stroke-width="2.5"/>
+<text x="1146.0" y="466.04" font-size="21" fill="#B44924" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">0.46%</text>
+<path d="M 1244.9788934088083 512 L 1244.9788934088083 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1244.9788934088083" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">1M</text>
+<circle cx="1244.9788934088083" cy="438.68" r="8" fill="#B44924" stroke="white" stroke-width="2.5"/>
+<text x="1244.9788934088083" y="421.68" font-size="21" fill="#B44924" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">2.82%</text>
+<path d="M 1453.0 512 L 1453.0 518" stroke="#93A6B1" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="1453.0" y="546" font-size="19" fill="#536777" text-anchor="middle" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">10.03M</text>
+<circle cx="1453.0" cy="307.64" r="8" fill="#B44924" stroke="white" stroke-width="2.5"/>
+<text x="1453.0" y="288.64" font-size="21" fill="#B44924" text-anchor="middle" font-weight="700" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">7.86%</text>
+<text x="780" y="594" font-size="20" fill="#142E42" text-anchor="middle" font-weight="500" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">模型参数量（对数刻度）</text>
+<path d="M 52 617 L 1508 617" stroke="#DCE5EA" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="53" y="654" font-size="19" fill="#536777" text-anchor="start" font-weight="400" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif">横轴取 log₁₀ 参数量。损失采用线性拟合，成功率采用逻辑回归。每个规模仅训练一次，虚线仅描述三个实测规模内的趋势。</text>
+</svg>

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="870" viewBox="0 0 1680 870">
+<rect width="100%" height="100%" fill="white"/>
+<defs><pattern id="end" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1,1 L1,-1 M0,7 L7,0 M6,8 L8,6" stroke="white" stroke-width="2.8"/></pattern></defs>
+<text x="50" y="58" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="36" fill="#132F42" text-anchor="start" font-weight="700">单纯形求解  /  到第几个对象仍保持全对？</text>
+<text x="50" y="104" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#4B6272" text-anchor="start" font-weight="400">第 j 项的比例为从第 1 项到第 j 项全部正确的题数，除以参考链至少有 j 项的题数。已结束的短链移出分母。</text>
+<path d="M1325,48 L1371,48" stroke="#A45930" stroke-width="4"/>
+<text x="1383" y="55" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" fill="#A45930" text-anchor="start" font-weight="600">单 σ</text>
+<path d="M1490,48 L1536,48" stroke="#006F83" stroke-width="4"/>
+<text x="1548" y="55" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" fill="#006F83" text-anchor="start" font-weight="600">双 σ</text>
+<path d="M50,137 L1630,137" stroke="#D9E4EB" stroke-width="1"/>
+<text x="48" y="192" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#132F42" text-anchor="start" font-weight="700">333K</text>
+<rect x="215.6" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="243.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="380.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="407.4" y="237" width="24" height="287" fill="#EFF4F6"/>
+<path d="M108.0,524 L539.0,524" stroke="#95A8B4" stroke-width="1.3"/>
+<text x="99.0" y="530" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">0%</text>
+<path d="M108.0,452.25 L539.0,452.25" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="99.0" y="458.25" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">25%</text>
+<path d="M108.0,380.5 L539.0,380.5" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="99.0" y="386.5" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">50%</text>
+<path d="M108.0,308.75 L539.0,308.75" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="99.0" y="314.75" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">75%</text>
+<path d="M108.0,237 L539.0,237" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="99.0" y="243" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">100%</text>
+<text x="118.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">1</text>
+<text x="145.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">2</text>
+<text x="172.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">3</text>
+<text x="200.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">4</text>
+<text x="227.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">5</text>
+<text x="255.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">6</text>
+<text x="282.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">7</text>
+<text x="309.79999999999995" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">8</text>
+<text x="337.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">9</text>
+<text x="364.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">10</text>
+<text x="392.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">11</text>
+<text x="419.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">12</text>
+<text x="446.79999999999995" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">13</text>
+<text x="474.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">14</text>
+<text x="501.59999999999997" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">15</text>
+<text x="529.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">16</text>
+<polyline fill="none" stroke="#A45930" stroke-width="3.6" stroke-linejoin="round" points="118.00,265.70 145.40,296.87 172.80,323.96 200.20,337.39 227.60,455.52 255.00,471.77 282.40,483.13 309.80,485.01 337.20,493.14 364.60,494.27 392.00,495.81 419.40,522.42 446.80,522.55 474.20,522.68 501.60,523.54 529.00,523.91"/>
+<rect x="113.0" y="260.7" width="10" height="10" fill="#A45930"/>
+<rect x="140.4" y="291.8682" width="10" height="10" fill="#A45930"/>
+<rect x="167.8" y="318.961" width="10" height="10" fill="#A45930"/>
+<rect x="195.2" y="332.3926" width="10" height="10" fill="#A45930"/>
+<rect x="222.6" y="450.5218" width="10" height="10" fill="#A45930"/>
+<rect x="250.0" y="466.766" width="10" height="10" fill="#A45930"/>
+<rect x="277.4" y="478.1312" width="10" height="10" fill="#A45930"/>
+<rect x="304.79999999999995" y="480.0093052109181" width="10" height="10" fill="#A45930"/>
+<rect x="332.2" y="488.13978494623655" width="10" height="10" fill="#A45930"/>
+<rect x="359.6" y="489.26736972704714" width="10" height="10" fill="#A45930"/>
+<rect x="387.0" y="490.81038047973533" width="10" height="10" fill="#A45930"/>
+<rect x="414.4" y="517.4234234234234" width="10" height="10" fill="#A45930"/>
+<rect x="441.79999999999995" y="517.5495495495495" width="10" height="10" fill="#A45930"/>
+<rect x="469.2" y="517.6756756756756" width="10" height="10" fill="#A45930"/>
+<rect x="496.59999999999997" y="518.5403587443947" width="10" height="10" fill="#A45930"/>
+<rect x="524.0" y="518.9074492099322" width="10" height="10" fill="#A45930"/>
+<polyline fill="none" stroke="#006F83" stroke-width="3.6" stroke-linejoin="round" points="118.00,278.73 145.40,312.83 172.80,336.24 200.20,346.52 227.60,485.25 255.00,494.27 282.40,501.44 309.80,502.93 337.20,507.03 364.60,507.62 392.00,509.82 419.40,523.18 446.80,523.31 474.20,523.37 501.60,523.91 529.00,524.00"/>
+<circle cx="118.0" cy="278.72979999999995" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="145.4" cy="312.8254" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="172.8" cy="336.2446" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="200.2" cy="346.5192" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="227.6" cy="485.255" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="255.0" cy="494.2668" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="282.4" cy="501.4418" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="309.79999999999995" cy="502.93196856906536" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="337.2" cy="507.0268817204301" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="364.6" cy="507.62034739454094" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="392.0" cy="509.81617038875106" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="419.4" cy="523.1801801801802" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="446.79999999999995" cy="523.3063063063063" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="474.2" cy="523.3693693693693" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="501.59999999999997" cy="523.9080717488789" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="529.0" cy="524.0" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<text x="48" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="start" font-weight="400">位置</text>
+<text x="177" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 5 项</text>
+<text x="279" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 6 项</text>
+<text x="381" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 11 项</text>
+<text x="483" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 12 项</text>
+<path d="M48,623 L541,623" stroke="#D9E4EB" stroke-width="1"/>
+<text x="48" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45930" text-anchor="start" font-weight="600">单 σ</text>
+<text x="177" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">23.86%</text>
+<text x="279" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">18.20%</text>
+<text x="381" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">9.82%</text>
+<text x="483" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">0.55%</text>
+<text x="48" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006F83" text-anchor="start" font-weight="600">双 σ</text>
+<text x="177" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">13.50%</text>
+<text x="279" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">10.36%</text>
+<text x="381" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">4.94%</text>
+<text x="483" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">0.29%</text>
+<text x="588" y="192" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#132F42" text-anchor="start" font-weight="700">1M</text>
+<rect x="755.6" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="783.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="920.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="947.4" y="237" width="24" height="287" fill="#EFF4F6"/>
+<path d="M648.0,524 L1079.0,524" stroke="#95A8B4" stroke-width="1.3"/>
+<text x="639.0" y="530" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">0%</text>
+<path d="M648.0,452.25 L1079.0,452.25" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="639.0" y="458.25" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">25%</text>
+<path d="M648.0,380.5 L1079.0,380.5" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="639.0" y="386.5" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">50%</text>
+<path d="M648.0,308.75 L1079.0,308.75" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="639.0" y="314.75" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">75%</text>
+<path d="M648.0,237 L1079.0,237" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="639.0" y="243" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">100%</text>
+<text x="658.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">1</text>
+<text x="685.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">2</text>
+<text x="712.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">3</text>
+<text x="740.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">4</text>
+<text x="767.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">5</text>
+<text x="795.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">6</text>
+<text x="822.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">7</text>
+<text x="849.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">8</text>
+<text x="877.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">9</text>
+<text x="904.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">10</text>
+<text x="932.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">11</text>
+<text x="959.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">12</text>
+<text x="986.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">13</text>
+<text x="1014.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">14</text>
+<text x="1041.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">15</text>
+<text x="1069.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">16</text>
+<polyline fill="none" stroke="#A45930" stroke-width="3.6" stroke-linejoin="round" points="658.00,258.01 685.40,283.15 712.80,305.59 740.20,313.86 767.60,401.85 795.00,442.84 822.40,457.65 849.80,458.78 877.20,468.04 904.60,470.29 932.00,484.30 959.40,512.08 986.80,513.72 1014.20,514.23 1041.60,522.53 1069.00,522.70"/>
+<rect x="653.0" y="253.0084" width="10" height="10" fill="#A45930"/>
+<rect x="680.4" y="278.1496" width="10" height="10" fill="#A45930"/>
+<rect x="707.8" y="300.59299999999996" width="10" height="10" fill="#A45930"/>
+<rect x="735.2" y="308.8586" width="10" height="10" fill="#A45930"/>
+<rect x="762.6" y="396.8528" width="10" height="10" fill="#A45930"/>
+<rect x="790.0" y="437.8364" width="10" height="10" fill="#A45930"/>
+<rect x="817.4" y="452.6456" width="10" height="10" fill="#A45930"/>
+<rect x="844.8" y="453.7781224152192" width="10" height="10" fill="#A45930"/>
+<rect x="872.2" y="463.0361869313482" width="10" height="10" fill="#A45930"/>
+<rect x="899.6" y="465.2913564929694" width="10" height="10" fill="#A45930"/>
+<rect x="927.0" y="479.2971464019851" width="10" height="10" fill="#A45930"/>
+<rect x="954.4" y="507.08108108108104" width="10" height="10" fill="#A45930"/>
+<rect x="981.8" y="508.7207207207207" width="10" height="10" fill="#A45930"/>
+<rect x="1009.2" y="509.22522522522524" width="10" height="10" fill="#A45930"/>
+<rect x="1036.6" y="517.5291479820628" width="10" height="10" fill="#A45930"/>
+<rect x="1064.0" y="517.7042889390519" width="10" height="10" fill="#A45930"/>
+<polyline fill="none" stroke="#006F83" stroke-width="3.6" stroke-linejoin="round" points="658.00,260.88 685.40,285.85 712.80,308.12 740.20,318.91 767.60,392.73 795.00,430.67 822.40,446.28 849.80,449.16 877.20,457.89 904.60,461.15 932.00,463.94 959.40,505.40 986.80,507.86 1014.20,508.74 1041.60,519.86 1069.00,520.95"/>
+<circle cx="658.0" cy="260.8784" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="685.4" cy="285.8474" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="712.8" cy="308.1186" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="740.2" cy="318.9098" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="767.6" cy="392.7262" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="795.0" cy="430.6676" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="822.4" cy="446.2804" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="849.8" cy="449.1639784946237" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="877.2" cy="457.88792390405297" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="904.6" cy="461.1519851116625" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="932.0" cy="463.9412737799835" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="959.4" cy="505.3963963963964" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="986.8" cy="507.85585585585585" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1014.2" cy="508.73873873873873" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1041.6" cy="519.8632286995515" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1069.0" cy="520.9458239277652" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<text x="588" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="start" font-weight="400">位置</text>
+<text x="717" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 5 项</text>
+<text x="819" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 6 项</text>
+<text x="921" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 11 项</text>
+<text x="1023" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 12 项</text>
+<path d="M588,623 L1081,623" stroke="#D9E4EB" stroke-width="1"/>
+<text x="588" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45930" text-anchor="start" font-weight="600">单 σ</text>
+<text x="717" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">42.56%</text>
+<text x="819" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">28.28%</text>
+<text x="921" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">13.83%</text>
+<text x="1023" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">4.15%</text>
+<text x="588" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006F83" text-anchor="start" font-weight="600">双 σ</text>
+<text x="717" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">45.74%</text>
+<text x="819" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">32.52%</text>
+<text x="921" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">20.93%</text>
+<text x="1023" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">6.48%</text>
+<text x="1128" y="192" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#132F42" text-anchor="start" font-weight="700">10M</text>
+<rect x="1295.6" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="1323.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="1460.0" y="237" width="24" height="287" fill="#EFF4F6"/>
+<rect x="1487.4" y="237" width="24" height="287" fill="#EFF4F6"/>
+<path d="M1188.0,524 L1619.0,524" stroke="#95A8B4" stroke-width="1.3"/>
+<text x="1179.0" y="530" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">0%</text>
+<path d="M1188.0,452.25 L1619.0,452.25" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="1179.0" y="458.25" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">25%</text>
+<path d="M1188.0,380.5 L1619.0,380.5" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="1179.0" y="386.5" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">50%</text>
+<path d="M1188.0,308.75 L1619.0,308.75" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="1179.0" y="314.75" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">75%</text>
+<path d="M1188.0,237 L1619.0,237" stroke="#D9E4EB" stroke-width="1.3"/>
+<text x="1179.0" y="243" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="end" font-weight="400">100%</text>
+<text x="1198.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">1</text>
+<text x="1225.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">2</text>
+<text x="1252.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">3</text>
+<text x="1280.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">4</text>
+<text x="1307.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">5</text>
+<text x="1335.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">6</text>
+<text x="1362.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">7</text>
+<text x="1389.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">8</text>
+<text x="1417.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">9</text>
+<text x="1444.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">10</text>
+<text x="1472.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">11</text>
+<text x="1499.4" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#132F42" text-anchor="middle" font-weight="700">12</text>
+<text x="1526.8" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">13</text>
+<text x="1554.2" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">14</text>
+<text x="1581.6" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">15</text>
+<text x="1609.0" y="554" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="17" fill="#4B6272" text-anchor="middle" font-weight="400">16</text>
+<polyline fill="none" stroke="#A45930" stroke-width="3.6" stroke-linejoin="round" points="1198.00,266.10 1225.40,295.15 1252.80,318.80 1280.20,326.08 1307.60,377.06 1335.00,425.73 1362.40,438.53 1389.80,439.73 1417.20,448.27 1444.60,452.61 1472.00,455.16 1499.40,493.79 1526.80,497.32 1554.20,498.65 1581.60,517.11 1609.00,517.52"/>
+<rect x="1193.0" y="261.1018" width="10" height="10" fill="#A45930"/>
+<rect x="1220.4" y="290.1462" width="10" height="10" fill="#A45930"/>
+<rect x="1247.8" y="313.795" width="10" height="10" fill="#A45930"/>
+<rect x="1275.2" y="321.0848" width="10" height="10" fill="#A45930"/>
+<rect x="1302.6" y="372.056" width="10" height="10" fill="#A45930"/>
+<rect x="1330.0" y="420.7312" width="10" height="10" fill="#A45930"/>
+<rect x="1357.4" y="433.53139999999996" width="10" height="10" fill="#A45930"/>
+<rect x="1384.8" y="434.7278742762614" width="10" height="10" fill="#A45930"/>
+<rect x="1412.2" y="443.2737799834574" width="10" height="10" fill="#A45930"/>
+<rect x="1439.6" y="447.6060794044665" width="10" height="10" fill="#A45930"/>
+<rect x="1467.0" y="450.1579818031431" width="10" height="10" fill="#A45930"/>
+<rect x="1494.4" y="488.7927927927928" width="10" height="10" fill="#A45930"/>
+<rect x="1521.8" y="492.3243243243243" width="10" height="10" fill="#A45930"/>
+<rect x="1549.2" y="493.64864864864865" width="10" height="10" fill="#A45930"/>
+<rect x="1576.6" y="512.1053811659193" width="10" height="10" fill="#A45930"/>
+<rect x="1604.0" y="512.5214446952596" width="10" height="10" fill="#A45930"/>
+<polyline fill="none" stroke="#006F83" stroke-width="3.6" stroke-linejoin="round" points="1198.00,257.66 1225.40,277.35 1252.80,294.23 1280.20,311.16 1307.60,359.95 1335.00,408.45 1362.40,422.80 1389.80,421.15 1417.20,431.83 1444.60,438.84 1472.00,441.81 1499.40,493.67 1526.80,497.58 1554.20,498.90 1581.60,512.33 1609.00,516.04"/>
+<circle cx="1198.0" cy="257.664" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1225.4" cy="277.3522" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1252.8" cy="294.2278" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1280.2" cy="311.1608" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1307.6" cy="359.95079999999996" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1335.0" cy="408.4538" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1362.4" cy="422.8038" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1389.8" cy="421.1523986765922" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1417.2" cy="431.8347808105873" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1444.6" cy="438.8376757650951" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1472.0" cy="441.8050041356493" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1499.4" cy="493.6666666666667" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1526.8" cy="497.5765765765766" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1554.2" cy="498.9009009009009" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1581.6" cy="512.3251121076233" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<circle cx="1609.0" cy="516.0406320541761" r="4.9" stroke="white" stroke-width="1.2" fill="#006F83"/>
+<text x="1128" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="start" font-weight="400">位置</text>
+<text x="1257" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 5 项</text>
+<text x="1359" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 6 项</text>
+<text x="1461" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 11 项</text>
+<text x="1563" y="608" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#4B6272" text-anchor="middle" font-weight="400">第 12 项</text>
+<path d="M1128,623 L1621,623" stroke="#D9E4EB" stroke-width="1"/>
+<text x="1128" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#A45930" text-anchor="start" font-weight="600">单 σ</text>
+<text x="1257" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">51.20%</text>
+<text x="1359" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">34.24%</text>
+<text x="1461" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">23.99%</text>
+<text x="1563" y="661" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#A45930" text-anchor="middle" font-weight="600">10.53%</text>
+<text x="1128" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" fill="#006F83" text-anchor="start" font-weight="600">双 σ</text>
+<text x="1257" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">57.16%</text>
+<text x="1359" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">40.26%</text>
+<text x="1461" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">28.64%</text>
+<text x="1563" y="703" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#006F83" text-anchor="middle" font-weight="600">10.57%</text>
+<path d="M50,741 L1630,741" stroke="#D9E4EB" stroke-width="1"/>
+<text x="50" y="787" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#4B6272" text-anchor="start" font-weight="400">横轴按生成顺序编号，图中显示前 16 个对象。第 5、6 项通常是反射点和它的函数值。第 12 项取决于前面的操作。</text>
+<text x="50" y="827" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" fill="#132F42" text-anchor="start" font-weight="600">10M 双 σ 在第 11 项仍有 1,385 / 4,836 题全对，到第 12 项剩 481 / 4,551 题。分母随参考链长度变化。</text>
+</svg>

@@ -9,7 +9,7 @@ import torch
 
 from .data import Batches, pack, validation_rows
 from .joint_mixed import (EOS, MAX_POSITIONS, PAD, POINT, SCALAR, SYMBOLS, TOKEN_ID,
-                          SplitSigmaDecoder)
+                          MixedDecoder, SplitSigmaDecoder)
 from .scoring import score, summarize
 from .solver import PREFIX
 from .runtime import setup, check_memory
@@ -152,14 +152,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--device", choices=("cuda", "cpu", "mps"), default="cuda")
     parser.add_argument("--sample-seed", type=int, help="Sample objects and values with this seed (default: greedy).")
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
     args = parser.parse_args()
     setup(args.device)
     saved = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     config = saved["config"]
-    model = SplitSigmaDecoder(**{k: config[k] for k in ("width", "ff_width", "layers", "heads")})
+    decoder = SplitSigmaDecoder if "value_log_sigma" in saved["state"] else MixedDecoder
+    model = decoder(**{k: config[k] for k in ("width", "ff_width", "layers", "heads")})
     model.load_state_dict(saved["state"])
     path = Path(__file__).resolve().parents[1] / "data" / f"short-{args.split}.jsonl"
     with path.open(encoding="utf-8") as handle:
