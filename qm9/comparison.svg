@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="872" viewBox="0 0 1540 872">
+<rect x="0" y="0" width="1540" height="872" fill="white" rx="0"/>
+<text x="48" y="62" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="35" font-weight="700" fill="#19354A" text-anchor="start">QM9 自主交错生成   /   分开槽位判断和坐标生成的条件 σ</text>
+<text x="49" y="107" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#4B6475" text-anchor="start">约 333K 参数，训练 3 轮。六组使用相同的 13,219 个极化率条件，每个条件生成一次。</text>
+<rect x="48" y="133" width="1444" height="1" fill="#D6E2E9" rx="0"/>
+<text x="48" y="186" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#19354A" text-anchor="start">模型与组件</text>
+<text x="376" y="186" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="600" fill="#4B6475" text-anchor="middle">槽位正确</text>
+<text x="532" y="186" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="600" fill="#4B6475" text-anchor="middle">SMILES 合法</text>
+<text x="691" y="186" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="600" fill="#4B6475" text-anchor="middle">间距合格</text>
+<text x="956" y="171" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="600" fill="#19354A" text-anchor="middle">三项联合通过</text>
+<text x="1340" y="171" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#19354A" text-anchor="middle">分开 σ 的主模型减去该组</text>
+<text x="1340" y="204" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="18" font-weight="400" fill="#4B6475" text-anchor="middle">百分点与配对 95% 区间</text>
+<text x="803" y="207" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="16" font-weight="400" fill="#4B6475" text-anchor="middle">0%</text>
+<rect x="803" y="224" width="1" height="484" fill="#D6E2E9" rx="0"/>
+<text x="878" y="207" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="16" font-weight="400" fill="#4B6475" text-anchor="middle">2%</text>
+<rect x="878" y="224" width="1" height="484" fill="#D6E2E9" rx="0"/>
+<text x="953" y="207" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="16" font-weight="400" fill="#4B6475" text-anchor="middle">4%</text>
+<rect x="953" y="224" width="1" height="484" fill="#D6E2E9" rx="0"/>
+<text x="1028" y="207" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="16" font-weight="400" fill="#4B6475" text-anchor="middle">6%</text>
+<rect x="1028" y="224" width="1" height="484" fill="#D6E2E9" rx="0"/>
+<text x="1103" y="207" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="16" font-weight="400" fill="#4B6475" text-anchor="middle">8%</text>
+<rect x="1103" y="224" width="1" height="484" fill="#D6E2E9" rx="0"/>
+<text x="48" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#4B6475" text-anchor="start">UniGenX 交错基线</text>
+<text x="376" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">93.14%</text>
+<text x="532" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">13.92%</text>
+<text x="691" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">29.62%</text>
+<rect x="803" y="244" width="164.5358953022165" height="28" fill="#4B6475" rx="4"/>
+<text x="978.5358953022164" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="start">4.39%</text>
+<text x="1294" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="700" fill="#19354A" text-anchor="end">+3.50</text>
+<text x="1316" y="266" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="400" fill="#4B6475" text-anchor="start">[+2.92, +4.09]</text>
+<rect x="48" y="299" width="1444" height="1" fill="#E9EFF3" rx="0"/>
+<text x="48" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#4B6475" text-anchor="start">+ V 拼接</text>
+<text x="376" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">94.24%</text>
+<text x="532" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">15.70%</text>
+<text x="691" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">32.51%</text>
+<rect x="803" y="326" width="205.1025039715561" height="28" fill="#4B6475" rx="4"/>
+<text x="1019.1025039715561" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="start">5.47%</text>
+<text x="1294" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="700" fill="#19354A" text-anchor="end">+2.42</text>
+<text x="1316" y="348" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="400" fill="#4B6475" text-anchor="start">[+1.81, +3.02]</text>
+<rect x="48" y="381" width="1444" height="1" fill="#E9EFF3" rx="0"/>
+<text x="48" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#4B6475" text-anchor="start">+ 联合打分与条件 σ</text>
+<text x="376" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="middle">99.57%</text>
+<text x="532" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">20.52%</text>
+<text x="691" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">30.14%</text>
+<rect x="803" y="408" width="259.0021938119374" height="28" fill="#4B6475" rx="4"/>
+<text x="1073.0021938119373" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="start">6.91%</text>
+<text x="1294" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="700" fill="#19354A" text-anchor="end">+0.98</text>
+<text x="1316" y="430" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="400" fill="#4B6475" text-anchor="start">[+0.35, +1.61]</text>
+<rect x="48" y="463" width="1444" height="1" fill="#E9EFF3" rx="0"/>
+<text x="48" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#4B6475" text-anchor="start">+ 两项组件</text>
+<text x="376" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">99.49%</text>
+<text x="532" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="middle">21.46%</text>
+<text x="691" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">30.95%</text>
+<rect x="803" y="490" width="247.08752553143202" height="28" fill="#4B6475" rx="4"/>
+<text x="1061.087525531432" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#4B6475" text-anchor="start">6.59%</text>
+<text x="1294" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="700" fill="#19354A" text-anchor="end">+1.30</text>
+<text x="1316" y="512" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="400" fill="#4B6475" text-anchor="start">[+0.68, +1.92]</text>
+<rect x="48" y="545" width="1444" height="1" fill="#E9EFF3" rx="0"/>
+<text x="48" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#6357AB" text-anchor="start">主模型 · 共享 σ</text>
+<text x="376" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">87.06%</text>
+<text x="532" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">19.50%</text>
+<text x="691" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">34.87%</text>
+<rect x="803" y="572" width="276.59051365458805" height="28" fill="#6357AB" rx="4"/>
+<text x="1090.590513654588" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#6357AB" text-anchor="start">7.38%</text>
+<text x="1294" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="23" font-weight="700" fill="#19354A" text-anchor="end">+0.51</text>
+<text x="1316" y="594" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21" font-weight="400" fill="#4B6475" text-anchor="start">[−0.11, +1.14]</text>
+<rect x="48" y="627" width="1444" height="1" fill="#E9EFF3" rx="0"/>
+<text x="48" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="600" fill="#087568" text-anchor="start">主模型 · 分开 σ</text>
+<text x="376" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">98.03%</text>
+<text x="532" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="400" fill="#19354A" text-anchor="middle">20.35%</text>
+<text x="691" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#087568" text-anchor="middle">37.31%</text>
+<rect x="803" y="654" width="295.88092896588245" height="28" fill="#087568" rx="4"/>
+<text x="1109.8809289658825" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="22" font-weight="700" fill="#087568" text-anchor="start">7.89%</text>
+<text x="1340" y="676" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20" font-weight="400" fill="#4B6475" text-anchor="middle">参照组</text>
+<rect x="48" y="728" width="1444" height="1" fill="#D6E2E9" rx="0"/>
+<text x="48" y="777" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20" font-weight="400" fill="#4B6475" text-anchor="start">前四组使用 UniGenX 的扩散头。两项组件为 V 拼接和带条件 σ 的联合打分。两组主模型均从条件高斯分布直接采样坐标。</text>
+<text x="48" y="823" font-family="Arial, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20" font-weight="400" fill="#4B6475" text-anchor="start">联合通过要求槽位顺序正确、SMILES 通过 RDKit 校验、坐标完整且原子间距均大于 0.4 Å。区间仅反映单次训练下的样本波动。</text>
+</svg>

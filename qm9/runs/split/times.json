@@ -1,0 +1,10 @@
+{
+  "seconds": {
+    "teacher": 2.3765859169980104,
+    "free": 37.3665170839995,
+    "geometry": 0.8175355829989712
+  },
+  "batch": 1024,
+  "draw_seed": 2026,
+  "geometry_seed": 47
+}
