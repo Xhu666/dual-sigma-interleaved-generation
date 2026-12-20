@@ -113,7 +113,7 @@ def generate(model, prefixes, scale, device, *, generator=None):
     return traces
 
 
-def evaluate(model, config, epoch, rows, output, device, *, sample_seed=None):
+def evaluate(model, config, epoch, rows, output, device, *, sample_seed=None, split="validation"):
     model.eval()
     scale = config["scale"]
     batch_size = config["micro_batch_size"]
@@ -135,14 +135,14 @@ def evaluate(model, config, epoch, rows, output, device, *, sample_seed=None):
                 print(f"free generation {len(results)}/{len(rows)}", flush=True)
     seconds = perf_counter() - started
     free = dict(seconds=seconds, **summarize(results))
-    metrics = dict(validation="short-validation.jsonl", epoch=epoch, device=device,
+    metrics = dict(split=split, validation=f"short-{split}.jsonl", epoch=epoch, device=device,
                    decoding="greedy" if generator is None else "sample", sample_seed=sample_seed,
                    batch_size=batch_size, torch_version=str(torch.__version__),
                    teacher_forced=teacher, max_positions=MAX_POSITIONS, free=free)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n",
                                           encoding="utf-8")
     n = free["samples"]
-    print(f"Validation NLL {teacher['joint_nll']:.6f} | "
+    print(f"{split} NLL {teacher['joint_nll']:.6f} | "
           f"answer {free['thresholds']['0.1']['both'] / n:.2%} | joint {free['joint'] / n:.2%}",
           flush=True)
     return metrics
@@ -154,11 +154,15 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--sample-seed", type=int, help="Sample objects and values with this seed (default: greedy).")
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
     args = parser.parse_args()
     setup(args.device)
     saved = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     config = saved["config"]
     model = SplitSigmaDecoder(**{k: config[k] for k in ("width", "ff_width", "layers", "heads")})
     model.load_state_dict(saved["state"])
-    evaluate(model.to(args.device), config, saved["epoch"], validation_rows(), args.output, args.device,
-             sample_seed=args.sample_seed)
+    path = Path(__file__).resolve().parents[1] / "data" / f"short-{args.split}.jsonl"
+    with path.open(encoding="utf-8") as handle:
+        rows = [json.loads(line)["sequence"] for line in handle]
+    evaluate(model.to(args.device), config, saved["epoch"], rows, args.output, args.device,
+             sample_seed=args.sample_seed, split=args.split)
