@@ -1,0 +1,9 @@
+{
+  "samples": 5000,
+  "reference_replay_joint": 5000,
+  "changed_layout_rounded_input": 0,
+  "changed_final_answer_rounded_input": 0,
+  "total_positions": 1086595,
+  "targets": 694276,
+  "longest": 333
+}

@@ -1,0 +1,70 @@
+{
+  "samples": 5000,
+  "updates": 9462,
+  "mean_updates": 1.8924,
+  "update_histogram": {
+    "0": 164,
+    "1": 1731,
+    "2": 1584,
+    "3": 1521
+  },
+  "terminations": {
+    "budget_exhausted": 4568,
+    "early": 284,
+    "at_limit": 148
+  },
+  "mean_output_tokens": 19.4546,
+  "output_length_histogram": {
+    "7": 164,
+    "11": 285,
+    "14": 1429,
+    "15": 21,
+    "18": 411,
+    "19": 1,
+    "21": 1134,
+    "22": 88,
+    "25": 548,
+    "26": 1,
+    "28": 891,
+    "29": 12,
+    "32": 15
+  },
+  "symbols": {
+    "REFLECT": 9462,
+    "CONTRACT_IN": 5006,
+    "ACCEPT_CONTRACT": 6367,
+    "RETURN": 5000,
+    "<EOS>": 5000,
+    "ACCEPT_REFLECT": 2701,
+    "CONTRACT_OUT": 1441,
+    "EXPAND": 1588,
+    "ACCEPT_EXPAND": 314,
+    "SHRINK": 80
+  },
+  "samples_with_symbol": {
+    "CONTRACT_IN": 3437,
+    "<EOS>": 5000,
+    "REFLECT": 4836,
+    "RETURN": 5000,
+    "ACCEPT_CONTRACT": 4004,
+    "ACCEPT_REFLECT": 2291,
+    "CONTRACT_OUT": 1311,
+    "EXPAND": 1415,
+    "ACCEPT_EXPAND": 303,
+    "SHRINK": 80
+  },
+  "update_paths": {
+    "contract_in_success": 4954,
+    "direct_reflect": 1427,
+    "contract_out_success": 1413,
+    "fallback_after_expand": 1274,
+    "expand": 314,
+    "contract_out_shrink": 28,
+    "contract_in_shrink": 52
+  },
+  "max_abs_coordinate": 4.20050298495967,
+  "function_evaluations": 32657,
+  "max_f": 416.157303833367,
+  "p99_f": 39.24643396567726,
+  "analytic_minimum_within_0_1": 287
+}

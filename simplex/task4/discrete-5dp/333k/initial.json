@@ -1,0 +1,66 @@
+{
+  "active": 4836,
+  "true_initial_reflect": 4746,
+  "checked_argmax_matches": 2206,
+  "checked_argmax_tokens": 2206,
+  "discrete": {
+    "early_return_active": 4270,
+    "reflect_active": 566,
+    "mean_updates": 0.167,
+    "zero_updates": 4425,
+    "initial_pass": 5,
+    "early_return_active_first3_trigger_stop": 3625,
+    "most_common_first": [
+      [
+        "0.0",
+        2137
+      ],
+      [
+        "1.0",
+        1307
+      ],
+      [
+        "2.0",
+        378
+      ],
+      [
+        "1.01888",
+        106
+      ],
+      [
+        "10.0",
+        74
+      ]
+    ]
+  },
+  "mixed": {
+    "early_return_active": 57,
+    "reflect_active": 4778,
+    "mean_updates": 1.8854,
+    "zero_updates": 85,
+    "initial_pass": 3485,
+    "early_return_active_first3_trigger_stop": 26,
+    "most_common_first": [
+      [
+        "4.634109554282175",
+        2
+      ],
+      [
+        "3.879753598163158",
+        1
+      ],
+      [
+        "1.6178833967216073",
+        1
+      ],
+      [
+        "4.97234394366062",
+        1
+      ],
+      [
+        "1.3839385262361452",
+        1
+      ]
+    ]
+  }
+}

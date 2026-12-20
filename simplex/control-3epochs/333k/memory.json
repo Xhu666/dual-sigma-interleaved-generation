@@ -1,0 +1,7 @@
+{
+  "phase": "train-eval",
+  "peak_observed_footprint_bytes": 879921816,
+  "sample_seconds": 0.1,
+  "stop_bytes": 19000000000,
+  "returncode": 0
+}

@@ -1,0 +1,105 @@
+{
+  "epoch": 3,
+  "teacher_forced": {
+    "all": {
+      "correct": 328843,
+      "targets": 694276,
+      "accuracy": 0.47364880825493033
+    },
+    "symbol": {
+      "correct": 34202,
+      "targets": 36959,
+      "accuracy": 0.9254038258610893
+    },
+    "digits": {
+      "correct": 141462,
+      "targets": 499871,
+      "accuracy": 0.2829970132294132
+    }
+  },
+  "max_total_tokens": 1024,
+  "mean_reference_tokens": 217.319,
+  "mean_reference_objects": 27.4546,
+  "mean_generated_tokens": 115.7204,
+  "free": {
+    "seconds": 61.82710820799912,
+    "samples": 5000,
+    "tolerance": 0.1,
+    "parseable": 4988,
+    "eos": 5000,
+    "matched": 356,
+    "legal": 0,
+    "joint": 0,
+    "converged": 420,
+    "replay_pass": 0,
+    "mean_updates": 1.4586,
+    "reference_mean_updates": 1.8924,
+    "first_layout_errors": {
+      "CONTRACT_IN -> EXPAND": 1167,
+      "ACCEPT_REFLECT -> EXPAND": 568,
+      "CONTRACT_IN -> ACCEPT_REFLECT": 377,
+      "ACCEPT_REFLECT -> ACCEPT_EXPAND": 342,
+      "ACCEPT_EXPAND -> ACCEPT_REFLECT": 43,
+      "REFLECT -> RETURN": 729,
+      "CONTRACT_OUT -> EXPAND": 510,
+      "CONTRACT_IN -> CONTRACT_OUT": 239,
+      "EXPAND -> ACCEPT_REFLECT": 89,
+      "CONTRACT_OUT -> ACCEPT_REFLECT": 115,
+      "EXPAND -> CONTRACT_IN": 41,
+      "CONTRACT_OUT -> CONTRACT_IN": 95,
+      "RETURN -> REFLECT": 128,
+      "ACCEPT_REFLECT -> CONTRACT_OUT": 59,
+      "ACCEPT_REFLECT -> CONTRACT_IN": 65,
+      "ACCEPT_CONTRACT -> scalar": 1,
+      "EXPAND -> CONTRACT_OUT": 61,
+      "ACCEPT_CONTRACT -> <EOS>": 6,
+      "REFLECT -> <EOS>": 1,
+      "SHRINK -> ACCEPT_CONTRACT": 8
+    },
+    "first_replay_error_positions": {
+      "8": 4396,
+      "9": 543,
+      "10": 55,
+      "11": 2,
+      "12": 4
+    },
+    "point_error": {
+      "count": 4988,
+      "mean": 0.5556015881230273,
+      "median": 0.47888474414257765,
+      "p90": 1.047752167524031
+    },
+    "value_error": {
+      "count": 4988,
+      "mean": 0.341912257899341,
+      "median": 0.16026734357835745,
+      "p90": 0.8603059658872053
+    },
+    "self_error": {
+      "count": 4988,
+      "mean": 0.5531044582765756,
+      "median": 0.2802358621640316,
+      "p90": 0.9575025479055483
+    },
+    "thresholds": {
+      "1.0": {
+        "point": 4412,
+        "value": 4602,
+        "both": 4072,
+        "matched_point": 319
+      },
+      "0.1": {
+        "point": 187,
+        "value": 1916,
+        "both": 94,
+        "matched_point": 24
+      },
+      "0.01": {
+        "point": 0,
+        "value": 295,
+        "both": 0,
+        "matched_point": 0
+      }
+    }
+  }
+}
