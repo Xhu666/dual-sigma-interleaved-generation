@@ -1,56 +1,100 @@
-# 单纯形搜索中的异构思维链生成
+**English** · [简体中文](README.zh-CN.md)
 
-[四项任务合并报告](task3-4/report.pdf) · [答辩展示](task3-4/defense/答辩展示.pdf) · [讲稿与问答](task3-4/defense/讲稿与问答.pdf) · [Overleaf 工程](task3-4/writing/Overleaf.zip) · [AI 辅助记录](ai_usage.md) · [下载整个仓库 ZIP](https://github.com/Xhu666/dual-sigma-interleaved-generation/archive/refs/heads/main.zip)
+![UniSigma • Unified modeling of discrete and continuous objects](report/figures/unisigma.svg)
 
-**[任务一、二原稿](report/report.pdf)**　[可编辑 Word](report/report.docx) · [报告插图](report/figures/) · [任务三、四交付清单](TASKS.md)
+<div align="center">
 
-**任务一**将 Nelder–Mead 单纯形搜索写成离散指令、连续标量和二维点交错的序列，提供参考求解器与独立轨迹检查器。**任务二**用双 σ 自回归模型自主决定下一项的类型和数值。一个 σ 参与候选对象打分，另一个 σ 控制给定类型后的连续值分布。模型只看题目的前 8 个对象和自己已生成的历史，支持贪心解码与随机采样。
+[Quick start](#quick-start)　·　[Reproduction guide](REPRODUCE.md)　·　[Model](simplex/simplex/joint_mixed.py)　·　[Documentation](#documentation)　·　[Download ZIP](https://github.com/Xhu666/UniSigma/archive/refs/heads/main.zip)
 
-3.16M 模型在 5,000 道测试题中答对 **4,162 道（83.24%）**，其中 **3,109 道（62.18%）** 同时通过完整的求解链检查。报告用测试集第 45 题展示完整生成过程，第 439 题展示答案正确但中间计算超出容差的情况。
+</div>
 
-**任务三**研究共享 σ 对槽位选择和数值拟合的约束。在十二个等距候选的反例中，固定查询和嵌入后，双 σ 将最优单步损失降低 0.811821 nat。[独立报告](task3-4/writing/task3/task3.pdf) · [文献与推导](report/task3-theory.md) · [BibTeX](report/task3-references.bib) · [机制检验](task3-4/results/checks.json)
+# UniSigma · Unified modeling of discrete and continuous objects
 
-**任务四**在相同的 5,000 道测试题上比较约 1M 参数、固定训练三轮的模型。共享 σ、五位小数全离散、双 σ 的联合成功率分别为 2.84%、0.00%、4.10%。双 σ 比共享 σ 净多通过 63 题，其中 62 题来自一步题。[测试结果与复算](task3-4/) · [三组结果表](task3-4/results/summary_abc.csv) · [归档权重和验证结果](simplex/task4/)
+A Nelder–Mead solver issues a reflection command, computes a two-dimensional point, then evaluates a scalar function. **Can a single autoregressive model predict all three, with one position per object?**
 
-## 材料索引
+UniSigma embeds symbols, scalars and vectors in a common space. A Transformer reads their history. A joint decoder predicts which object comes next and, for a continuous object, its value. We study this approach with [Nelder–Mead optimization](simplex/), where a checker can replay each step, and [QM9](qm9/), where the model predicts molecular symbols and 3D coordinates.
 
-| 内容 | 文件和说明 |
-|---|---|
-| 任务一 · 数据与求解 | [训练集](simplex/data/short-train.jsonl) · [验证集](simplex/data/short-validation.jsonl) · [测试集](simplex/data/short-test.jsonl) · [划分清单](simplex/data/splits.json) · [求解器](simplex/simplex/solver.py) · [检查器](simplex/simplex/checker.py) |
-| 任务二 · 模型与推理 | [环境与命令](simplex/) · [解码器](simplex/simplex/joint_mixed.py) · [训练](simplex/train.py) · [生成](simplex/simplex/evaluate.py) · [评分](simplex/simplex/scoring.py) |
-| 任务三 · 数学与验证 | [复测约定](task3-4/protocol.md) · [十二候选反例](task3-4/src/counterexample.py) · [复制、干预与梯度统计](task3-4/src/verify.py) |
-| 任务四 · 同题测试 | [配置](task3-4/configs/experiments.json) · [三组逐题预测](task3-4/outputs/) · [配对分析](task3-4/results/paired.json) · [步数](task3-4/results/steps_abc.csv) · [分支](task3-4/results/branches_abc.csv) |
-| 三档主实验 | [训练记录总表](simplex/runs/) · [333K](simplex/runs/333k/) · [1M](simplex/runs/1m/) · [3.16M](simplex/runs/3.16m/) |
-| 参数规模与预测 | [三档早停模型的拟合与区间](simplex/scaling/) · [固定三轮训练的五点检验](simplex/control-3epochs/) |
-| 跨任务泛化性检验 | [QM9 实验与 UniGenX 对照](qm9/) · [数据划分](qm9/data/) · [六组权重和逐分子记录](qm9/runs/) · [配对比较](qm9/comparison.json) |
+## How the model works
 
-## 任务二 · 数据与早停主实验结果
+![The 333K model and the value path inside one attention head](report/figures/architecture.en.png)
 
-更新预算统一为 1–3 轮。训练集按原始生成器和种子 43 重建，共 100,000 题。验证集为种子 44 的 5,000 题，用于学习率调度、早停和选模。测试集沿用种子 20261219 的 5,000 道独立复核题，保持原始顺序。该批题曾用于选模后的权重比较，随后指定为测试集。归档记录中的 `fresh` 与此处的 `test` 指同一批题。
+*The 333K model from slide 11. Each of four heads concatenates a 24D value vector with a 24D slice of the original embedding. The diagram shows a single conditional scale. The dual-σ decoder learns separate slot and value scales.*
 
-| 模型 | 最佳轮次 | 验证联合成功率 | 测试答案正确率 | 测试整链合法且答案正确 |
-|---|---:|---:|---:|---:|
-| 333K | 29 | 41.66% | 70.80% | 42.48% |
-| 1M | 41 | 54.36% | 80.28% | 55.82% |
-| 3.16M | 38 | 61.22% | 83.24% | 62.18% |
+Here are three consecutive predictions from test case 45. The table rounds values to four decimal places for display. The model reads and writes continuous values directly.
 
-主表采用贪心解码。三档目录都包括选中权重、配置、训练日志、逐轮统计，以及验证集和测试集的每题输出与评分。3.16M 另含第 33 轮权重及续训配置。三个规模的训练策略有差异，详见[训练记录](simplex/runs/)。
+| Output | Command | 2D point | Function value |
+| --- | --- | --- | --- |
+| Prediction | `REFLECT` | `(0.4797, 0.7711)` | `0.4872` |
+| Representation | A learned point | A point on an affine plane | A point on an affine line |
 
-## 两项补充实验
+1. **Unified embedding.** The [embedding layer](simplex/simplex/joint_mixed.py) looks up symbols and maps numeric objects through affine transformations. Each object occupies one position, regardless of its dimension.
+2. **Joint decoding.** The [Transformer](simplex/simplex/model.py) produces a query. The decoder evaluates a Gaussian kernel at each symbol and integrates it along the scalar line and the coordinate plane. Normalizing these masses gives a distribution over ten symbols and two continuous slots.
+3. **Two scales.** The slot scale $\sigma_s$ controls the probabilities of the candidates. The value scale $\sigma_v$ describes uncertainty within the chosen continuous slot. [Greedy decoding](simplex/simplex/evaluate.py) feeds back the conditional mean. Stochastic decoding draws from the conditional distribution.
 
-**规模拟合。** 三档早停模型的联合成功率随参数量增加而提高。三点恰好能确定含三个自由参数的饱和幂律，10M 结果为外推。另一组实验把训练固定在 3 个 epoch，用 333K、1M 和 10M 预测 3.16M 与 31.6M，再用五个实测点重拟合。31.6M 的联合成功率比预测低 11.45 个百分点。两套结果按各自的训练条件单列。
+[Derivation and gradients](report/task3-theory.md) · [Twelve-candidate counterexample](task3-4/src/counterexample.py) · [Parameter copying and scale interventions](task3-4/results/checks.json)
 
-**QM9 泛化性检验。** 六组约 333K 参数的模型在 QM9 上分别从头训练 3 个 epoch，自主交错生成 SMILES 和 XYZ。双 σ 模型与本地 UniGenX 交错基线的联合通过率分别为 7.89% 和 4.39%。这项实验检验建模方法在另一类任务上的适用性，未使用官方权重，也未将单纯形权重直接迁移到分子任务。指标定义及限制见 [QM9 说明](qm9/)。
+## Quick start
 
-## 使用方法
-
-从 ZIP 解压后进入仓库根目录，按 [单纯形环境说明](simplex/) 建立独立 Python 环境并安装依赖。已有权重可以直接用于单题演示。
+Run these commands from the repository root with Python 3.12. The first command needs only the standard library. It replays archived predictions for three models.
 
 ```bash
-cd simplex
-python demo.py
+python3 -B task3-4/src/offline.py
 ```
 
-批量评估、随机采样、从头训练和统计复算的命令在 [simplex/README.md](simplex/README.md)。QM9 使用单独的依赖与[运行说明](qm9/README.md)。大文件可通过首页的 ZIP 链接整体下载。
+To generate a complete trajectory on CPU, load the 3.16M checkpoint in an isolated environment.
 
-任务一、二使用原有训练和评估记录。同步任务三、四时，用本仓库的解码器复核了反例，并从保存的预测复算了七张统计表。未重新训练模型或测量生成耗时。
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r simplex/requirements.txt
+python simplex/demo.py
+```
+
+The demo reads the first eight objects of case 45. It calls the reference solver only after generation ends. Inspect `sequence`, `replay_error` and `joint` in the output. The [reproduction guide](REPRODUCE.md) covers rescoring predictions, generating from weights and training from scratch.
+
+## Results
+
+### Can the model solve a problem from start to finish?
+
+Each problem allows one to three simplex updates. A correct answer requires both the Euclidean error of the returned point and the absolute error of the function value to be below 0.1. **Joint success** also requires the entire trace to pass [independent replay](simplex/simplex/checker.py). We selected checkpoints by validation negative log-likelihood (NLL) and decoded greedily on the same 5,000 test problems.
+
+| Early-stopped model | Selected epoch | Answer accuracy | Joint rate | Joint successes |
+| --- | ---: | ---: | ---: | --- |
+| [333K](simplex/runs/333k/) | 29 | 70.80% | 42.48% | [2,124 / 5,000](simplex/runs/333k/test/metrics.json) |
+| [1M](simplex/runs/1m/) | 41 | 80.28% | 55.82% | [2,791 / 5,000](simplex/runs/1m/test/metrics.json) |
+| [3.16M](simplex/runs/3.16m/) | 38 | **83.24%** | **62.18%** | [3,109 / 5,000](simplex/runs/3.16m/test/metrics.json) |
+
+The 3.16M model answered 4,162 problems correctly. Of these, 1,053 failed an intermediate check. Case 439 in the [report](task3-4/report.pdf) illustrates this distinction. [Training and stopping policies](simplex/runs/) differed across sizes. The test set had previously been used to compare checkpoints after selection.
+
+### What changes when the two scales are learned separately?
+
+We fixed the parameter budget at about 1M and trained for three epochs (4,695 updates). Models A and C share the same backbone. Model B also changes the encoding, sequence length and network configuration, so it provides a system-level comparison.
+
+| Three-epoch model | Answer accuracy | Joint rate | Joint successes |
+| --- | ---: | ---: | ---: |
+| [A · Shared σ](task3-4/outputs/A/) | 27.18% | 2.84% | 142 |
+| [B · Discrete, five decimals](task3-4/outputs/B/) | 2.20% | 0.00% | 0 |
+| [C · Dual σ](task3-4/outputs/C/) | 30.02% | **4.10%** | **205** |
+
+Dual σ solved **63 more problems** than shared σ, a gain of **1.26 percentage points**. One-step problems accounted for 62 of those 63. The [paired 95% interval](task3-4/results/paired_abc.csv) was 0.66 to 1.86 percentage points. With one training seed per model, it captures only variation across problems. [Breakdown by step count](task3-4/results/steps_abc.csv) · [Full comparison](task3-4/)
+
+### Additional experiments
+
+- **Scaling.** We extrapolated to 10M from [three early-stopped models](simplex/scaling/). A separate [five-size study](simplex/control-3epochs/) tested forecasts at 3.16M and 31.6M after three epochs. The 31.6M model fell 11.45 percentage points below its predicted validation joint success rate.
+- **Molecular modeling.** We trained six models of about 333K parameters from scratch on QM9 for three epochs. Dual σ, shared σ and a local UniGenX baseline passed all checks in 7.89%, 7.38% and 4.39% of cases. The checks cover layout, SMILES validity and atom separation. Chemical stability remains untested. [QM9 results](qm9/)
+
+## Documentation
+
+| Topic | Where to start |
+| --- | --- |
+| Reproduction | [Guide](REPRODUCE.md) · [Environment and commands](simplex/) · [Data splits](simplex/data/splits.json) |
+| Theory | [Affine subspaces and dual σ](report/task3-theory.md) · [References](report/task3-references.bib) · [Study protocol](task3-4/protocol.md) |
+| Implementation | [Solver](simplex/simplex/solver.py) · [Decoder](simplex/simplex/joint_mixed.py) · [Training](simplex/train.py) · [Scoring](simplex/simplex/scoring.py) |
+| Model size | [Selected checkpoints](simplex/runs/) · [Early stopping](simplex/scaling/) · [Three-epoch forecasts](simplex/control-3epochs/) |
+| Validation studies | [Baselines](simplex/task4/) · [Paired report](simplex/task4/report.md) · [Shared σ](simplex/task4/shared/) · [Dual σ and first errors](simplex/task4/sigma/) |
+| Discrete baseline | 333K [protocol](simplex/task4/discrete-5dp/333k/protocol.md) and [report](simplex/task4/discrete-5dp/333k/report.md) · 1M [protocol](simplex/task4/discrete-5dp/1m/protocol.md) and [report](simplex/task4/discrete-5dp/1m/report.md) |
+| Paired test | [Theory and experiments](task3-4/) · [Predictions](task3-4/outputs/) · [Data dictionary](task3-4/results/) |
+| QM9 | [Methods](qm9/) · [Six checkpoints](qm9/runs/) · [Paired contrasts](qm9/comparison.json) |
+| Project notes | [Checklist](TASKS.md) · [Talk script](task3-4/defense/逐页讲稿.md) · [Q&A](task3-4/defense/答辩问答.md) · [Report integration](task3-4/writing/integrate/) · AI assistance [I](ai_usage.md) and [II](task3-4/ai_usage.md) |
+
+[中文主页](README.zh-CN.md) · Original Chinese materials · [Full report](task3-4/report.pdf) · [Tasks 1–2](report/report.docx) · [Overleaf project](task3-4/writing/Overleaf.zip)

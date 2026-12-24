@@ -1,20 +1,22 @@
-# AI 辅助研究记录
+**English** · [简体中文](ai_usage.zh-CN.md)　|　[UniSigma](../README.md)
 
-## 选题与分工
+# Research contributions and AI assistance
 
-项目组确定分支数值程序与可变槽位，提出将候选选择和数值预测的尺度拆开。成员提供了任务一、二报告、代码、训练权重及任务三的五步研究方向。项目组原记录见[固定版本](https://github.com/Xhu666/dual-sigma-interleaved-generation/tree/397a556db8a7febe79e03d2b9d8937873bc4d061)。本次沿用原训练成果，数学推导、新评测和材料整理由 AI 辅助完成。
+## Topic and roles
 
-| 环节 | 人员决策、AI 建议与实际改动 | 核验方式及证据 |
-|---|---|---|
-| 任务一 | 小组确定操作与标量、二维点交错的分支过程。原阶段 AI 协助整理独立检查规则。此次补写标准库生成器、求解和回放程序。 | 原项目留有独立求解器、检查器与六类注错验收。本次重建 110,000 条轨迹，核对划分与 6 个注错位置。见 `origin/generation_check.json`。 |
-| 任务二 | 组员确定双尺度设计并要求随机采样接口。原阶段 AI 协助实现候选积分、条件高斯似然及模型代码。组内完成原训练，原报告记录了采样验收。 | 本次重算归档主模型验证、测试逐题记录，联合成功为 3,061 和 3,109。训练、早停和随机采样验收的数据来源于原组记录。本次没有重新训练主模型。 |
-| 任务三 | 按组内给出的混合测度、仿射积分、耦合、包含关系、单因素实验五步方向展开。AI 辅助把等距构造落实到实际的十二个候选，求两个全局最优值，补充尺度头复制、单独倍增数值尺度和梯度抵消量的检查。 | `src/affine_decoder.py` 直接按几何定义计算，`src/counterexample.py` 调用实际解码器。对 97,804 个有效目标位置核对复制等价性。5,000 对贪心轨迹在倍增干预前后逐项一致。见 `results/checks.json`。 |
-| 任务四 | AI 辅助选取具有 A、B、C 三份权重的 1M 同预算档位，在测试集上复评，补充按题配对、实际步数及分支统计，检查 B 的输出舍入。 | A、C 重复贪心推理的逐题文件相同，B 完成一次自由生成。原评分器及独立回放均核对 15,000 条预测。五位小数参考输出全部通过。见 `results/repeat_check.json`、`results/checks_abc.json` 和 `results/offline_check.json`。 |
-| 写作与汇报 | 保留小组前七页原稿。AI 协助新增数学与实验章节、制作等高线图、讲稿和展示页，并检查题号、公式与统计口径。 | 两个方向的成败案例可直接定位 `outputs/A` 和 `outputs/C` 中第 117、147 行。七张结果表由 `src/recheck.py` 重新计算比对。 |
+The team chose a branching numerical program with variable slots and proposed separate scales for candidate selection and numeric prediction. Members supplied the first two reports, code, trained weights and five research steps for Task 3. See the [original snapshot](https://github.com/Xhu666/UniSigma/tree/397a556db8a7febe79e03d2b9d8937873bc4d061). The study reused existing training runs. AI assisted with derivations, new evaluations and presentation materials.
 
-## 证据边界
+| Stage | Decisions and assistance | Evidence |
+| --- | --- | --- |
+| Task 1 | The team defined a branching process over actions, scalars and 2D points. AI helped define independent checks. The extension added standard-library generation, solution and replay code. | Earlier work included an independent solver and checker and six injected errors. The extension rebuilt 110,000 traces and checked splits and all six error locations. See [generation records](origin/generation_check.json). |
+| Task 2 | Team members chose dual scales and requested sampling. AI assisted with candidate integration, Gaussian likelihoods and implementation. The team conducted training and recorded sampling checks. | Rescoring the main archive gave 3,061 validation and 3,109 test joint successes. Training, stopping and sampling evidence comes from earlier records. The main model was not retrained for this study. |
+| Task 3 | The team specified mixed measures, affine integration, coupling, model inclusion and a one-factor experiment. AI helped construct twelve equidistant candidates, solve both optima and check copying, doubling and cancellation. | [Independent geometry](src/affine_decoder.py) and [actual decoder](src/counterexample.py). Copying agreed on 97,804 targets. Doubling preserved 5,000 greedy trace pairs. See [checks](results/checks.json). |
+| Task 4 | AI assisted with selecting matched 1M A/B/C weights, test evaluation, pairing, step and branch analyses and B rounding checks. | A and C gave identical files across repeated greedy runs. B ran once. Original and independent scoring covered 15,000 predictions. All rounded reference outputs passed. See [repeatability](results/repeat_check.json), [rounding](results/checks_abc.json) and [offline replay](results/offline_check.json). |
+| Writing | The original seven pages were retained. AI assisted with mathematical and empirical sections, contour plot, script, slides and checks of case numbers, equations and metrics. | Rows 117 and 147 of [A](outputs/A/) and [C](outputs/C/) show contrasting outcomes. [Recheck](src/recheck.py) recalculated seven tables. |
 
-- 本次新增程序执行与比对由 AI 在计算环境完成。关于成员已做的验证，仅依据项目组已有报告和仓库记录。没有将本次自动核查写成学生个人手工复现。
-- A/C 的预期是在已知历史验证结果后、本次复测前写下的。原复核题曾用于其他模型的选模后比较。B、舍入检验及分组诊断为补充分析。每组只有一个训练种子，区间仅描述题目抽样误差。
-- 项目组提出双尺度。本文的反例证明固定表示下存在严格改进，无法证明测试集提升由梯度抵消减少所致。两步和三步题合计仅净增 1 题。
-- 生成时未调用外部语言模型或参考求解器。实际三组预测和数值均来自项目代码运行或归档复算。大模型只参与研究、实现、检查与写作。
+## Scope of evidence
+
+- AI executed the added checks in the computing environment. Claims about prior team work rely on existing reports and records. Automated checks are attributed separately from manual student work.
+- The A/C prediction followed historical validation but preceded the new comparison. The review cases had previously served other post-selection comparisons. B, rounding and subgroup diagnostics are supplementary. One seed per model limits intervals to problem sampling.
+- The team proposed dual scales. The example proves strict improvement at fixed representations. It does not identify reduced cancellation as the cause of the test gain. Two- and three-step problems gained one success combined.
+- The generator used no external language model or reference solver. All model predictions and scores came from project code or archived results. AI assisted with research, implementation, checking and writing.

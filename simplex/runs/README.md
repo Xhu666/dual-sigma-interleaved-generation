@@ -1,15 +1,17 @@
-# 三档双 σ 模型
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
 
-所有规模都用种子 43 的十万道短预算训练题，在同一批 5,000 道验证题上按最低联合负对数似然选模。测试集沿用原独立复核集。
+# Three dual-σ checkpoints
 
-| 参数量 | 最佳轮次 / 早停轮次 | 验证 NLL | 验证答案正确率 | 验证联合成功率 | 测试答案正确率 | 测试联合成功率 |
+Each size uses the same 100,000 short problems (seed 43). We selected the minimum joint NLL on 5,000 validation cases. Test results use the original review set.
+
+| Parameters | Best / stop epoch | Val NLL | Val answer | Val joint | Test answer | Test joint |
 |---|---:|---:|---:|---:|---:|---:|
 | [333,968](333k/) | 29 / 34 | −4.096 | 71.38% | 41.66% | 70.80% | 42.48% |
 | [1,000,057](1m/) | 41 / 46 | −4.851 | 80.58% | 54.36% | 80.28% | 55.82% |
 | [3,162,914](3.16m/) | 38 / 46 | −4.910 | 83.54% | 61.22% | 83.24% | 62.18% |
 
-每个目录均含选中权重 `best.pt`、实际配置 `config.json`、逐轮记录 `epochs.csv`、训练进度 `train.jsonl` 和验证、测试两个目录。后两者分别提供每题自主生成及评分 `predictions.jsonl` 与汇总 `metrics.json`。联合成功要求答案正确且整链合法，不能与只检查整链的 legal 列互换。主表采用贪心解码。3.16M 另含五组随机采样验证记录。
+Each directory contains `best.pt`, `config.json`, `epochs.csv`, `train.jsonl` and separate validation and test folders. Each split contains per-case outputs and scores in `predictions.jsonl` and aggregates in `metrics.json`. Joint success requires both an accurate answer and a valid trace. The `legal` field covers trace validity alone. The 3.16M run includes [five random sampling seeds](3.16m/sampling/) with a JSON summary and JSONL predictions for each.
 
-测试文件由 `fresh-20261219.jsonl` 按原顺序改名为 `short-test.jsonl`。测试结果保留归档时的元数据，原始标签 fresh 指这批题，`used_for_selection=false`。测试集曾用于选模后复核与不同权重的比较，后续沿用该称呼不改变既有的实验过程。
+We renamed `fresh-20261219.jsonl` to `short-test.jsonl` without reordering rows. Historical metadata retains `fresh` and `used_for_selection=false`. These cases were previously used to check and compare selected weights.
 
-前两个规模使用 0.00003 的学习率下限，到达下限后早停耐心为 5 轮。3.16M 从第 33 轮重置 AdamW，保留历史学习率调度进度，最终不设正下限，早停耐心 8 轮。第 33 轮权重与初始配置是继续训练的起点。三档使用的训练策略有差别，观察增幅不可全部归因于参数量。
+The two smaller models used a minimum learning rate of 0.00003 and patience of five epochs at that floor. The 3.16M run reset AdamW after epoch 33, retained scheduler progress and ultimately used a zero floor with patience eight. We include the epoch 33 checkpoint and initial configuration. Different policies confound the effect of parameter count.

@@ -1,17 +1,19 @@
-# AI 辅助记录
+**English** · [简体中文](ai_usage.zh-CN.md)　|　[UniSigma](README.md)
 
-任务三、四的数学论证、复测、报告与答辩分工见[组员研究记录](task3-4/ai_usage.md)。
+# AI assistance record
 
-## 任务一和任务二
+See the [team record](task3-4/ai_usage.md) for the derivations, evaluations, report and defense in Tasks 3–4.
 
-下表记录任务一、任务二及两项补充实验的分工。核验依据来自研究期间留存的记录。
+## Tasks 1 and 2
 
-| 环节 | 人员决策与 AI 辅助 | 核验依据 |
-|---|---|---|
-| 任务定义 | 组员明确选择分支数值程序与可变槽位。AI 协助把搜索过程整理成离散操作、标量、二维点交错的序列，并整理独立检查规则。 | 参考求解器与检查器采用分开的实现。表 3 的算例由程序实际求解，六种注错均在指定位置被检出。 |
-| 概率建模 | 组员提出把槽位判断与坐标生成的 σ 分开。AI 协助推导候选空间的积分分数、条件高斯似然及训练损失，并协助实现模型。 | 项目中的联合似然单元测试对照分类分布与条件高斯的对数概率和梯度，另测缓存与完整前缀的输出一致性。 |
-| 采样接口 | 组员要求补齐随机采样。AI 建议按归一化候选概率抽取对象，再按独立的数值尺度抽取标量或二维点。主要结果沿用贪心解码。 | 检查采样比例、连续值均值与标准差、两坐标相关性和实际回写。使用 5 个固定种子完成每次 5,000 题的采样验收。 |
-| 验收与报告 | AI 协助重建数据、整理数学表达、绘图、撰写章节和制作复算脚本。 | 重新检查 11 万条参考轨迹，核对逐题原始输出，复算验证集与测试集两组统计，核对第 45 题成功与第 439 题失败的具体位置。 |
-| 规模与泛化性检验 | 组员选定规模和实验条件。AI 协助整理三档早停训练记录、五点拟合与 QM9 同预算对照。 | 归档中保留规模预测、逐题输出、各模型配置与配对统计。 |
+This account covers the first two tasks and both supplementary studies. The evidence comes from records retained during the research.
 
-模型推理只接收题目前缀和自己生成的历史。生成过程中没有调用外部语言模型或参考求解器。测试集沿用原独立复核题。公开版本重整了文件和复现入口，发布时未重新执行实验或验证。
+| Stage | Team decisions and AI assistance | Evidence |
+| --- | --- | --- |
+| Task definition | The team chose a numerical program with branches and variable slots. AI helped represent commands, scalars and 2D points as one sequence and specify replay rules. | Independent implementations of the solver and checker. The solver produced the example in Table 3 and the checker located all six injected errors. |
+| Probability model | The team proposed separate scales for slot choice and coordinate generation. AI helped derive integrated candidate scores, conditional Gaussian likelihood and loss, and helped implement the model. | Project tests compared log probabilities and gradients against categorical and conditional Gaussian distributions, and cached outputs against full prefixes. |
+| Sampling | The team requested stochastic sampling. AI proposed sampling from normalized candidate probabilities and then using the independent value scale for scalars and points. Main results use greedy decoding. | Checks covered frequencies, means, standard deviations, coordinate correlation and feedback. Five fixed seeds each covered 5,000 cases. |
+| Acceptance and writing | AI helped reconstruct data, refine notation, plot figures, draft sections and implement analysis scripts. | The project checked 110,000 reference traces and individual outputs, recomputed validation and test statistics and identified the success in case 45 and failure in case 439. |
+| Scaling and transfer | The team chose sizes and conditions. AI helped organize three early-stopped histories, five-size fits and the matched QM9 comparison. | The archive retains forecasts, predictions, configurations and paired statistics. |
+
+Inference uses only the problem prefix and generated history. The generator calls neither the reference solver nor an external language model. Test cases come from the original review set. The initial publication reorganized files and commands without rerunning the experiments.

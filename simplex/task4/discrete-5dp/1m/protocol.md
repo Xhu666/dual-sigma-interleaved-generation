@@ -1,29 +1,30 @@
-# 五位小数全离散模型的 1M 对照
+**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../../../../README.md)
 
-## 数据与模型
+# Protocol · 1M five-decimal discrete baseline
 
-原实验的训练入口读取[1M 异构模型配置](../../shared/1m/config.json)，沿用原采样器和题序，种子 43 生成 100,000 道训练题。每题的迭代预算 K 在 1 到 3 间离散均匀抽取。验证使用种子 44 的同一批 [5,000 道题](../../../data/short-validation.jsonl)，评估仅使用验证集。参考求解器在原始精度下标注，逐题检查。两种数值接口分别保留[原全离散方案](../333k/protocol.md)和[原联合仿射方案](../../README.md)。
+## Data and models
 
-| 训练设置 | 全离散 333K | 全离散 1M | 联合仿射 333K | 联合仿射 1M |
+The original run used the [1M configuration](../../shared/1m/config.json), existing sampler and row order. Seed 43 generated 100,000 problems with K uniform from 1 to 3. Only [5,000 validation cases](../../../data/short-validation.jsonl) from seed 44 were evaluated. The solver labeled and checked each case at full precision. We kept the [discrete](../333k/protocol.md) and [joint affine](../../README.md) interfaces unchanged.
+
+| Setting | Discrete 333K | Discrete 1M | Joint affine 333K | Joint affine 1M |
 |---|---:|---:|---:|---:|
-| 参数量 | 333,589 | 999,743 | 333,871 | 999,896 |
-| 层数 / 头数 | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 |
-| 主干宽度 | 96 | 160 | 96 | 160 |
-| 前馈层宽度 | 371 | 705 | 314 | 605 |
+| Parameters | 333,589 | 999,743 | 333,871 | 999,896 |
+| Layers and heads | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 |
+| Hidden width | 96 | 160 | 96 | 160 |
+| FFN width | 371 | 705 | 314 | 605 |
 
-四组均为 RoPE 自回归 Transformer，种子 46，FP32，AdamW，权重衰减 0.01，梯度裁剪 1。按原始对象数分桶，每批最多 64 题，种子 47、48、49 分别打乱各轮样本和批次。每轮 1,565 次更新，共 4,695 步。100 步预热至 0.0003，余弦衰减至 0.00003。只用末轮权重评估。其他三组复用存档预测。
+All four RoPE autoregressive Transformers use seed 46, FP32, AdamW, weight decay 0.01 and clipping at 1. We bucket by object count, batch up to 64 and shuffle examples and batches with seeds 47, 48 and 49. Each epoch has 1,565 updates, totaling 4,695. We warm up to 0.0003 over 100 steps and cosine decay to 0.00003. Only final checkpoints count. We reused the other three archived runs.
 
-[全离散训练程序](../../../simplex/simplex_discrete.py)将输入和输出的每个浮点数格式化为固定五位小数，每个字符单独编码，整数 K 不变。操作名各自占一个 token，坐标分量间写逗号，连续数值对象间写空格。使用普通嵌入和全词表输出，按有效续写 token 平均交叉熵。每轮 13,964,499 个目标，最长训练序列 378 个位置。之前对相同数据和编码的[舍入检查](../333k/precision.json)显示，五位小数的参考输出在全部 5,000 题上均能通过原精度检查。
+[Discrete training](../../../simplex/simplex_discrete.py) formats each float to five decimal places and encodes characters individually. K remains an integer and actions are single tokens. Commas separate coordinates and spaces separate adjacent numbers. Standard embeddings and a full-vocabulary readout optimize mean continuation cross-entropy. Each epoch contains 13,964,499 targets and sequences up to 378 positions. [Rounded references](../333k/precision.json) passed the original checker on all 5,000 cases.
 
-## 评测与配对
+## Evaluation and pairing
 
-[评估程序](../../../simplex/evaluate_discrete.py)独立测量真实前缀下的下一 token 命中情况和只给题目的自由生成。自由生成按输入前缀长度组批，贪心解码到首个 EOS，最多 1,024 个 token。不提供真实链长、语法掩码或数值修正。原始预测中 output_ids 是模型生成的 token 编号。sequence 的前 8 个对象是评分使用的原始题目，其后是解码结果。
+The [evaluator](../../../simplex/evaluate_discrete.py) separates teacher-forced accuracy from prompt-only generation. Batch by input length and decode greedily to first EOS or 1,024 tokens without reference lengths, syntax masks or numerical corrections. The output_ids field stores generated token IDs. The first eight objects of sequence preserve the original prompt for scoring.
 
-[原评分器](../../../simplex/scoring.py)同时记录可解析、指令与类型整链匹配、终点距离、答案正确、整链合法和联合成功。答案正确要求预测终点与有限步参考点欧氏距离及返回函数值绝对误差都小于 0.1。整链合法要求指令、类型和停止位置匹配，且按预测历史逐步独立验算，各数值的误差不超过 0.1。联合成功要求答案正确且整链合法。失败与格式错误保留在分母中。教师强制、首步干预结果均不计入自由生成。
+The [scorer](../../../simplex/scoring.py) records parsing, exact action and type layout including termination, point distance, answer accuracy, trace validity and joint success. A correct answer requires both the Euclidean error of the finite-step return point and absolute error of its function value below 0.1. Validity also checks the full layout and [independent replay](../../../simplex/checker.py) from the predicted history, allowing intermediate errors up to 0.1. Joint success requires both. Malformed outputs and failures stay in the denominator. Teacher forcing and first-step interventions are separate diagnostics.
 
-[1M 配对比较](compare_paired.py)核对输入、参考终点和实际更新数。[跨规模比较](scaling.py)按题计算两次扩容的增益及两组差距的变化，后一项为联合仿射的增益减全离散的增益。种子 46，按同题差值的经验分布做 10,000 次配对 bootstrap，取 2.5% 与 97.5% 分位数。区间反映验证题抽样波动，不涵盖训练种子变化。各组在编码长度、V 路径、前馈宽度、训练目标和实际算力上不同。
+The [1M comparison](compare_paired.py) matches inputs, reference return points and actual updates. [Scaling analysis](scaling.py) computes both per-case gains and their difference, joint affine gain minus discrete gain. Seed 46 gives 10,000 paired bootstrap draws from empirical differences. The 2.5th and 97.5th percentiles cover validation sampling only. Length, V path, FFN width, objective and compute differ.
 
-[首次决策诊断](initial.py)在实际需迭代的题中，以参考初始函数值替代模型自行生成的三个值，仅预测下一个操作。还抽取 40 条生成序列，用 CPU 全序列前向复查 MPS 缓存解码的贪心选择。该诊断使用冻结权重。
+The [first-decision diagnostic](initial.py) replaces the three predicted initial values with true values on cases requiring updates, then predicts just the next action. It also checks cached MPS choices on 40 traces with full-sequence CPU inference. Weights stay fixed.
 
-
-[当前仓库的运行命令](../../README.md)
+[Run commands](../../README.md)

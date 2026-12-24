@@ -62,8 +62,8 @@ class Sampler:
         # atom count, output types, suffix length or syntax constraints in free mode.
         n = len(alpha)
         width = LIMIT if fixed_tokens is None else fixed_tokens.shape[1]
-        u = np.random.default_rng([seed,0]).random((n,width))
-        z = np.random.default_rng([seed,1]).standard_normal((n,width,len(LEVELS),3),dtype=np.float32)
+        u = np.random.default_rng([*seed,0]).random((n,width))
+        z = np.random.default_rng([*seed,1]).standard_normal((n,width,len(LEVELS),3),dtype=np.float32)
         t = torch.tensor([[BOS,PROP,ALPHA]]*n,device=self.dev)
         x = torch.zeros(n,3,3,device=self.dev)
         x[:,2,0] = torch.tensor(alpha,dtype=torch.float32,device=self.dev)/self.cfg['alpha_scale']

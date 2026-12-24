@@ -1,57 +1,57 @@
-# 单纯形短预算任务的五位小数离散基线与单、双 σ 对照
+**English** · [简体中文](report.zh-CN.md)　|　[UniSigma](../../README.md)
 
-**在 1M 规模下，双 σ 用 117.52 秒训练、5.08 秒完成 5,000 题自由生成评测，答对 1,524 题。五位小数纯离散基线分别用时 1,113.17 秒和 61.83 秒，答对 94 题。** 同一批题上，双 σ 多答对 1,430 题，答案正确率高 28.60 个百分点，配对 95% 区间为 [27.28, 29.92]。
+# Five-decimal, shared-σ and dual-σ models on short simplex problems
 
-## 训练和推理耗时
+At 1M, dual σ trained in 117.52 seconds, evaluated 5,000 validation problems in 5.08 seconds and answered 1,524 correctly. The discrete model took 1,113.17 and 61.83 seconds and answered 94 correctly. The difference of 1,430 answers gives a gain of 28.60 percentage points, paired 95% interval [27.28, 29.92].
 
-![三种模型在 333K 与 1M 的训练及推理用时](timing.png)
+## Training and inference time
 
-| 参数规模 | 模型 | 参数量 | 训练 3 轮（秒） | 自由生成评测（秒） | 纯离散训练耗时 / 本组 | 纯离散评测耗时 / 本组 |
+![Training and evaluation times at 333K and 1M](timing.png)
+
+| Size | Model | Parameters | 3 epochs (s) | Evaluation (s) | Discrete / model training | Discrete / model evaluation |
 |---|---|---:|---:|---:|---:|---:|
-| 333K | 纯离散 | 333,589 | 755.75 | 28.13 | 1.00 | 1.00 |
-| 333K | 单 σ | 333,871 | 84.69 | 4.90 | 8.92 | 5.74 |
-| 333K | 双 σ | 333,968 | 82.82 | 4.59 | **9.13** | **6.12** |
-| 1M | 纯离散 | 999,743 | 1,113.17 | 61.83 | 1.00 | 1.00 |
-| 1M | 单 σ | 999,896 | 141.91 | 4.91 | 7.84 | 12.58 |
-| 1M | 双 σ | 1,000,057 | 117.52 | 5.08 | **9.47** | **12.16** |
+| 333K | Discrete | 333,589 | 755.75 | 28.13 | 1.00 | 1.00 |
+| 333K | Shared σ | 333,871 | 84.69 | 4.90 | 8.92 | 5.74 |
+| 333K | Dual σ | 333,968 | 82.82 | 4.59 | **9.13** | **6.12** |
+| 1M | Discrete | 999,743 | 1,113.17 | 61.83 | 1.00 | 1.00 |
+| 1M | Shared σ | 999,896 | 141.91 | 4.91 | 7.84 | 12.58 |
+| 1M | Dual σ | 1,000,057 | 117.52 | 5.08 | **9.47** | **12.16** |
 
-**数值编码与生成长度都影响用时。** 纯离散基线把输入和输出中的浮点数保留五位小数，逐字符生成。混合模型一次输出一个标量、二维点或操作。含题目的参考序列平均分别为 217.32 和 27.45 个位置，相差 7.92 倍。
+Both encoding and generated length affect runtime. The discrete baseline writes floating-point inputs and outputs one character at a time to five decimal places. The mixed models predict a scalar, point or action in one step. Mean reference lengths including input were 217.32 and 27.45 positions, a ratio of 7.92.
 
-从 333K 扩到 1M，纯离散基线在 4,836 道需要迭代的题上，第一条指令就返回的题数从 [4,270](discrete-5dp/333k/initial.json) 降至 [604](discrete-5dp/1m/initial.json)。它实际生成的平均长度从 56.37 增至 115.72 个 token，评测用时增至 2.20 倍。双 σ 平均生成 17.29 和 18.95 个对象，评测用时增至 1.11 倍。
+As the discrete model grew from 333K to 1M, immediate returns on 4,836 cases requiring updates dropped from [4,270](discrete-5dp/333k/initial.json) to [604](discrete-5dp/1m/initial.json). Mean generated length grew from 56.37 to 115.72 tokens and evaluation took 2.20 times as long. Dual σ generated 17.29 and 18.95 objects, with a time ratio of 1.11.
 
-六组均使用 Apple M5、PyTorch 2.13.0 MPS 和批量 64。训练用时取第 4,695 次更新时的累计秒数，排除数据准备和最终权重保存。纯离散日志包含前两轮的权重保存开销。推理用时取自由生成阶段的实测总时长，包含解码、回放评分和写盘，排除权重加载与真实前缀评估。纯离散按输入长度组批，每 16 个位置检查全批结束，混合模型每 8 个位置检查一次。各次运行时段和实际生成长度不同。由此得到的倍数适用于这两套批量评测流程。
+All six runs used Apple M5, PyTorch 2.13.0 MPS and batches of 64. Training time ends at step 4,695 and excludes preparation and the final checkpoint. Discrete timings include saving the first two checkpoints. Generation time includes decoding, replay, scoring and writing, excluding model loading and teacher forcing. Discrete batches group inputs by length and check completion every 16 positions. Mixed models check every eight. Runs occurred at different times and produced different lengths. Ratios apply to these particular batched procedures.
 
-## 扩大模型后的效果
+## Effect of scaling
 
-![答案正确率、联合成功率和连续正确长度随规模的变化](scaling.png)
+![Accuracy, joint success and correct prefix length](scaling.png)
 
-| 参数规模 | 模型 | 可解析 | 前三个初始函数值全对 | 指令、类型和终止匹配 | 答案正确 | 联合成功 | 平均连续正确对象数 |
+| Size | Model | Parsed | First three values correct | Layout and symbols | Answer | Joint | Mean correct prefix |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 333K | 纯离散 | 99.94% | 0.10% | 3.86% | 1.96% | 0.00% | 0.10 |
-| 333K | 单 σ | 96.08% | 69.70% | 23.54% | 8.52% | 0.46% | 4.05 |
-| 333K | 双 σ | 99.84% | 65.42% | 23.48% | 7.98% | 0.22% | 3.42 |
-| 1M | 纯离散 | 99.76% | 0.12% | 7.12% | 1.88% | 0.00% | 0.13 |
-| 1M | 单 σ | 93.86% | 76.10% | 21.56% | 26.34% | 2.82% | 5.03 |
-| 1M | 双 σ | 100.00% | 75.22% | 35.90% | 30.48% | 4.26% | 5.35 |
+| 333K | Discrete | 99.94% | 0.10% | 3.86% | 1.96% | 0.00% | 0.10 |
+| 333K | Shared σ | 96.08% | 69.70% | 23.54% | 8.52% | 0.46% | 4.05 |
+| 333K | Dual σ | 99.84% | 65.42% | 23.48% | 7.98% | 0.22% | 3.42 |
+| 1M | Discrete | 99.76% | 0.12% | 7.12% | 1.88% | 0.00% | 0.13 |
+| 1M | Shared σ | 93.86% | 76.10% | 21.56% | 26.34% | 2.82% | 5.03 |
+| 1M | Dual σ | 100.00% | 75.22% | 35.90% | 30.48% | 4.26% | 5.35 |
 
-**333K 时单 σ 的答案正确率最高，1M 时双 σ 最高。** 双 σ 与纯离散的答案正确率差距从 6.02 个百分点扩大至 28.60 个百分点。逐题比较两组的扩容收益，差值为 **22.58 个百分点**，95% 区间为 [21.10, 24.06]。
+Shared σ led in answer accuracy at 333K and dual σ at 1M. The dual-minus-discrete gap grew from 6.02 to 28.60 percentage points. The paired difference in gains was **22.58 points** [21.10, 24.06].
 
-| 333K 至 1M 的变化 | 答案正确率增量（百分点） | 配对 95% 区间 | 联合成功题数变化 |
+| 333K to 1M | Answer gain (pp) | Paired 95% interval | Joint successes |
 |---|---:|---:|---:|
-| 纯离散 | −0.08 | [−0.52, 0.36] | 0 → 0 |
-| 单 σ | +17.82 | [16.48, 19.18] | 23 → 141 |
-| 双 σ | +22.50 | [21.08, 23.90] | 11 → 213 |
+| Discrete | −0.08 | [−0.52, 0.36] | 0 → 0 |
+| Shared σ | +17.82 | [16.48, 19.18] | 23 → 141 |
+| Dual σ | +22.50 | [21.08, 23.90] | 11 → 213 |
 
-纯离散模型扩大后，指令、类型与终止位置的匹配率有所提升，前三个函数值全部算对的题数只从 5 增至 6。需要迭代的 4,836 题中，两个规模的纯离散模型均答对 87 题，双 σ 则从 372 增至 1,428 题。此前的[舍入检查](discrete-5dp/333k/precision.json)显示，将参考答案保留五位小数后，全部 5,000 条参考轨迹仍能通过检查。
+The larger discrete model matched more action, type and termination sequences, yet all three initial values passed in only six cases, up from five. Among cases requiring updates, each discrete model answered 87 correctly. Dual σ rose from 372 to 1,428. All 5,000 rounded reference outputs passed the [precision check](discrete-5dp/333k/precision.json).
 
-## 对照条件与复现
+## Controls and reproduction
 
-六组均复用已归档的第 3 轮预测，训练集为同一批 10 万题，迭代预算 1 至 3 步。验证集为[相同的 5,000 题](../data/short-validation.jsonl)，逐题核对输入、参考更新次数和参考答案。三种模型均为 3 层 4 头，同规模的隐藏宽度相同。前馈宽度、数值表示、读出、训练目标及计算量存在差异。结果比较的是完整模型方案。每组只训练一个种子，区间来自 50,000 次同题配对重采样，反映验证题抽样波动。只有两个共同规模，图中仅连接实测点，不外推到更大模型。
+The six archived third-epoch predictions use 100,000 training cases, one to three allowed updates and the same [validation problems](../data/short-validation.jsonl). Inputs, reference update counts and reference answers were matched by case. All models have three layers, four heads and the same hidden width at a given size. Feed-forward width, numeric representation, readout, objective and compute differ. Each system used one seed. Intervals use 50,000 paired resamples over problems. Lines join only observed sizes.
 
-答案正确要求解析成功，返回点欧氏距离和函数值绝对误差均小于 0.1。联合成功还要求整链操作、类型、终止位置匹配且通过数值回放。连续正确长度从第一个输出算到首次错误前，完整答对计入结束符。先将纯离散输出解析为对象，二维点和标量都各算一项。全部题目进入分母，解析失败也计入。
+A correct answer requires a parse and both point distance and absolute value error below 0.1. Joint success also requires matching all actions, types and termination and passing numerical replay. Count correct objects up to the first error, including EOS for complete successes. Discrete sequences are parsed into objects before counting, so points and scalars each count once. Failed parses remain in the denominator.
 
-- [五位小数纯离散设置](discrete-5dp/1m/protocol.md) · [单、双 σ 设置](README.md) · [评分程序](../simplex/scoring.py)
-- [结果表 CSV](results.csv) · [原始计数、耗时比和配对统计 JSON](comparison.json) · [统计程序](compare.py) · [绘图程序](plot.py)
-- 规模曲线有 [PDF](scaling.pdf) 和 [SVG](scaling.svg) 两种矢量格式，耗时图可选 [PDF](timing.pdf) 或 [SVG](timing.svg)。
+[Discrete protocol](discrete-5dp/1m/protocol.md) · [Shared and dual σ, weights and commands](README.md) · [Scorer](../simplex/scoring.py) · [CSV](results.csv) · [Counts and paired statistics](comparison.json) · [Analysis](compare.py) · [Plot code](plot.py)
 
-[复算命令和权重索引](README.md)
+Scaling [PDF](scaling.pdf) and [SVG](scaling.svg) · Timing [PDF](timing.pdf) and [SVG](timing.svg)

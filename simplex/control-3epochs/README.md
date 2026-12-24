@@ -1,32 +1,34 @@
-# 固定三轮训练下的规模预测检验
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
 
-本目录的 [333K](333k/last.pt)、[1M](1m/last.pt)、[10M](10m/last.pt) 已附第三轮双 σ 权重。对应的单 σ 与五位小数纯离散对照见[任务四索引](../task4/)。
+# Scaling forecasts after three epochs
 
-这组实验固定每个规模的优化预算为 3 轮共 4,695 步，学习率峰值 0.0003，预热 100 步后余弦退火。所有模型按第三轮评测，不与早停模型混用。训练种子 46，同一批 10 万道训练题与 5,000 道验证题。此处的留出对象是参数规模，不使用测试集。
+Dual-σ checkpoints are available for [333K](333k/last.pt), [1M](1m/last.pt), [3.16M](3.16m/last.pt), [10M](10m/last.pt) and [31.6M](31.6m/). Follow the [reproduction guide](../../REPRODUCE.md) to join the two parts of the 31.6M checkpoint. See [Task 4](../task4/) for shared σ and discrete baselines.
 
-用 333K、1M、10M 的结果拟合，在新增规模训练前保存[预测与时间戳](forecast.json)。3.16M 检验区间内插，31.6M 检验区间外推。两者都基于同一份预测。
+Every model trained for 4,695 updates with seed 46. The learning rate peaked at 0.0003 after 100 warmup steps and followed a cosine schedule. We evaluated epoch three on the same 5,000 validation problems after training on the same 100,000 cases. We held out model sizes and did not use test problems.
 
-| 规模 | 验证 NLL | 答案正确率 | 联合成功率 | 训练前预测的联合成功率 |
+The [timestamped forecast](forecast.json) fit 333K, 1M and 10M before training the other models. It predicted 3.16M by interpolation and 31.6M by extrapolation.
+
+| Size | Val NLL | Answer | Joint | Forecast joint |
 |---|---:|---:|---:|---:|
-| 333K | −2.144 | 7.98% | 0.22% | 拟合点 |
-| 1M | −2.480 | 30.48% | 4.26% | 拟合点 |
+| 333K | −2.144 | 7.98% | 0.22% | Fit point |
+| 1M | −2.480 | 30.48% | 4.26% | Fit point |
 | 3.16M | −2.402 | 32.66% | 5.60% | 4.97% |
-| 10M | −2.631 | 40.48% | 8.86% | 拟合点 |
+| 10M | −2.631 | 40.48% | 8.86% | Fit point |
 | 31.6M | −2.411 | 36.44% | 5.56% | 17.01% |
 
-![三点预测和五点重拟合](scaling.png)
+![Three-size forecasts and five-size refit](scaling.png)
 
-令 n = 参数量 / 1,000,000。对联合成功率使用 logit 线性回归，原式为 logit(p) = −3.632778 + 1.365787 log₁₀(n)。对于验证 NLL，直接拟合其原值，三点模型为 L = −2.647285 + 0.167216 n^(−1.004142)。两处新增规模分别测得 −2.402 和 −2.411，均高于幂律预测的 −2.595 和 −2.642。
+For n = parameters / 1,000,000, logistic regression gives logit(p) = −3.632778 + 1.365787 log₁₀(n) for joint success. Fitting validation NLL directly gives L = −2.647285 + 0.167216 n^(−1.004142). Both new measurements, −2.402 and −2.411, exceed their predictions of −2.595 and −2.642.
 
-| 验证损失拟合 | 有下限幂律 | 对数线性 |
+| NLL fit | Power law with floor | Log-linear |
 |---|---:|---:|
-| 新增规模的预测 RMSE | 0.2126 | 0.2988 |
-| 五点重拟合 RMSE | 0.0819 | 0.1250 |
-| 五点重拟合 R² | 0.7301 | 0.3708 |
-| 留一规模预测 RMSE | 0.1882 | 0.2511 |
+| Held-out RMSE | 0.2126 | 0.2988 |
+| Five-size RMSE | 0.0819 | 0.1250 |
+| Five-size R² | 0.7301 | 0.3708 |
+| Leave-one-size-out RMSE | 0.1882 | 0.2511 |
 
-幂律在这组数据中的拟合误差较小，但指数由 1.004 变成 4.459。31.6M 的联合成功率比外推低 11.45 个百分点。训练步数、模型宽深比和单种子波动都限制了结论，现有证据不足以确认稳定指数。
+The power law gives lower errors here, but its exponent shifts from 1.004 to 4.459. At 31.6M joint success fell 11.45 percentage points short. The update budget, width-to-depth ratio and single training seed limit any claim of a stable exponent.
 
-[损失拟合图](nll-comparison.png) · [训练损失与耗时](training-loss.png) · [逐轮记录](training-epochs.csv) · [预测误差表](results.csv) · [参数及留一法](results.json)
+[NLL fits](nll-comparison.png) · [Training loss and time](training-loss.png) · [Epochs](training-epochs.csv) · [Errors](results.csv) · [Parameters and cross-validation](results.json)
 
-按规模保存模型配置、训练进度和逐题验证记录。进入 simplex 目录运行 `python control-3epochs/refit.py`，用原有预测和逐题结果复算五点拟合，输出到 `work/control-3epochs/`。运行 `python train_fixed.py 3.16m --device mps` 可从头重建对应规模，结果写入 work 目录。可替换为 333k、1m、10m、31.6m 或使用 cpu、cuda 设备。
+Each size has a configuration, training log and per-case validation predictions. From `simplex/`, run `python control-3epochs/refit.py` to rebuild the fits in `work/control-3epochs/`. Train with `python train_fixed.py 3.16m --device mps`. Other sizes are 333k, 1m, 10m and 31.6m. CPU and CUDA are also supported.

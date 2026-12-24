@@ -1,38 +1,41 @@
-# 短预算 Nelder–Mead · 333K 五位小数全离散对照
+**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../../../../README.md)
 
-## 比较问题
+# Protocol · 333K five-decimal discrete baseline
 
-同一题目和参考轨迹下，将标量、坐标和操作全部表示为离散 token，比较普通自回归 Transformer 与[联合仿射模型](../../shared/333k/config.json)自主生成完整优化轨迹的表现。联合模型复用原第三轮权重的验证结果。两组参数量、训练题、更新次数相近。数值编码、序列长度、输出层、注意力 V 路径、损失与计算量均有差别，不能单独识别某一项的因果作用。
+## Question
 
-## 输入、目标与模型
+How well can an ordinary autoregressive Transformer generate an entire trajectory when scalars, points and actions are all tokens? We compare it against the [joint affine model](../../shared/333k/config.json) using its archived epoch-three validation outputs. Problems, parameter counts and updates are comparable. Encoding, sequence length, output layer, attention values, losses and compute differ, precluding a single-factor interpretation.
 
-[训练代码](../../../simplex/simplex_discrete.py)沿用早期实验的十进制字符方法。模型不接收任何浮点特征。所有动作各自占一个 token，所有输入和参考输出的浮点数按固定 5 位小数格式化，保留末尾零，整数预算 K 用原整数。字符逐个编码。两个坐标分量间写逗号，相邻数值对象用空格区分，动作本身划分数值串。预算 K 后的空格为输入的最后一个 token。没有额外数值块起止符。沿用 28 项词表，其中 + 和 e 在固定小数标签中没有使用。详见[配置](config.json)。
+## Inputs, targets and architecture
 
-输入的对象级语义与[短预算模型](../../../train_fixed.py)相同。模型看到目标函数的两个参数、三个初始点、容差及预算。输出包含初始函数值、各步操作与候选数据、返回点及其函数值、结束符。每个有效续写 token 在交叉熵中权重相同，前缀与填充不计损失。
+The [trainer](../../../simplex/simplex_discrete.py) uses decimal characters without floating-point features. Each action occupies one token. All floating-point inputs and targets have five decimal places including trailing zeros. K stays an integer. A comma separates coordinates, spaces separate adjacent numeric objects and actions delimit numeric strings. The final input token is the space after K. There are no extra numeric delimiters. The [28-entry vocabulary](config.json) retains unused + and e characters.
 
-| 设置 | 全离散 | 联合仿射 |
+As in the [object model](../../../train_fixed.py), inputs describe two objective parameters, three vertices, tolerance and budget. Targets include initial values, actions and candidates, the returned point and value, and EOS. Cross-entropy weights all continuation tokens equally and excludes the prompt and padding.
+
+| Setting | Discrete | Joint affine |
 |---|---:|---:|
-| 参数量 | 333,589 | 333,871 |
-| 层数 / 头数 / 宽度 | 3 / 4 / 96 | 3 / 4 / 96 |
-| FFN 宽度 | 371 | 314 |
-| 位置编码 | RoPE | RoPE |
-| 每个优化步骤的题数 | 64 | 64 |
-| 微批题数 | 64 | 64 |
-| 最大上下文 | 1,024 个 token | 128 个对象 |
+| Parameters | 333,589 | 333,871 |
+| Layers, heads, width | 3 / 4 / 96 | 3 / 4 / 96 |
+| FFN width | 371 | 314 |
+| Positions | RoPE | RoPE |
+| Cases per update | 64 | 64 |
+| Micro-batch | 64 | 64 |
+| Context limit | 1,024 tokens | 128 objects |
 
-按[短预算协议](../../README.md)从种子 43 重建 100,000 题，K 在 1、2、3 中均匀采样，每条参考轨迹均调用独立检查器。模型种子 46。沿用原对象长度分桶和种子 47、48、49 的逐轮打乱方案。同一有效批内按字符长度排序，用全批有效目标 token 数归一化损失，整批反传一次，梯度裁剪 1，AdamW，权重衰减 0.01，100 步预热到 0.0003，余弦降至 0.00003。每轮 1,565 次更新，3 个 epoch 共 4,695 步。全离散版每轮 21,813,515 个位置，含 13,964,499 个预测目标，最长训练序列 378 个 token。
+The [common protocol](../../README.md) regenerates 100,000 training problems with seed 43, uniform K in {1,2,3} and independent trace checks. Model seed 46 and shuffle seeds 47–49 preserve object-length buckets. Within each effective batch we sort by character count, normalize by valid target count and backpropagate once. AdamW uses weight decay 0.01, gradient clipping at 1, 100 warmup steps to 0.0003 and cosine decay to 0.00003. Three epochs at 1,565 updates give 4,695 steps. Each discrete epoch contains 21,813,515 positions including 13,964,499 targets. The longest sequence has 378 tokens.
 
-## 精度检查
+## Precision
 
-[舍入检查](precision.py)对照[验证集的原始浮点参考轨迹](../../../data/short-validation.jsonl)。编码后逐题解码，等于原值四舍五入到 5 位小数的结果。参考题平均长度 217.319 个 token，最长 333。保持题目原值，只舍入参考输出，5,000 题全部通过原检查器。把输入单独舍入到 5 位后再用求解器从头求解，5,000 题均保留原操作与类型序列，终点及返回值与原答案的误差均小于 0.1。[检查数据](precision.json)只衡量表示精度。训练标签由高精度参考程序产生，训练输入和标签均在编码阶段舍入。模型自由生成时没有强制小数位数，也不对生成值补齐或舍入。评分时使用未舍入的原题和原答案。
+[Round-trip testing](precision.py) against [full-precision validation traces](../../../data/short-validation.jsonl) recovered every rounded value. Reference lengths average 217.319 tokens and peak at 333. With original prompts, all 5,000 rounded reference outputs passed. Solving again with rounded inputs preserved every action and type sequence, with both final errors below 0.1. These [checks](precision.json) isolate representation precision. The solver produces high-precision labels before encoding rounds inputs and outputs. Free decoding neither enforces precision nor pads or rounds numbers. Scoring uses original prompts and answers.
 
-## 评分与复算
+## Evaluation and analysis
 
-固定末轮模型。复用种子 44 的全部 5,000 道[验证题](../../../data/short-validation.jsonl)，评估只用验证集。[评估程序](../../../simplex/evaluate_discrete.py)先按真实前缀统计下一个离散操作和数字字符准确率。这些分数只反映局部预测。自由生成只用输入前缀，按其实际长度组批，批量 64。每步从全部词表贪心选取，首次 EOS 终止，最迟在上下文长度 1,024 处截断。无语法掩码、真值补全、求解器辅助或数值修正。为保持缓存形状一致，最后不足 64 题的批次重复最后一条前缀，只计实际题目。原始输出由 predictions.jsonl 的 output_ids 与配置词表恢复。
+We use the last epoch and all 5,000 validation cases with seed 44. The [evaluator](../../../simplex/evaluate_discrete.py) measures local action and digit accuracy under true prefixes. Free generation uses only prompts grouped by token length in batches of 64. It selects greedily from the full vocabulary until EOS or 1,024 positions. There are no grammar masks, reference completions, solver calls or numerical corrections. The last prefix is repeated for cache shape when necessary and duplicates do not count. Recover tokens from output_ids and the configuration vocabulary.
 
-两组均使用[原评分代码](../../../simplex/scoring.py)。无法解析按失败计。终点距离为欧氏距离，返回函数值比较绝对误差。答案要求两者分别小于 0.1。整链匹配只检查指令、位置类型及终止，合法还需按生成数值通过[独立回放](../../../simplex/checker.py)，每个中间标量或二维点误差至多 0.1。联合成功要求答案正确且整链合法。[逐题比较](compare_paired.py)核对题目、参考终点、函数值及更新次数。区间按题配对，以种子 46 重采样 10,000 次，取 2.5% 和 97.5% 分位数。差值为联合仿射减全离散，单位为百分点。只覆盖本次单训练种子的验证题波动。
+The [scorer](../../../simplex/scoring.py) records parsing, exact action and type layout including termination, point distance, answer accuracy, trace validity and joint success. A correct answer requires both the Euclidean error of the finite-step return point and absolute error of its function value below 0.1. Validity also checks the full layout and [independent replay](../../../simplex/checker.py) from the predicted history, allowing intermediate errors up to 0.1. Joint success requires both. Malformed outputs and failures stay in the denominator. Teacher forcing and first-step interventions are separate diagnostics.
 
-机器为 M5 MacBook Air，PyTorch 2.13.0、MPS、FP32。训练与评估分别使用[进程内存监控记录](train-memory.json)，每 0.1 秒测量 physical footprint，在 19 GB 处停止，为 20 GB 上限留余量。
+[Paired analysis](compare_paired.py) matches prompts, reference points, values and update counts. Intervals are the 2.5th and 97.5th percentiles of 10,000 paired draws with seed 46. Differences are joint affine minus discrete in percentage points. These intervals describe validation sampling at one training seed.
 
+The M5 MacBook Air used PyTorch 2.13.0, MPS and FP32. Training and evaluation [monitored physical footprint](train-memory.json) every 0.1 seconds with a 19 GB stop threshold to stay below 20 GB.
 
-[当前仓库的运行命令](../../README.md)
+[Run commands](../../README.md)

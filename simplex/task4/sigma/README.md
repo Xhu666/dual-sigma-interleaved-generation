@@ -1,79 +1,81 @@
-# 单纯形短预算实验中的单 σ 与双 σ
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
 
-**双 σ 从 333K 扩到 10M 后，平均连续正确长度从 3.42 增至 6.23 个对象，答案正确率从 7.98% 升至 40.48%，整链联合成功率从 0.22% 升至 8.86%。** 同规模比较中，1M 的双 σ 在这三项上均有提升。10M 的双 σ 能把更多题正确推进到第 11 项，到了第 12 项，两种模型剩下的全对题数几乎相同。
+# Shared and dual σ on short simplex problems
 
-两种模型都用同一批 10 万道训练题和 5,000 道验证题，迭代预算为 1 至 3 步，训练 3 轮。双 σ 将对象选择和连续数值的尺度分开，采用联合训练。1M、10M 双 σ 从头训练，其余四组复用归档。10M 为 6 层、8 头。所有自由生成结果均包含解析失败的题。测试集未使用。
+**Scaling dual σ from 333K to 10M increased the mean correct prefix from 3.42 to 6.23 objects, answer accuracy from 7.98% to 40.48% and joint success from 0.22% to 8.86%.** At 1M the dual-scale model improved all three measures over shared σ. At 10M more dual-σ traces survived through object 11, but nearly the same number survived through object 12.
 
-## 每题能连续答对几个对象
+All models used 100,000 training and 5,000 validation problems, budgets of one to three updates and three training epochs. Dual σ learns slot and value scales jointly. We trained the 1M and 10M dual models from scratch and reused four archived runs. The 10M models have six layers and eight heads. We retained parse failures and used no test data.
 
-排除给定的 8 个输入，从第一个输出开始计数。标量、二维点、操作和结束符各占一项。遇到首个指令、类型、数值回放或最终答案错误就停止计数。参考链长 7 至 32 项，平均 19.45 项。若模型完整答对，就记到结束符。图中每根柱子包含两类题，实色部分在下一项首次出错，斜纹部分已经正确结束。
+## How many consecutive objects are correct?
 
-![三种规模下的连续正确长度分布](prefix-distribution.png)
+Exclude the eight inputs. Count each scalar, point, action or end marker as one object. Stop at the first wrong action, type, replay value or final answer. Reference outputs span 7–32 objects, averaging 19.45. A complete success includes EOS. Solid bars indicate an error on the next object and hatched bars indicate successful completion.
 
-| 规模 | 单 σ 平均 | 双 σ 平均 | 双 σ 与单 σ 的均值差及 95% 区间 | 中位数（单 / 双） | 最长（单 / 双） | 连续正确至少 16 项的题数（单 / 双） |
+![Correct prefix length by size](prefix-distribution.png)
+
+| Size | Shared mean | Dual mean | Dual − shared, 95% interval | Median S / D | Max S / D | At least 16 correct S / D |
 |---|---:|---:|---:|---:|---:|---:|
 | 333K | 4.05 | 3.42 | −0.63 [−0.71, −0.55] | 4 / 4 | 18 / 15 | 1 / 0 |
 | 1M | 5.03 | 5.35 | +0.31 [0.21, 0.41] | 4 / 4 | 19 / 21 | 14 / 33 |
 | 10M | 5.59 | 6.23 | +0.64 [0.52, 0.77] | 5 / 5 | 21 / 28 | 70 / 86 |
 
-10M 双 σ 在 1,602 题上连续答对得更长，2,327 题持平，1,071 题更短。两组中位数都是 5。只看需要实际迭代的 4,836 题，平均长度仍从 5.69 增至 6.32。若逐个数值直接与对应的参考值比较，单 σ 和双 σ 的平均长度分别为 4.81 和 5.13，差距缩小，方向一致。
+At 10M, dual σ had a longer correct prefix on 1,602 problems, tied on 2,327 and fell short on 1,071. Both medians were 5. On the 4,836 cases requiring updates, the mean rose from 5.69 to 6.32. Comparing each number directly to the reference instead of replay yields means of 4.81 and 5.13, a smaller gain in the same direction.
 
-## 第 12 项发生了什么
+## What happens at object 12?
 
-![单 σ 和双 σ 从第一个输出到各位置全部正确的比例](prefix-through.png)
+![Fraction correct through each position](prefix-through.png)
 
-曲线的分母是参考链包含该位置的所有题。前面已经答错且参考链够长的题仍留在分母中。图中显示前 16 项，[逐位置表](prefix-by-position.csv)列到第 32 项。
+Each denominator includes every reference reaching that position, even when the model failed earlier. The chart covers 16 objects and the [table](prefix-by-position.csv) extends to 32.
 
-| 10M 模型 | 前 11 项全对 | 其中恰好正确结束 | 还需生成第 12 项 | 在第 12 项首次出错 | 前 12 项全对 |
+| 10M | Correct through 11 | Finished at 11 | Need object 12 | First error at 12 | Correct through 12 |
 |---|---:|---:|---:|---:|---:|
-| 单 σ | 1,160 | 66 | 1,094 | 615 | 479 |
-| 双 σ | 1,385 | 102 | 1,283 | 802 | 481 |
+| Shared σ | 1,160 | 66 | 1,094 | 615 | 479 |
+| Dual σ | 1,385 | 102 | 1,283 | 802 | 481 |
 
-双 σ 在第 11 项领先 225 题。其中 36 题的净优势来自恰好在此正确结束的短链。剩余 189 题的净优势，在第 12 项因多出 187 个首次错误而缩至 2 题。两组进入第 12 项的题目构成不同，不能单凭这两个错误数判断某种架构在同题上的第 12 项更差。
+Dual σ led by 225 cases at 11. Of these, 36 came from short traces ending there. Among continuing traces the lead shrank from 189 to two because dual σ made 187 more first errors at 12. The surviving sets differ, so these totals alone cannot compare the two models on identical inputs at that position.
 
-**10M 双 σ 最常在第 5、6、12 项首次出错**，分别有 850、845、802 题，合计占全部验证题的 49.94%。第 5 项的 850 个错误中有 846 个是反射点错误。第 6 项的 845 个错误都是标量回放失败。第 12 项的 802 个错误中有 660 个发生在反射点，141 个发生在返回点，还有 1 个未按参考轨迹输出返回指令。诊断后续数值生成时，值得先看反射点的坐标计算。
+**The most frequent first errors for 10M dual σ occurred at 5, 6 and 12**, with 850, 845 and 802 cases, or 49.94% of validation combined. At 5, 846 errors involved reflection points. At 6, all 845 were scalar replay failures. At 12, 660 involved reflection points, 141 return points and one a missing return instruction. Reflection coordinates merit closer analysis.
 
-## 模型规模和拟合曲线
+## Size and fitted curves
 
-![三个规模下的验证损失、答案正确率和联合成功率](scaling.png)
+![Validation loss, answer accuracy and joint success](scaling.png)
 
-答案正确要求返回点距离和返回函数值误差都小于 0.1。整链合法要求操作、类型和终止位置与参考轨迹一致，且按模型生成的状态回放能通过检查。联合成功要求答案正确且整链合法。
+Correct answers require point and value errors below 0.1. Valid traces match actions, types and termination and pass replay from generated states. Joint success requires both.
 
-| 规模 | 模型 | 验证负对数似然 ↓ | 指令、类型及终止匹配 | 答案正确 | 整链合法 | 联合成功 |
+| Size | Model | Val NLL ↓ | Layout and symbols | Answer | Valid trace | Joint |
 |---|---|---:|---:|---:|---:|---:|
-| 333K | 单 σ | −2.209 | 23.54% | 8.52% | 0.68% | 0.46% |
-| 333K | 双 σ | −2.144 | 23.48% | 7.98% | 0.26% | 0.22% |
-| 1M | 单 σ | −2.389 | 21.56% | 26.34% | 3.30% | 2.82% |
-| 1M | 双 σ | −2.480 | 35.90% | 30.48% | 5.26% | 4.26% |
-| 10M | 单 σ | −2.445 | 43.04% | 41.16% | 8.70% | 7.86% |
-| 10M | 双 σ | −2.631 | 48.96% | 40.48% | 9.90% | 8.86% |
+| 333K | Shared σ | −2.209 | 23.54% | 8.52% | 0.68% | 0.46% |
+| 333K | Dual σ | −2.144 | 23.48% | 7.98% | 0.26% | 0.22% |
+| 1M | Shared σ | −2.389 | 21.56% | 26.34% | 3.30% | 2.82% |
+| 1M | Dual σ | −2.480 | 35.90% | 30.48% | 5.26% | 4.26% |
+| 10M | Shared σ | −2.445 | 43.04% | 41.16% | 8.70% | 7.86% |
+| 10M | Dual σ | −2.631 | 48.96% | 40.48% | 9.90% | 8.86% |
 
-| 双 σ 减单 σ，单位为百分点 | 答案正确率差及 95% 区间 | 联合成功率差及 95% 区间 |
+| Dual − shared, percentage points | Answer difference, 95% interval | Joint difference, 95% interval |
 |---|---:|---:|
 | 333K | −0.54 [−1.48, 0.40] | −0.24 [−0.44, −0.04] |
 | 1M | +4.14 [2.76, 5.52] | +1.44 [0.86, 2.02] |
 | 10M | −0.68 [−2.08, 0.74] | +1.00 [0.18, 1.82] |
-| 从 333K 到 10M 的提升幅度之差 | −0.14 [−1.80, 1.52] | +1.24 [0.40, 2.06] |
+| Difference in gains, 333K to 10M | −0.14 [−1.80, 1.52] | +1.24 [0.40, 2.06] |
 
-扩大模型后，两种架构的答案正确率提升幅度接近。双 σ 的联合成功率提升更大，但 333K 时起点也较低。曲线用三个规模的实测结果拟合，只描述本次观测区间。每组只训练一个种子。95% 区间来自同题配对重采样 50,000 次，反映验证题抽样的不确定性，未覆盖重新训练的波动。
+Both methods gained similar answer accuracy with scale. Dual σ gained more joint success from a lower starting point. Curves describe only the three observed sizes. Intervals use 50,000 paired resamples over validation cases and exclude training variation because each run used one seed.
 
-## 有多少题真正完成了多步求解
+## How many multi-step problems were solved?
 
-题设给出最大步数，求解器可能提前停止。下表按参考轨迹实际执行的更新次数分组，单元格为联合成功题数。
+The solver can stop before the budget expires. Cells count joint successes by actual reference updates.
 
-| 实际更新次数 | 题数 | 333K 单 / 双 | 1M 单 / 双 | 10M 单 / 双 |
+| Updates | Cases | 333K S / D | 1M S / D | 10M S / D |
 |---|---:|---:|---:|---:|
 | 0 | 164 | 8 / 3 | 0 / 0 | 0 / 30 |
 | 1 | 1,731 | 14 / 8 | 134 / 203 | 357 / 370 |
 | 2 | 1,584 | 1 / 0 | 7 / 10 | 36 / 41 |
 | 3 | 1,521 | 0 / 0 | 0 / 0 | 0 / 2 |
-| 全部 | 5,000 | 23 / 11 | 141 / 213 | 393 / 443 |
+| Total | 5,000 | 23 / 11 | 141 / 213 | 393 / 443 |
 
-10M 双 σ 净多通过 50 题，其中 30 题无需迭代。限定为需要迭代的题后，单 σ 通过 393 / 4,836 题（8.13%），双 σ 通过 413 / 4,836 题（8.54%），差值为 +0.41 个百分点，95% 区间为 [−0.41, 1.24]。双 σ 在实际三步题中仅通过 2 题，见[逐题预测](../../control-3epochs/10m/validation/predictions.jsonl)第 1,929 和 3,935 行。本轮证据支持扩容能延长连续正确的输出，对多步求解稳定性的改善仍有限。
+Of 50 additional successes at 10M, 30 required no updates. On the remaining problems, shared σ achieved 393 / 4,836 (8.13%) and dual σ 413 / 4,836 (8.54%). The gain was 0.41 percentage points with a 95% interval of [−0.41, 1.24]. Only two three-step cases passed with dual σ, [rows 1,929 and 3,935](../../control-3epochs/10m/validation/predictions.jsonl). Scaling extends correct prefixes, while reliable multi-step solution remains difficult.
 
-## 复现与原始数据
+## Reproduction and records
 
-- [训练与评估设置、复现命令](../README.md) · [1M 权重](../../control-3epochs/1m/last.pt) · [10M 权重](../../control-3epochs/10m/last.pt)
-- [逐题长度与首错位置](prefix-per-problem.csv) · [按长度统计](prefix-histogram.csv) · [逐位置统计](prefix-by-position.csv)
-- [连续正确长度与配对区间](prefix.json) · [规模实验与拟合参数](scaling.json) · [按实际步数比较](iterations.json)
-- 矢量图可选用 [长度分布](prefix-distribution.pdf)、[逐位置曲线](prefix-through.pdf)和[规模曲线](scaling.pdf)。
+- [Settings and commands](../README.md) · [1M](../../control-3epochs/1m/last.pt) · [10M](../../control-3epochs/10m/last.pt)
+- [Per-case prefix and first error](prefix-per-problem.csv) · [Histogram](prefix-histogram.csv) · [By position](prefix-by-position.csv)
+- [Paired intervals](prefix.json) · [Scaling](scaling.json) · [By updates](iterations.json)
+- Vector figures for [length](prefix-distribution.pdf), [positions](prefix-through.pdf) and [scaling](scaling.pdf).

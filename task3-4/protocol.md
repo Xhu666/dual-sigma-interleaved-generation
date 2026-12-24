@@ -1,6 +1,12 @@
-# 任务三新增比较的事前约定
-在阅读既有三轮验证集结果之后、运行下列新增试验之前写下。只用于本次分析，不等同于外部注册。
-1. 主要比较采用同一 1M 主干、训练种子 46、固定 3 epoch 的 A（共享）和 C（解耦）。两组用仓库 test（种子 20261219），原顺序 5,000 题，整题配对，每题只贪心生成一次，容差 0.1，失败留在分母。仓库此前已用该数据做过其他模型的选模后比较，本次不视为全新盲测。选择这一档因为有同规模全离散基线，且 333K 成功数很低。历史验证集存在选择影响。
-2. 主要经验预测是 C 的联合成功率高于 A。依据是尺度拆分允许独立优化且已有验证集同方向；理论本身不保证这一点。C−A ≤ 0 表示该方向未获支持。二元配对差按题重采样 50,000 次，种子 20261221，取 2.5% 至 97.5% 分位数。若区间含零，只报告方向与不确定性。分步、NLL、解析、答案、合法、连续误差、成本为辅助描述，分步按参考实际迭代次数。区间仅反映题目抽样。
-3. 复制同一个已训练 A 至 C 的两个尺度头，在真实前缀的有效位置上，槽位概率、均值、尺度与逐位置 NLL 应在双精度 atol=1e-8、rtol=1e-7 内相同。只改变 v=log σ_v 为 v+log 2，槽位概率、均值及贪心生成不变，连续目标的 NLL 改变量为 d log 2−3‖e‖²/(8σ_v²)。若有偏离，检查复制、浮点数、缓存和生成路径。额外记录 A 的两个尺度偏导在连续目标上异号的比例，作为机制诊断。
-4. 如果原始权重或环境不可用，保留独立数值检验和历史验证结果，明确标记实测范围。所有已有验证集结果均属探索性证据，不冒充事前预测。
+**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../README.md)
+
+# Task 3 · Protocol for additional comparisons
+
+Written after reviewing the three-epoch validation results and before the new tests. This is an internal analysis plan, without external registration.
+
+1. Compare A (shared) and C (separate) with the same 1M backbone, seed 46 and three epochs. Pair all 5,000 test problems in original order (seed 20261219). Decode once per case, greedily, with tolerance 0.1 and failures included. Prior post-selection comparisons preclude a fresh blind test. The 1M size offers a discrete baseline and more successes than 333K. Validation results informed selection.
+2. We predict higher joint success for C. Independent scale optimization and prior validation motivate this direction, which theory alone cannot guarantee. C−A ≤ 0 fails to support it. Resample binary paired differences 50,000 times with seed 20261221. Use percentiles 2.5 and 97.5. If the interval contains zero, report direction and uncertainty only. Actual reference updates, NLL, parsing, answer, validity, continuous errors and costs are secondary. Intervals describe problem sampling.
+3. Copy a trained A head to both C readouts. At valid teacher-forced positions, probabilities, means, scales and per-position NLL should agree in double precision within atol=1e−8 and rtol=1e−7. Changing only $v=\log\sigma_v$ to $v+\log 2$ should preserve slot probabilities, means and greedy outputs. The continuous NLL change should be $d\log 2-3\lVert e\rVert^2/(8\sigma_v^2)$. Investigate copying, arithmetic, cache and decoding if results differ. Also record the proportion of numeric targets with opposite scale partials in A.
+4. If weights or environments are unavailable, retain independent numerical checks and historical validation, clearly marking measured scope. Treat all existing validation evidence as exploratory.
+
+[Results](README.md)

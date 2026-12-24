@@ -1,27 +1,29 @@
-# 任务三、任务四交付清单
+**English** · [简体中文](TASKS.zh-CN.md)　|　[UniSigma](README.md)
 
-依据《异构模态生成与思维链建模》任务书第 14–18 页及讲者备注整理。[合并报告](task3-4/report.pdf)第 1–7 页为任务一、二，第 8–13 页为任务三，第 14–15 页为任务四。任务三的 A、C 比较同时用于任务四的单因素消融。
+# Tasks 3 and 4 · Deliverables
 
-## 任务三 · 数学分析与算法改动
+The assignment brief covers these tasks on slides 14–18 and in the speaker notes. The [combined report](task3-4/report.pdf) covers Tasks 1–2 on pages 1–7, Task 3 on pages 8–13 and Task 4 on pages 14–15. The A/C comparison also serves as the scale ablation.
 
-- [x] **概率和损失。** [文献与原始推导](report/task3-theory.md)及[独立报告](task3-4/writing/task3/task3.pdf)给出混合测度、仿射积分、条件高斯和联合负对数似然，注明归一化、维度和掩码。
-- [x] **数学论证。** [十二候选反例](task3-4/src/counterexample.py)在固定查询和几何表示时给出共享与双尺度的全局最优单步损失差。[数值核验](task3-4/results/counterexample.json)同时调用两个实际解码器。
-- [x] **实现与机制。** 对照[解码器](simplex/simplex/joint_mixed.py)和[生成回写](simplex/simplex/evaluate.py)，用[验证脚本](task3-4/src/verify.py)检查参数复制、数值尺度倍增和梯度抵消。[检验记录](task3-4/results/checks.json)中有 224 个数值位置的抵消程度达到 50%，无法据此认定性能提升的原因。
-- [x] **预测与比较。** 在已知历史验证结果后写下[复测预测](task3-4/protocol.md)，预期 C 的联合成功率高于 A。[同题比较](task3-4/results/paired.json)实测提高 1.26 个百分点，按题配对的 95% 区间为 0.66 至 1.86 个百分点。每组仅一个训练种子。
+## Task 3 · Mathematical analysis and model change
 
-## 任务四 · 同题评测与失败分析
+- [x] [Derivation](report/task3-theory.md) and [standalone report](task3-4/writing/task3/task3.pdf) specify the mixed measure, affine integral, Gaussian conditional, joint NLL, normalization, dimensions and masking.
+- [x] [Twelve-candidate construction](task3-4/src/counterexample.py) compares global optima for one step at fixed query and geometry. [Numerical results](task3-4/results/counterexample.json) use both decoders.
+- [x] [Decoder](simplex/simplex/joint_mixed.py), [feedback](simplex/simplex/evaluate.py) and [checks](task3-4/src/verify.py) cover copying, scale doubling and cancellation. [224 numeric targets](task3-4/results/checks.json) showed at least 50% cancellation. This does not establish causality.
+- [x] The [protocol](task3-4/protocol.md), written after validation, predicted higher joint success for C. The [paired gain](task3-4/results/paired.json) was 1.26 percentage points [0.66, 1.86]. One training seed per group limits the interval to problem sampling.
 
-- [x] **数据与预算。** 复用[三组权重及验证记录](simplex/task4/)。[1M 配置](task3-4/configs/experiments.json)均训练 3 轮、4,695 次更新，训练种子为 46。[测试集](simplex/data/splits.json)为种子 20261219 的 5,000 道原独立复核题，此前用于选模后比较。
-- [x] **统一自由生成。** 三组均在 CPU 上从前 8 个对象开始贪心生成，保留[逐题输出](task3-4/outputs/)。[原评分器](simplex/simplex/scoring.py)要求返回点欧氏误差与返回值绝对误差均小于 0.1。联合成功要求答案正确且整链合法，解析失败计入分母。
-- [x] **统一结果与成本。** [完整 CSV](task3-4/results/summary_abc.csv)记录用时、序列长度与各项计数。[字段定义](task3-4/results/)区分 MPS 训练与 CPU 生成评测。B 的输入、序列长度、读出及前馈宽度均有变化，仅作整体方案比较。
+## Task 4 · Matched evaluation and error analysis
 
-| 设置 | 可解析率 | 答案正确率 | 整链合法率 | 联合成功率 | 点 / 值平均误差（可解析题数） | 训练 / 生成评测秒数 |
+- [x] [Archived runs](simplex/task4/) and [1M configurations](task3-4/configs/experiments.json) share three epochs, 4,695 updates and seed 46. The [review set](simplex/data/splits.json) uses seed 20261219 and had been used after selection.
+- [x] [Greedy CPU predictions](task3-4/outputs/) start with eight inputs. The [scorer](simplex/simplex/scoring.py) requires both return errors below 0.1 and a valid trace for joint success. Parse failures count.
+- [x] [CSV](task3-4/results/summary_abc.csv) and [definitions](task3-4/results/) distinguish MPS training from CPU generation. B changes input format, length, readout and FFN width.
+
+| Model | Parsed | Answer | Valid | Joint | Mean point and value errors (parsed) | Training / evaluation seconds |
 |---|---:|---:|---:|---:|---:|---:|
-| A 共享 σ | 94.74% | 27.18% | 3.20% | 2.84% | 0.27003 / 0.17821（4,737） | 141.91 / 8.18 |
-| B 五位小数全离散 | 99.84% | 2.20% | 0.00% | 0.00% | 0.55361 / 0.35158（4,992） | 1,113.17 / 128.14 |
-| C 双 σ | 99.96% | 30.02% | 4.84% | 4.10% | 0.24237 / 0.16117（4,998） | 117.52 / 13.10 |
+| A Shared σ | 94.74% | 27.18% | 3.20% | 2.84% | 0.27003 / 0.17821 (4,737) | 141.91 / 8.18 |
+| B Discrete, five decimals | 99.84% | 2.20% | 0.00% | 0.00% | 0.55361 / 0.35158 (4,992) | 1,113.17 / 128.14 |
+| C Dual σ | 99.96% | 30.02% | 4.84% | 4.10% | 0.24237 / 0.16117 (4,998) | 117.52 / 13.10 |
 
-- [x] **分支与失败分析。** [分支分组](task3-4/results/branches_abc.csv)允许同题跨组。[实际步数统计](task3-4/results/steps_abc.csv)显示两步及三步题合计仅净增 1 题。报告第 13 页以第 147、117 题说明反射点误差和分支不一致，第 14 页分析全离散输出与[舍入检验](task3-4/results/checks_abc.json)。
-- [x] **归档与答辩。** [复算说明](task3-4/) · [报告源码](task3-4/writing/latex/) · [答辩展示与讲稿](task3-4/defense/) · [AI 辅助记录](ai_usage.md)
+- [x] [Branches](task3-4/results/branches_abc.csv) overlap. [Step counts](task3-4/results/steps_abc.csv) show a net gain of one on two- and three-update cases. Page 13 covers cases 147 and 117. Page 14 covers discrete output and [rounding](task3-4/results/checks_abc.json).
+- [x] [Reproduction](task3-4/) · [Report source](task3-4/writing/latex/) · [Defense materials](task3-4/defense/) · [AI assistance](ai_usage.md)
 
-[任务二早停主实验](simplex/runs/)、[规模拟合](simplex/scaling/)及 [QM9 泛化实验](qm9/)分别报告。
+[Early stopping](simplex/runs/), [scaling](simplex/scaling/) and [QM9](qm9/) are reported separately.

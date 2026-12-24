@@ -1,6 +1,6 @@
 {
-  "validation": "/Users/xhu/Desktop/\u8bfe\u7a0b/\u9ad8\u6027\u80fd\u8ba1\u7b97\u4e0e\u4eba\u5de5\u667a\u80fd\u5e94\u7528/final-program/outputs/nelder-mead-short-scaling-probe/short-validation.jsonl",
-  "checkpoint": "/Users/xhu/Desktop/\u8bfe\u7a0b/\u9ad8\u6027\u80fd\u8ba1\u7b97\u4e0e\u4eba\u5de5\u667a\u80fd\u5e94\u7528/final-program/outputs/nelder-mead-split-sigma-scaling/five-point/3.16m/last.pt",
+  "validation": "simplex/data/short-validation.jsonl",
+  "checkpoint": "simplex/control-3epochs/3.16m/last.pt",
   "epoch": 3,
   "teacher_forced": {
     "targets": 97273,

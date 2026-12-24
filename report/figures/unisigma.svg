@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="306" viewBox="0 0 1200 306" role="img" aria-labelledby="title desc">
+  <title id="title">UniSigma · 离散与连续对象的统一建模</title>
+  <desc id="desc">单纯形模型将离散符号嵌入为点，将标量和二维向量分别映射到同一空间中的直线和平面。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#0a192b"/><stop offset="1" stop-color="#102f42"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#b2dcff" opacity=".15"/>
+    </pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#71f2d9" stroke-width="1.8" opacity=".78"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="306" rx="18" fill="url(#bg)"/>
+  <rect x="586" width="606" height="306" rx="18" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M62 61h37" stroke="#65e7ce" stroke-width="4"/>
+    <text x="115" y="67" font-size="16" letter-spacing="3" font-weight="bold" fill="#b0cfde">UNIFIED MODELING</text>
+    <text x="55" y="173" font-size="112" font-weight="bold" letter-spacing="-5" fill="#f5f9ff">Uni<tspan fill="#65e7ce">Sigma</tspan></text>
+    <text x="62" y="245" font-size="30" fill="#d1e3f2">Discrete and continuous objects</text>
+    <g transform="matrix(1 -.16 .58 .34 626 226)">
+      <rect width="330" height="180" fill="#174956" stroke="#6ce8ce" stroke-width="2"/>
+      <rect width="330" height="180" fill="url(#grid)"/>
+    </g>
+    <path d="M620 166L1010 103" fill="none" stroke="#80b8ff" stroke-width="3.5"/>
+    <path d="M846 74V232" stroke="#d6ebff" stroke-width="1.6" stroke-dasharray="4 6" opacity=".68"/>
+    <g fill="#ffc078">
+      <circle cx="644" cy="89" r="5"/><circle cx="695" cy="57" r="6"/>
+      <circle cx="712" cy="105" r="4"/><circle cx="747" cy="75" r="5"/>
+      <circle cx="784" cy="43" r="4"/><circle cx="813" cy="92" r="6"/>
+      <circle cx="878" cy="38" r="5"/><circle cx="924" cy="70" r="4"/>
+      <circle cx="972" cy="42" r="6"/><circle cx="846" cy="74" r="8" stroke="#fff1de" stroke-width="2"/>
+    </g>
+    <circle cx="846" cy="129.5" r="8" fill="#80b8ff" stroke="#edf8ff" stroke-width="2"/>
+    <circle cx="846" cy="232" r="8" fill="#65e7ce" stroke="#e7fffb" stroke-width="2"/>
+    <g font-size="19" font-weight="bold">
+      <text x="1044" y="62" fill="#ffc078">Symbol</text>
+      <text x="1044" y="119" fill="#98c9ff">Scalar</text>
+      <text x="1077" y="212" fill="#71ecd5">Vector</text>
+    </g>
+  </g>
+</svg>
