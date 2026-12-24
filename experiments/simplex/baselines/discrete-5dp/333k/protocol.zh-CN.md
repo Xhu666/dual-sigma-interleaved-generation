@@ -1,4 +1,4 @@
-[English](protocol.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
+[English](protocol.md) · **简体中文**　|　[UniSigma](../../../../../README.zh-CN.md)
 
 # 短预算 Nelder–Mead · 333K 五位小数全离散对照
 

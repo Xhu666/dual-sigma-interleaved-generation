@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
 
 # Unified modeling on QM9
 
@@ -32,7 +32,7 @@ Dual σ gained 3.50 percentage points over local UniGenX, with a molecule-paired
 
 ## Reproduction
 
-Run from `qm9/` in an isolated Python 3.12 environment. The original runs used MPS on Apple Silicon. Switching to CPU or CUDA or changing software can affect sampling and timing.
+Run from `experiments/qm9/` in an isolated Python 3.12 environment. The original runs used MPS on Apple Silicon. Switching to CPU or CUDA or changing software can affect sampling and timing.
 
 ```bash
 python -m venv .venv

@@ -87,7 +87,7 @@ def main(root, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, required=True, help="Outer simplex/ folder with data/ and simplex/")
+    p.add_argument("--root", type=Path, required=True, help="experiments/simplex/ folder with data/ and simplex/")
     p.add_argument("--out", type=Path, required=True, help="Results folder containing A/ and C/")
     args = p.parse_args()
     main(args.root, args.out)

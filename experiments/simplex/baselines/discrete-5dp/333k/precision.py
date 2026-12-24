@@ -7,7 +7,7 @@ from simplex.simplex_discrete import encode,decode
 from simplex.solver import solve, PREFIX
 
 out = Path(__file__).resolve().parent
-result_dir=Path(__file__).resolve().parents[3] / 'work' / 'task4' / 'discrete-5dp' / '333k'
+result_dir=Path(__file__).resolve().parents[3] / 'work' / 'baselines' / 'discrete-5dp' / '333k'
 result_dir.mkdir(parents=True,exist_ok=True)
 rows = validation_rows()
 checks = dict(samples=len(rows),reference_replay_joint=0,changed_layout_rounded_input=0,

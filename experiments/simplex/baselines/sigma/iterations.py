@@ -1,7 +1,7 @@
 """Same-size contrasts by actual number of updates in the reference solution."""
 import json
 import numpy as np
-from task4.sigma.analyze import lines, paths, paired, reference, sizes, families, root
+from baselines.sigma.analyze import lines, paths, paired, reference, sizes, families, root
 
 refs,masks=reference()
 scopes=['active','steps0','steps1','steps2','steps3']

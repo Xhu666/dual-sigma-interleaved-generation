@@ -1,10 +1,10 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
 
-# Task 4 · Matched-budget simplex baselines
+# Matched-budget simplex baselines
 
-All eight models used the same problems with an update budget K of 1, 2 or 3. At 333K and 1M all three groups are available. The [1M test](../../task3-4/) compares them on identical problems. At 10M only groups A and C are available.
+All eight models used the same problems with an update budget K of 1, 2 or 3. At 333K and 1M all three groups are available. The [1M test](../ablations/) compares them on identical problems. At 10M only groups A and C are available.
 
-[Results and timings](report.md) · [Counts](results.csv) · [Paired statistics](comparison.json) · [Shared σ](shared/) · [First errors](sigma/) · [Theory](../../report/task3-theory.md)
+[Results and timings](report.md) · [Counts](results.csv) · [Paired statistics](comparison.json) · [Shared σ](shared/) · [First errors](sigma/) · [Theory](../../../docs/theory.md)
 
 ## Checkpoints and splits
 
@@ -20,7 +20,7 @@ Each checkpoint directory contains `config.json`, `train.jsonl`, `validation/met
 | --- | ---: | ---: | --- |
 | [Training](../data/short-train.jsonl) | 100,000 | 43 | Same case order, full precision, independent uniform K |
 | [Validation](../data/short-validation.jsonl) | 5,000 | 44 | Figures, predictions and table below |
-| [Test](../data/short-test.jsonl) | 5,000 | 20261219 | Original review cases, [1M table](../../task3-4/results/summary_abc.csv) and [predictions](../../task3-4/outputs/) |
+| [Test](../data/short-test.jsonl) | 5,000 | 20261219 | Original review cases, [1M table](../ablations/results/summary_abc.csv) and [predictions](../ablations/outputs/) |
 
 K caps simplex updates per problem. With early termination, actual update counts of 0, 1, 2 and 3 occurred in [164, 1,731, 1,584 and 1,521 validation cases](short-validation-summary.json). Every model trained for three epochs with 1,565 optimizer steps per epoch. See [splits](../data/splits.json).
 
@@ -45,11 +45,11 @@ In `metrics.json`, `free` stores autonomous results. `thresholds["0.1"].both`, `
 
 ## Generate from weights
 
-Follow the [setup](../README.md). From `simplex/`, generate the 1M predictions in new directories.
+Follow the [setup](../README.md). From `experiments/simplex/`, generate the 1M predictions in new directories.
 
 ```bash
-python -m simplex.evaluate task4/shared/1m/last.pt --split test --device mps --output work/test-1m-A
-python -m simplex.evaluate_discrete task4/discrete-5dp/1m/epoch-3.pt --split test --device mps --output work/test-1m-B
+python -m simplex.evaluate baselines/shared/1m/last.pt --split test --device mps --output work/test-1m-A
+python -m simplex.evaluate_discrete baselines/discrete-5dp/1m/epoch-3.pt --split test --device mps --output work/test-1m-B
 python -m simplex.evaluate control-3epochs/1m/last.pt --split test --device mps --output work/test-1m-C
 ```
 
@@ -57,17 +57,17 @@ Replace 1m with 333k, or use cpu or cuda. For validation use `--split validation
 
 ## Rebuild statistics or retrain
 
-Write results to `work/task4/`. The first module compares six runs. The sigma modules also include 10M.
+Write results to `work/baselines/`. The first module compares six runs. The sigma modules also include 10M.
 
 ```bash
-python -m task4.compare
-python -m task4.shared.analyze
-python -m task4.sigma.analyze
-python -m task4.sigma.prefix
-python -m task4.sigma.iterations
+python -m baselines.compare
+python -m baselines.shared.analyze
+python -m baselines.sigma.analyze
+python -m baselines.sigma.prefix
+python -m baselines.sigma.iterations
 ```
 
-Optional plot modules are `task4.plot`, `task4.shared.plot`, `task4.sigma.plot` and `task4.sigma.prefix_plot`. Run each with `python -m` after the statistics scripts. They require rsvg-convert. Original plots are included.
+Optional plot modules are `baselines.plot`, `baselines.shared.plot`, `baselines.sigma.plot` and `baselines.sigma.prefix_plot`. Run each with `python -m` after the statistics scripts. They require rsvg-convert. Original plots are included.
 
 For fresh 1M runs, A and C evaluate automatically. B saves every epoch and uses a separate evaluator.
 

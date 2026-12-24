@@ -23,13 +23,13 @@ def difference(x, y):
 
 
 def main(root, out):
-    sys.path.insert(0, str(root / "simplex"))
+    sys.path.insert(0, str(root / "experiments/simplex"))
     from simplex.data import training_rows
     from simplex.checker import check_trace, TraceError
     from simplex.solver import PREFIX, solve
     from simplex.scoring import score
 
-    base = root / "simplex"
+    base = root / "experiments/simplex"
     spec = json.loads((base / "data/splits.json").read_text(encoding="utf-8"))
     out.mkdir(exist_ok=False, parents=True)
     seen, summary = set(), {}

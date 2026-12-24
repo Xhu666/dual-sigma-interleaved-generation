@@ -1,4 +1,4 @@
-[English](report.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](report.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
 
 # 单纯形短预算任务的五位小数离散基线与单、双 σ 对照
 

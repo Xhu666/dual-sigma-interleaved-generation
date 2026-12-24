@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
 
 # 参数规模与外推
 
@@ -20,5 +20,5 @@
 
 - [实测](measured.csv) · [配对统计](paired.csv) · [参数与预测](scenarios.csv)
 - [验证 NLL](nll.png) · [答案正确率](answer.png) · [三轮题](three.png)
-- 在 simplex 目录运行 `python scaling/analyze.py`，复算表格写入 `work/scaling/`。原始图表位于当前目录。可选重绘命令为 `python scaling/plot.py` 和 `python scaling/loglog.py`，会更新本目录图表，需系统安装 rsvg-convert。
+- 在 `experiments/simplex/` 目录运行 `python scaling/analyze.py`，复算表格写入 `work/scaling/`。原始图表位于当前目录。可选重绘命令为 `python scaling/plot.py` 和 `python scaling/loglog.py`，会更新本目录图表，需系统安装 rsvg-convert。
 - [固定训练三轮的独立预测检验](../control-3epochs/README.zh-CN.md)单独报告。

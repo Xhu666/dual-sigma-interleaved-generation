@@ -1,8 +1,8 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
 
 # Scaling forecasts after three epochs
 
-Dual-σ checkpoints are available for [333K](333k/last.pt), [1M](1m/last.pt), [3.16M](3.16m/last.pt), [10M](10m/last.pt) and [31.6M](31.6m/). Follow the [reproduction guide](../../REPRODUCE.md) to join the two parts of the 31.6M checkpoint. See [Task 4](../task4/) for shared σ and discrete baselines.
+Dual-σ checkpoints are available for [333K](333k/last.pt), [1M](1m/last.pt), [3.16M](3.16m/last.pt), [10M](10m/last.pt) and [31.6M](31.6m/). Follow the [reproduction guide](../../../REPRODUCE.md) to join the two parts of the 31.6M checkpoint. See [baselines](../baselines/) for shared σ and discrete baselines.
 
 Every model trained for 4,695 updates with seed 46. The learning rate peaked at 0.0003 after 100 warmup steps and followed a cosine schedule. We evaluated epoch three on the same 5,000 validation problems after training on the same 100,000 cases. We held out model sizes and did not use test problems.
 
@@ -31,4 +31,4 @@ The power law gives lower errors here, but its exponent shifts from 1.004 to 4.4
 
 [NLL fits](nll-comparison.png) · [Training loss and time](training-loss.png) · [Epochs](training-epochs.csv) · [Errors](results.csv) · [Parameters and cross-validation](results.json)
 
-Each size has a configuration, training log and per-case validation predictions. From `simplex/`, run `python control-3epochs/refit.py` to rebuild the fits in `work/control-3epochs/`. Train with `python train_fixed.py 3.16m --device mps`. Other sizes are 333k, 1m, 10m and 31.6m. CPU and CUDA are also supported.
+Each size has a configuration, training log and per-case validation predictions. From `experiments/simplex/`, run `python control-3epochs/refit.py` to rebuild the fits in `work/control-3epochs/`. Train with `python train_fixed.py 3.16m --device mps`. Other sizes are 333k, 1m, 10m and 31.6m. CPU and CUDA are also supported.

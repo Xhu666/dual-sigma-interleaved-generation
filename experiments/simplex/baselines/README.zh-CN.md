@@ -1,10 +1,10 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
 
-# 任务四 · 单纯形同预算对照
+# 单纯形同预算对照
 
-**这里的八个模型都在迭代预算 K 为 1、2、3 的同一批短题上训练。** 333K、1M 各有 A、B、C 三组，其中 1M 已完成[三组同题测试](../../task3-4/README.zh-CN.md)。10M 只有 A、C，可补充研究 σ 拆分的影响。
+**这里的八个模型都在迭代预算 K 为 1、2、3 的同一批短题上训练。** 333K、1M 各有 A、B、C 三组，其中 1M 已完成[三组同题测试](../ablations/README.zh-CN.md)。10M 只有 A、C，可补充研究 σ 拆分的影响。
 
-[三组结果与用时](report.zh-CN.md) · [六组原始计数 CSV](results.csv) · [配对统计 JSON](comparison.json) · [单 σ 三档规模](shared/README.zh-CN.md) · [单、双 σ 对照与首错位置](sigma/README.zh-CN.md) · [任务三推导](../../report/task3-theory.zh-CN.md)
+[三组结果与用时](report.zh-CN.md) · [六组原始计数 CSV](results.csv) · [配对统计 JSON](comparison.json) · [单 σ 三档规模](shared/README.zh-CN.md) · [单、双 σ 对照与首错位置](sigma/README.zh-CN.md) · [双尺度推导](../../../docs/theory.zh-CN.md)
 
 ## 文件与数据划分
 
@@ -20,7 +20,7 @@
 |---|---:|---:|---|
 | [训练](../data/short-train.jsonl) | 100,000 | 43 | 同一题序和原始精度参考轨迹。每题独立均匀抽取 K。 |
 | [验证](../data/short-validation.jsonl) | 5,000 | 44 | 下表、图和逐题预测均来自这批题。 |
-| [测试](../data/short-test.jsonl) | 5,000 | 20261219 | 沿用原独立复核题。[1M 三组测试表](../../task3-4/results/summary_abc.csv)及[逐题输出](../../task3-4/outputs/)单独归档。 |
+| [测试](../data/short-test.jsonl) | 5,000 | 20261219 | 沿用原独立复核题。[1M 三组测试表](../ablations/results/summary_abc.csv)及[逐题输出](../ablations/outputs/)单独归档。 |
 
 K 限制每题最多执行几轮单纯形更新。达到停止阈值时可以提前返回，[验证题](short-validation-summary.json)实际更新 0、1、2、3 次的数量分别为 164、1,731、1,584、1,521。**训练轮数**另计，八组都是 3 个 epoch，每轮 1,565 次梯度更新。详见[数据划分清单](../data/splits.json)。
 
@@ -47,11 +47,11 @@ K 限制每题最多执行几轮单纯形更新。达到停止阈值时可以提
 
 ## 使用已有权重
 
-按[环境说明](../README.zh-CN.md)准备依赖，以下命令都从仓库的 `simplex/` 目录执行。只查历史结果时直接阅读上表和记录即可。若要重新生成测试结果，可加载现有权重，无需训练。以 1M 为例，输出到三个新目录。
+按[环境说明](../README.zh-CN.md)准备依赖，以下命令都从仓库的 `experiments/simplex/` 目录执行。只查历史结果时直接阅读上表和记录即可。若要重新生成测试结果，可加载现有权重，无需训练。以 1M 为例，输出到三个新目录。
 
 ```bash
-python -m simplex.evaluate task4/shared/1m/last.pt --split test --device mps --output work/test-1m-A
-python -m simplex.evaluate_discrete task4/discrete-5dp/1m/epoch-3.pt --split test --device mps --output work/test-1m-B
+python -m simplex.evaluate baselines/shared/1m/last.pt --split test --device mps --output work/test-1m-A
+python -m simplex.evaluate_discrete baselines/discrete-5dp/1m/epoch-3.pt --split test --device mps --output work/test-1m-B
 python -m simplex.evaluate control-3epochs/1m/last.pt --split test --device mps --output work/test-1m-C
 ```
 
@@ -59,17 +59,17 @@ python -m simplex.evaluate control-3epochs/1m/last.pt --split test --device mps 
 
 ## 从归档复算或重新训练
 
-以下为可选命令。先用已保存的逐题输出和日志复算统计，结果写入 `work/task4/`。其中 `task4.compare` 对应上述六组，`task4.sigma` 比较含 10M 的单、双 σ。
+以下为可选命令。先用已保存的逐题输出和日志复算统计，结果写入 `work/baselines/`。其中 `baselines.compare` 对应上述六组，`baselines.sigma` 比较含 10M 的单、双 σ。
 
 ```bash
-python -m task4.compare
-python -m task4.shared.analyze
-python -m task4.sigma.analyze
-python -m task4.sigma.prefix
-python -m task4.sigma.iterations
+python -m baselines.compare
+python -m baselines.shared.analyze
+python -m baselines.sigma.analyze
+python -m baselines.sigma.prefix
+python -m baselines.sigma.iterations
 ```
 
-如需刷新图表，完成上述统计后运行 `python -m task4.plot`、`python -m task4.shared.plot`、`python -m task4.sigma.plot` 和 `python -m task4.sigma.prefix_plot`。系统需安装 `rsvg-convert`。仓库已提供原图。
+如需刷新图表，完成上述统计后运行 `python -m baselines.plot`、`python -m baselines.shared.plot`、`python -m baselines.sigma.plot` 和 `python -m baselines.sigma.prefix_plot`。系统需安装 `rsvg-convert`。仓库已提供原图。
 
 从头训练的示例使用相同的 1M 配置。A、C 训练后自动在验证集评估，B 每轮保存权重，评估另行调用。
 

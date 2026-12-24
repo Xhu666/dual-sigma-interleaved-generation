@@ -1,4 +1,4 @@
-**English** · [简体中文](report.zh-CN.md)　|　[UniSigma](../../../../README.md)
+**English** · [简体中文](report.zh-CN.md)　|　[UniSigma](../../../../../README.md)
 
 # Does scaling improve whole-problem accuracy?
 

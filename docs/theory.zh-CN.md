@@ -1,14 +1,14 @@
-[English](task3-theory.md) · **简体中文**　|　[UniSigma](../README.zh-CN.md)
+[English](theory.md) · **简体中文**　|　[UniSigma](../README.zh-CN.md)
 
-# 任务三参考 · 从仿射子空间积分到双 σ 解码
+# 从仿射子空间积分到双 σ 解码
 
-[任务一、二报告](report.pdf) · [任务三、四交付清单](../TASKS.zh-CN.md) · [十二候选反例与实测](../task3-4/README.zh-CN.md) · [七篇文献的 BibTeX](task3-references.bib) · [模型实现](../simplex/simplex/joint_mixed.py)
+[单纯形研究报告](../paper/simplex.pdf) · [研究索引](README.zh-CN.md) · [十二候选反例与实测](../experiments/simplex/ablations/README.zh-CN.md) · [七篇文献的 BibTeX](references.bib) · [模型实现](../experiments/simplex/simplex/joint_mixed.py)
 
 **研究问题**　模型选择下一个对象和预测该对象的数值时，共用一个尺度会带来什么约束？
 
 例如，求解器先输出 `REFLECT`，再给出反射点及其函数值，随后根据大小关系选择扩张或其他操作。模型既要判断当前该输出指令、标量还是二维点，也要在选中数值对象时给出准确的值。若两项损失对同一尺度提出相反要求，共享尺度头收到的梯度可能恰好为零。
 
-**任务三可论证的主张**　把一个条件尺度拆成两个，能保留共享模型的全部条件分布，并解除两项损失在同一个尺度输出上的直接约束。第 4 节给出可手算的反例。拆分后仍共享主干和查询，最终准确率要用 A、C 两组的同条件实验判断。
+**理论结论**　把一个条件尺度拆成两个，能保留共享模型的全部条件分布，并解除两项损失在同一个尺度输出上的直接约束。第 4 节给出可手算的反例。拆分后仍共享主干和查询，最终准确率要用 A、C 两组的同条件实验判断。
 
 ## 1. 七篇文献分别支持什么
 
@@ -46,7 +46,7 @@ $$
 
 沿用 [Farinhas 等的直和测度思路](https://arxiv.org/pdf/2108.02658)和 [Loza 等的类别与数值分解](https://arxiv.org/html/2505.21680v2)，单步联合密度写作 $p(j,y\mid h)=\pi_j(h)f_j(y\mid h)$。离散符号取 $f_j=1$。连续候选先把密度积分为总质量，再与符号比较，因此不会直接比较某点的概率密度与某个符号的概率。即使两类嵌入在几何上相交，输出标签仍有区分。仅凭交点处的嵌入向量，未必能恢复标签。
 
-**坐标与尺度** 数值在训练集共同均方根 $S\approx5.0303$ 下归一化，以下 $y$ 都用归一化单位。选择参考测度及数值单位是建模约定。跨维度比较依赖这些约定，改变单位后需同步处理尺度和密度。原始单位用于[最终评分](../simplex/simplex/scoring.py)。
+**坐标与尺度** 数值在训练集共同均方根 $S\approx5.0303$ 下归一化，以下 $y$ 都用归一化单位。选择参考测度及数值单位是建模约定。跨维度比较依赖这些约定，改变单位后需同步处理尺度和密度。原始单位用于[最终评分](../experiments/simplex/simplex/scoring.py)。
 
 **同一套基用于输入和读出** 写 $E_j(y)=b_j+U_j y$，假设数值基满列秩、正交化后 $U_j^\top U_j=I_{d_j}$。于是已知类别时，$U_j^\top(E_j(y)-b_j)=y$。这给出嵌入层的精确左逆。它只约束同一数值基内部的列，允许离散嵌入与数值基有非零内积，也允许直线与平面方向重叠。此性质不保证经过注意力和前馈层后仍能精确恢复输入。
 
@@ -207,17 +207,17 @@ $$
 
 | 数学对象 | 对应实现 | 阅读要点 |
 |---|---|---|
-| 数值单位 $S$、目标序列 | [data.py](../simplex/simplex/data.py#L55-L85) · [solver.py](../simplex/simplex/solver.py#L1-L35) | 训练集计算共同 RMS，二维点算一个对象。 |
-| $b_j,U_j$ 和 $E_j$ | [joint_scalar.py](../simplex/simplex/joint_scalar.py#L53-L67) · [joint_mixed.py](../simplex/simplex/joint_mixed.py#L19-L39) | 标量方向归一化，二维基逐列正交化。 |
-| 原始输入拼接到 V | [joint_scalar.py](../simplex/simplex/joint_scalar.py#L69-L83) · [model.py](../simplex/simplex/model.py#L61-L83) | 追踪 `value_embedding`、`payload` 和 `torch.cat`。 |
-| 投影坐标与 $a_j$ | [符号和直线](../simplex/simplex/joint_scalar.py#L93-L117) · [二维平面](../simplex/simplex/joint_mixed.py#L44-L53) | `masses` 存放未归一化的对数分数，`log_width` 对应积分的维度项。 |
-| $\ell_s+\ell_v$ | [joint_mixed.py](../simplex/simplex/joint_mixed.py#L55-L69) · [train.py](../simplex/train.py#L44-L51) | `logsumexp - selected` 给出槽位损失，`conditional` 只在数值位置生效。 |
-| $s,v$ 的读出 | [SplitSigmaDecoder](../simplex/simplex/joint_mixed.py#L72-L96) | `slot` 用于所有候选打分，`value` 决定返回给条件高斯的对数宽度和精度。 |
-| 真实前缀与自主生成 | [evaluate.py](../simplex/simplex/evaluate.py#L31-L114) · [scoring.py](../simplex/simplex/scoring.py#L43-L101) | 用真实前缀诊断单步误差，用自主生成检验整条链。 |
+| 数值单位 $S$、目标序列 | [data.py](../experiments/simplex/simplex/data.py#L55-L85) · [solver.py](../experiments/simplex/simplex/solver.py#L1-L35) | 训练集计算共同 RMS，二维点算一个对象。 |
+| $b_j,U_j$ 和 $E_j$ | [joint_scalar.py](../experiments/simplex/simplex/joint_scalar.py#L53-L67) · [joint_mixed.py](../experiments/simplex/simplex/joint_mixed.py#L19-L39) | 标量方向归一化，二维基逐列正交化。 |
+| 原始输入拼接到 V | [joint_scalar.py](../experiments/simplex/simplex/joint_scalar.py#L69-L83) · [model.py](../experiments/simplex/simplex/model.py#L61-L83) | 追踪 `value_embedding`、`payload` 和 `torch.cat`。 |
+| 投影坐标与 $a_j$ | [符号和直线](../experiments/simplex/simplex/joint_scalar.py#L93-L117) · [二维平面](../experiments/simplex/simplex/joint_mixed.py#L44-L53) | `masses` 存放未归一化的对数分数，`log_width` 对应积分的维度项。 |
+| $\ell_s+\ell_v$ | [joint_mixed.py](../experiments/simplex/simplex/joint_mixed.py#L55-L69) · [train.py](../experiments/simplex/train.py#L44-L51) | `logsumexp - selected` 给出槽位损失，`conditional` 只在数值位置生效。 |
+| $s,v$ 的读出 | [SplitSigmaDecoder](../experiments/simplex/simplex/joint_mixed.py#L72-L96) | `slot` 用于所有候选打分，`value` 决定返回给条件高斯的对数宽度和精度。 |
+| 真实前缀与自主生成 | [evaluate.py](../experiments/simplex/simplex/evaluate.py#L31-L114) · [scoring.py](../experiments/simplex/simplex/scoring.py#L43-L101) | 用真实前缀诊断单步误差，用自主生成检验整条链。 |
 
-## 7. 如何把推导接到任务四
+## 7. 从理论推导到控制变量实验
 
-**比较对象**　A 组共享 σ 与 C 组双 σ 用于检验上述改动，也可作为任务四的单因素消融。B 组全离散链用于检验连续表示。三组的安排和统一表格见[交付清单](../TASKS.zh-CN.md)。
+**比较对象**　A 组共享 σ 与 C 组双 σ 用于隔离尺度拆分的影响。B 组全离散链用于检验连续表示。三组的配置与结果见[同题评测](../experiments/simplex/ablations/README.zh-CN.md)。
 
 **实验前预测**　以下是可选的验证方案。已有的三轮验证结果应标作探索性观察。只对尚未查看结果的新增比较提前记录假设、规模、随机种子、预算和判断标准。
 
@@ -229,10 +229,10 @@ $$
 
 **实际比较时的注意事项**
 
-- 现有 [333K 固定三轮配置](../simplex/control-3epochs/333k/config.json)可作为预算示例。A、C 保持主干、数据顺序、有效批量、优化器、学习率日程、选模方式和解码规则一致。报告新增的尺度参数。早停与固定三轮的结果分列。
-- [固定轮次训练](../simplex/train_fixed.py)使用 `--shared` 选择 A 组，默认选择 C 组。[评估入口](../simplex/simplex/evaluate.py#L162)根据权重中是否含独立的数值尺度参数选择相应解码器。可直接复用[三轮权重与验证记录](../simplex/task4/README.zh-CN.md)。[早停训练](../simplex/train.py#L157)用于双 σ 主实验。
+- 现有 [333K 固定三轮配置](../experiments/simplex/control-3epochs/333k/config.json)可作为预算示例。A、C 保持主干、数据顺序、有效批量、优化器、学习率日程、选模方式和解码规则一致。报告新增的尺度参数。早停与固定三轮的结果分列。
+- [固定轮次训练](../experiments/simplex/train_fixed.py)使用 `--shared` 选择 A 组，默认选择 C 组。[评估入口](../experiments/simplex/simplex/evaluate.py#L162)根据权重中是否含独立的数值尺度参数选择相应解码器。可直接复用[三轮权重与验证记录](../experiments/simplex/baselines/README.zh-CN.md)。[早停训练](../experiments/simplex/train.py#L157)用于双 σ 主实验。
 - 类型命中率取 `teacher_forced.type_correct / teacher_forced.targets`，它把所有离散指令视作同一大类。具体指令命中率取 `teacher_forced.symbol.correct / teacher_forced.symbol.targets`。用 `reflect_point_distance` 查看真实反射点位置的平均误差，避免只挑选模型判断类型正确的位置。
-- 主测试使用同一份 [5,000 道测试题](../simplex/data/splits.json)，汇报 `free.joint / free.samples`，保留失败题。该批题此前用于选模后的权重比较，沿用这批题时写明这一点。不同规模的 scaling 与 QM9 泛化实验可作补充。
+- 主测试使用同一份 [5,000 道测试题](../experiments/simplex/data/splits.json)，汇报 `free.joint / free.samples`，保留失败题。该批题此前用于选模后的权重比较，沿用这批题时写明这一点。不同规模的 scaling 与 QM9 泛化实验可作补充。
 - 把预测、实际配置、逐题输出和反例一同交给报告撰写人。若类型更准但联合成功率下降，检查具体指令、数值误差和首个回放错误，避免仅凭总分判定原因。
 
-**后续验证**　上表保留最初的可选方案。实际[复测约定](../task3-4/protocol.zh-CN.md)选用 1M 的第三轮权重，以自由生成联合成功率为主指标。见[十二候选反例](../task3-4/results/counterexample.json)、[参数复制与干预记录](../task3-4/results/checks.json)及[配对分析](../task3-4/results/paired.json)。文献条目见 [BibTeX](task3-references.bib)，新增工作的分工见 [AI 辅助记录](../task3-4/ai_usage.zh-CN.md)。
+**后续验证**　上表保留最初的可选方案。实际[复测约定](../experiments/simplex/ablations/protocol.zh-CN.md)选用 1M 的第三轮权重，以自由生成联合成功率为主指标。见[十二候选反例](../experiments/simplex/ablations/results/counterexample.json)、[参数复制与干预记录](../experiments/simplex/ablations/results/checks.json)及[配对分析](../experiments/simplex/ablations/results/paired.json)。文献条目见 [BibTeX](references.bib)，新增工作的分工见 [AI 辅助记录](../experiments/simplex/ablations/ai_usage.zh-CN.md)。

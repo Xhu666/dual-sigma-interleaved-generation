@@ -1,4 +1,4 @@
-[English](protocol.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
+[English](protocol.md) · **简体中文**　|　[UniSigma](../../../../../README.zh-CN.md)
 
 # 五位小数全离散模型的 1M 对照
 

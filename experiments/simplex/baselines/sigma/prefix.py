@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from task4.sigma.analyze import root, paths, reference, sizes, families, lines, read
+from baselines.sigma.analyze import root, paths, reference, sizes, families, lines, read
 from simplex.scoring import kind, TOL, NUM, XY
 from simplex.solver import PREFIX
 

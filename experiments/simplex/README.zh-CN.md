@@ -1,10 +1,10 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
 
 # 单纯形任务与双 σ 模型
 
-[任务四对照](task4/README.zh-CN.md)已提供共享 σ、五位小数纯离散和双 σ 的固定三轮权重、配置、历史验证记录和使用命令。1M 的[同题测试与复算](../task3-4/README.zh-CN.md)单独归档。
+[基线对照](baselines/README.zh-CN.md)已提供共享 σ、五位小数纯离散和双 σ 的固定三轮权重、配置、历史验证记录和使用命令。1M 的[同题测试与复算](ablations/README.zh-CN.md)单独归档。
 
-下面命令从仓库的 `simplex/` 目录执行。已有训练数据、权重和逐题结果可直接使用。阅读结果可从[三档训练记录](runs/README.zh-CN.md)、[早停模型的规模拟合](scaling/README.zh-CN.md)和[固定三轮训练的预测检验](control-3epochs/README.zh-CN.md)开始。
+下面命令从仓库的 `experiments/simplex/` 目录执行。已有训练数据、权重和逐题结果可直接使用。阅读结果可从[三档训练记录](runs/README.zh-CN.md)、[早停模型的规模拟合](scaling/README.zh-CN.md)和[固定三轮训练的预测检验](control-3epochs/README.zh-CN.md)开始。
 
 ## 环境
 

@@ -1,8 +1,8 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
 
 # 固定三轮训练下的规模预测检验
 
-本目录的 [333K](333k/last.pt)、[1M](1m/last.pt)、[3.16M](3.16m/last.pt)、[10M](10m/last.pt) 和 [31.6M](31.6m/) 均附第三轮双 σ 权重。31.6M 以两个分卷保存，使用前请按[复现指南](../../REPRODUCE.zh-CN.md)合并。对应的单 σ 与五位小数纯离散对照见[任务四索引](../task4/README.zh-CN.md)。
+本目录的 [333K](333k/last.pt)、[1M](1m/last.pt)、[3.16M](3.16m/last.pt)、[10M](10m/last.pt) 和 [31.6M](31.6m/) 均附第三轮双 σ 权重。31.6M 以两个分卷保存，使用前请按[复现指南](../../../REPRODUCE.zh-CN.md)合并。对应的单 σ 与五位小数纯离散对照见[基线索引](../baselines/README.zh-CN.md)。
 
 这组实验固定每个规模的优化预算为 3 轮共 4,695 步，学习率峰值 0.0003，预热 100 步后余弦退火。所有模型按第三轮评测，不与早停模型混用。训练种子 46，同一批 10 万道训练题与 5,000 道验证题。此处的留出对象是参数规模，不使用测试集。
 
@@ -31,4 +31,4 @@
 
 [损失拟合图](nll-comparison.png) · [训练损失与耗时](training-loss.png) · [逐轮记录](training-epochs.csv) · [预测误差表](results.csv) · [参数及留一法](results.json)
 
-按规模保存模型配置、训练进度和逐题验证记录。进入 simplex 目录运行 `python control-3epochs/refit.py`，用原有预测和逐题结果复算五点拟合，输出到 `work/control-3epochs/`。运行 `python train_fixed.py 3.16m --device mps` 可从头重建对应规模，结果写入 work 目录。可替换为 333k、1m、10m、31.6m 或使用 cpu、cuda 设备。
+按规模保存模型配置、训练进度和逐题验证记录。进入 experiments/simplex 目录运行 `python control-3epochs/refit.py`，用原有预测和逐题结果复算五点拟合，输出到 `work/control-3epochs/`。运行 `python train_fixed.py 3.16m --device mps` 可从头重建对应规模，结果写入 work 目录。可替换为 333k、1m、10m、31.6m 或使用 cpu、cuda 设备。

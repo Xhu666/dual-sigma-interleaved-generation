@@ -22,8 +22,8 @@ def main():
     ap.add_argument('--out',type=Path,required=True)
     opt=ap.parse_args()
     root=opt.root.resolve()
-    if (root/'simplex/simplex/scoring.py').is_file(): root=root/'simplex'
-    if not (root/'simplex/scoring.py').is_file(): raise SystemExit('Missing scoring module. Pass --root pointing to the repository or its simplex directory.')
+    if (root/'experiments/simplex/simplex/scoring.py').is_file(): root=root/'experiments/simplex'
+    if not (root/'simplex/scoring.py').is_file(): raise SystemExit('Missing scoring module. Pass --root pointing to the repository or its experiments/simplex directory.')
     dest=opt.out.resolve()
     if dest.exists(): raise SystemExit('Choose a new --out folder. Nothing was overwritten.')
     shutil.copytree(P/'outputs',dest)

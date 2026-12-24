@@ -5,7 +5,7 @@ from statistics import mean
 import numpy as np
 
 here = Path(__file__).resolve().parent
-result_dir=Path(__file__).resolve().parents[3] / 'work' / 'task4' / 'discrete-5dp' / '1m'
+result_dir=Path(__file__).resolve().parents[3] / 'work' / 'baselines' / 'discrete-5dp' / '1m'
 result_dir.mkdir(parents=True,exist_ok=True)
 root = here.parent
 models = {'discrete':here, 'mixed':root.parent/'shared'/'1m'}

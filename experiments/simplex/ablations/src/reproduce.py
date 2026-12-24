@@ -5,10 +5,10 @@ HERE=Path(__file__).resolve().parent
 
 def main(root,out):
     root=root.resolve()
-    if (root/'simplex/simplex/evaluate.py').exists():
-        root=root/'simplex'
+    if (root/'experiments/simplex/simplex/evaluate.py').exists():
+        root=root/'experiments/simplex'
     if not (root/'simplex/evaluate.py').is_file():
-        raise SystemExit('Use --root <repository> or --root <repository>/simplex')
+        raise SystemExit('Use --root <repository> or --root <repository>/experiments/simplex')
     out=out.resolve()
     if out.exists():
         raise SystemExit('Please choose a new --out folder so the previous results stay intact.')
@@ -21,7 +21,7 @@ def main(root,out):
     def run(*args):
         print('Running',*args,flush=True)
         subprocess.run([sys.executable,'-B',*map(str,args)],cwd=root,check=True)
-    for letter,path in [('A','task4/shared/1m/last.pt'),('C','control-3epochs/1m/last.pt')]:
+    for letter,path in [('A','baselines/shared/1m/last.pt'),('C','control-3epochs/1m/last.pt')]:
         run('-m','simplex.evaluate',path,'--split','test','--device','cpu','--output',out/letter)
     run(HERE/'paired.py',out)
     for script in ['branch_check.py','counterexample.py','verify.py']:

@@ -1,6 +1,6 @@
 {
-  "validation": "simplex/data/short-validation.jsonl",
-  "checkpoint": "simplex/work/31.6m.pt",
+  "validation": "experiments/simplex/data/short-validation.jsonl",
+  "checkpoint": "experiments/simplex/work/31.6m.pt",
   "epoch": 3,
   "teacher_forced": {
     "targets": 97273,

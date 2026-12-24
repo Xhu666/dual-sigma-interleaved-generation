@@ -24,7 +24,7 @@ def learning_rate(step, total_steps, warmup, peak):
 
 def pilot(size, device, out, *, shared=False):
     torch.set_num_threads(4)
-    archive=base/'task4'/'shared' if shared else base/'control-3epochs'
+    archive=base/'baselines'/'shared' if shared else base/'control-3epochs'
     cfg=json.loads((archive/size/'config.json').read_text())
     cfg.update(device=device,torch=str(torch.__version__))
     out.mkdir(parents=True,exist_ok=False)

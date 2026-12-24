@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
 
 # Scaling and extrapolation
 
@@ -20,5 +20,5 @@ The vertical axis shows the fitted ceiling minus observed success. Three observa
 
 - [Measurements](measured.csv) · [Paired statistics](paired.csv) · [Fits and forecasts](scenarios.csv)
 - [Validation NLL](nll.png) · [Answer accuracy](answer.png) · [Three updates](three.png)
-- Run `python scaling/analyze.py` from `simplex/` to write tables to `work/scaling/`. Optional `python scaling/plot.py` and `python scaling/loglog.py` update the archived plots here and require rsvg-convert.
+- Run `python scaling/analyze.py` from `experiments/simplex/` to write tables to `work/scaling/`. Optional `python scaling/plot.py` and `python scaling/loglog.py` update the archived plots here and require rsvg-convert.
 - The [three-epoch study](../control-3epochs/) uses a separate budget.

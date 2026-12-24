@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-out = Path(__file__).resolve().parents[1] / 'work' / 'task4'
+out = Path(__file__).resolve().parents[1] / 'work' / 'baselines'
 data = json.loads((out/'comparison.json').read_text())
 runs = {(r['size'],r['model']):r for r in data['runs']}
 sizes = ('333k','1m')

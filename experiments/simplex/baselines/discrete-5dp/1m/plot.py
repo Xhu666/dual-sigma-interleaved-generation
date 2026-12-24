@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 
-here = Path(__file__).resolve().parents[3] / 'work' / 'task4' / 'discrete-5dp' / '1m'
+here = Path(__file__).resolve().parents[3] / 'work' / 'baselines' / 'discrete-5dp' / '1m'
 stats = json.loads((here/'scaling.json').read_text())
 ink, grey, grid = '#172F42','#4A6172','#D9E2E8'
 colors = {'mixed':'#08766D', 'discrete':'#AB4A21'}

@@ -5,13 +5,13 @@ from pathlib import Path
 
 import numpy as np
 
-from task4.sigma.analyze import lines, paired, paths, read, reference
-from task4.sigma.prefix import lengths
+from baselines.sigma.analyze import lines, paired, paths, read, reference
+from baselines.sigma.prefix import lengths
 from simplex.solver import PREFIX
 
 
 archive = Path(__file__).resolve().parent
-out = Path(__file__).resolve().parents[1] / 'work' / 'task4'
+out = Path(__file__).resolve().parents[1] / 'work' / 'baselines'
 out.mkdir(parents=True, exist_ok=True)
 sizes = ('333k', '1m')
 families = ('discrete', 'shared', 'split')

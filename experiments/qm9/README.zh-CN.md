@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
 
 # QM9 跨任务泛化性检验
 
@@ -30,11 +30,11 @@
 - 数据来自 Ramakrishnan 等人的 [QM9 原始数据集](https://doi.org/10.6084/m9.figshare.978904_D12)（CC0）与[数据论文](https://doi.org/10.1038/sdata.2014.22)。这里提供本地预处理后的实际划分。
 - 各模型目录含第三轮权重、配置、训练进度、自由生成逐条记录、几何诊断与耗时。[汇总和配对统计](comparison.json) 中的 `split_minus` 均以双 σ 减去相应对照。
 
-如需从原始文件重建数据，在同一目录准备 `qm9.sdf` 与 `qm9.sdf.csv`，按下文安装依赖后，从 `qm9/` 运行 `python prepare.py /path/to/raw`。[预处理脚本](prepare.py)按归档清单核对分子顺序，输出到 `work/rebuilt/prepared.json`。训练默认读取原有数据。
+如需从原始文件重建数据，在同一目录准备 `qm9.sdf` 与 `qm9.sdf.csv`，按下文安装依赖后，从 `experiments/qm9/` 运行 `python prepare.py /path/to/raw`。[预处理脚本](prepare.py)按归档清单核对分子顺序，输出到 `work/rebuilt/prepared.json`。训练默认读取原有数据。
 
 ## 如何复现
 
-从仓库的 `qm9/` 目录执行以下命令。推荐 Python 3.12 独立虚拟环境，依赖版本见 [requirements.txt](requirements.txt)。原实验在 Apple Silicon 上使用 MPS。可将设备改成 cpu 或 cuda，硬件和软件差异可能改变抽样结果及耗时。
+从仓库的 `experiments/qm9/` 目录执行以下命令。推荐 Python 3.12 独立虚拟环境，依赖版本见 [requirements.txt](requirements.txt)。原实验在 Apple Silicon 上使用 MPS。可将设备改成 cpu 或 cuda，硬件和软件差异可能改变抽样结果及耗时。
 
 ```bash
 python -m venv .venv

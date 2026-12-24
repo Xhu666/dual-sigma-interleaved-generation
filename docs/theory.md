@@ -1,8 +1,8 @@
-**English** · [简体中文](task3-theory.zh-CN.md)　|　[UniSigma](../README.md)
+**English** · [简体中文](theory.zh-CN.md)　|　[UniSigma](../README.md)
 
-# Task 3 · From affine subspace integration to dual-σ decoding
+# From affine subspace integration to dual-σ decoding
 
-[Tasks 1–2](report.pdf) · [Checklist](../TASKS.md) · [Counterexample and measurements](../task3-4/) · [BibTeX](task3-references.bib) · [Implementation](../simplex/simplex/joint_mixed.py)
+[Simplex study](../paper/simplex.pdf) · [Research guide](README.md) · [Counterexample and measurements](../experiments/simplex/ablations/) · [BibTeX](references.bib) · [Implementation](../experiments/simplex/simplex/joint_mixed.py)
 
 **Research question.** What constraint arises when a model uses one scale both to choose an object and to estimate its value?
 
@@ -46,7 +46,7 @@ $$
 
 Following the direct sum construction of Farinhas et al. and the category–value factorization of Loza et al., write $p(j,y\mid h)=\pi_j(h)f_j(y\mid h)$, with $f_j=1$ for symbols. Integrate each continuous density to obtain a mass before comparing candidates. This avoids comparing a pointwise density with a discrete probability. Tags distinguish intersecting spaces, although the embedding at an intersection need not uniquely identify its tag.
 
-**Units.** Divide numbers by the common training RMS $S\approx5.0303$. All $y$ below use normalized units. Cross-dimensional comparisons depend on the choice of measure and units. Changing units requires consistent changes to scales and densities. [Final scoring](../simplex/simplex/scoring.py) uses original units.
+**Units.** Divide numbers by the common training RMS $S\approx5.0303$. All $y$ below use normalized units. Cross-dimensional comparisons depend on the choice of measure and units. Changing units requires consistent changes to scales and densities. [Final scoring](../experiments/simplex/simplex/scoring.py) uses original units.
 
 **Shared bases.** Let $E_j(y)=b_j+U_j y$. Assume full column rank and orthonormalize each numeric basis so that $U_j^\top U_j=I_{d_j}$. Given the class, $U_j^\top(E_j(y)-b_j)=y$ is an exact left inverse at the embedding layer. This constrains columns within each basis. Symbols may have nonzero inner products with numeric directions, and line and plane directions can overlap. Attention and feed-forward layers need not preserve this inverse.
 
@@ -207,17 +207,17 @@ The same attention weights retrieve contextual features and original embeddings.
 
 | Quantity | Implementation | What to inspect |
 | --- | --- | --- |
-| Units $S$ and targets | [Data](../simplex/simplex/data.py#L55-L85) · [Solver](../simplex/simplex/solver.py#L1-L35) | Common training RMS, one object per point |
-| $b_j,U_j,E_j$ | [Scalar](../simplex/simplex/joint_scalar.py#L53-L67) · [Mixed](../simplex/simplex/joint_mixed.py#L19-L39) | Normalize the scalar direction and orthogonalize the plane columns |
-| Input concatenated with V | [Decoder](../simplex/simplex/joint_scalar.py#L69-L83) · [Block](../simplex/simplex/model.py#L61-L83) | Follow value_embedding, payload and torch.cat |
-| Projection and $a_j$ | [Symbols and line](../simplex/simplex/joint_scalar.py#L93-L117) · [Plane](../simplex/simplex/joint_mixed.py#L44-L53) | masses stores log scores and log_width contributes the dimensional term |
-| $\ell_s+\ell_v$ | [Loss](../simplex/simplex/joint_mixed.py#L55-L69) · [Training](../simplex/train.py#L44-L51) | logsumexp minus selected gives slot loss. Only numeric positions use conditional loss. |
-| $s,v$ | [SplitSigmaDecoder](../simplex/simplex/joint_mixed.py#L72-L96) | slot scores candidates. value supplies the conditional Gaussian width and precision. |
-| Teacher forcing and generation | [Evaluation](../simplex/simplex/evaluate.py#L31-L114) · [Scoring](../simplex/simplex/scoring.py#L43-L101) | Diagnose local errors with true prefixes and whole traces with free generation |
+| Units $S$ and targets | [Data](../experiments/simplex/simplex/data.py#L55-L85) · [Solver](../experiments/simplex/simplex/solver.py#L1-L35) | Common training RMS, one object per point |
+| $b_j,U_j,E_j$ | [Scalar](../experiments/simplex/simplex/joint_scalar.py#L53-L67) · [Mixed](../experiments/simplex/simplex/joint_mixed.py#L19-L39) | Normalize the scalar direction and orthogonalize the plane columns |
+| Input concatenated with V | [Decoder](../experiments/simplex/simplex/joint_scalar.py#L69-L83) · [Block](../experiments/simplex/simplex/model.py#L61-L83) | Follow value_embedding, payload and torch.cat |
+| Projection and $a_j$ | [Symbols and line](../experiments/simplex/simplex/joint_scalar.py#L93-L117) · [Plane](../experiments/simplex/simplex/joint_mixed.py#L44-L53) | masses stores log scores and log_width contributes the dimensional term |
+| $\ell_s+\ell_v$ | [Loss](../experiments/simplex/simplex/joint_mixed.py#L55-L69) · [Training](../experiments/simplex/train.py#L44-L51) | logsumexp minus selected gives slot loss. Only numeric positions use conditional loss. |
+| $s,v$ | [SplitSigmaDecoder](../experiments/simplex/simplex/joint_mixed.py#L72-L96) | slot scores candidates. value supplies the conditional Gaussian width and precision. |
+| Teacher forcing and generation | [Evaluation](../experiments/simplex/simplex/evaluate.py#L31-L114) · [Scoring](../experiments/simplex/simplex/scoring.py#L43-L101) | Diagnose local errors with true prefixes and whole traces with free generation |
 
-## 7. Connecting the derivation to Task 4
+## 7. From theory to a controlled comparison
 
-A and C isolate the scale change. B tests a discrete alternative. See the [checklist](../TASKS.md) for the common table. The following were original proposals. Treat known three-epoch validation results as exploratory. Record the hypothesis, size, seed, budget and decision rule before inspecting any new outcomes.
+A and C isolate the scale change. B tests a discrete alternative. See the [paired evaluation](../experiments/simplex/ablations/) for all three groups. The following were original proposals. Treat known three-epoch validation results as exploratory. Record the hypothesis, size, seed, budget and decision rule before inspecting any new outcomes.
 
 | Level | Prediction | Criterion |
 | --- | --- | --- |
@@ -227,10 +227,10 @@ A and C isolate the scale change. B tests a discrete alternative. See the [check
 
 **Practical controls**
 
-- The [333K configuration](../simplex/control-3epochs/333k/config.json) illustrates the budget. Match backbone, data order, effective batch size, optimizer, schedule, checkpoint selection and decoding. Report extra parameters and separate early stopping from fixed epochs.
-- [Fixed training](../simplex/train_fixed.py) uses `--shared` for A and defaults to C. [Evaluation](../simplex/simplex/evaluate.py) detects the extra scale in the [saved weights](../simplex/task4/). The [main training script](../simplex/train.py) uses early stopping.
+- The [333K configuration](../experiments/simplex/control-3epochs/333k/config.json) illustrates the budget. Match backbone, data order, effective batch size, optimizer, schedule, checkpoint selection and decoding. Report extra parameters and separate early stopping from fixed epochs.
+- [Fixed training](../experiments/simplex/train_fixed.py) uses `--shared` for A and defaults to C. [Evaluation](../experiments/simplex/simplex/evaluate.py) detects the extra scale in the [saved weights](../experiments/simplex/baselines/). The [main training script](../experiments/simplex/train.py) uses early stopping.
 - Use `teacher_forced.type_correct / teacher_forced.targets` for broad types, grouping all discrete actions. Use `teacher_forced.symbol.correct / teacher_forced.symbol.targets` for specific symbols. Measure `reflect_point_distance` at true reflection positions without filtering by predicted type.
-- Report `free.joint / free.samples` on [5,000 test cases](../simplex/data/splits.json), retaining failures and disclosing previous post-selection comparisons. Scaling and QM9 provide complementary evidence.
+- Report `free.joint / free.samples` on [5,000 test cases](../experiments/simplex/data/splits.json), retaining failures and disclosing previous post-selection comparisons. Scaling and QM9 provide complementary evidence.
 - Supply forecasts, actual settings, predictions and counterexamples together. If type accuracy rises but joint success falls, examine actions, numerical errors and the first replay failure.
 
-**Follow-up.** The [actual protocol](../task3-4/protocol.md) chose epoch-three 1M weights and free-generation joint success as the primary outcome. See the [twelve-candidate example](../task3-4/results/counterexample.json), [interventions](../task3-4/results/checks.json), [paired analysis](../task3-4/results/paired.json), [references](task3-references.bib) and [AI assistance record](../task3-4/ai_usage.md).
+**Follow-up.** The [actual protocol](../experiments/simplex/ablations/protocol.md) chose epoch-three 1M weights and free-generation joint success as the primary outcome. See the [twelve-candidate example](../experiments/simplex/ablations/results/counterexample.json), [interventions](../experiments/simplex/ablations/results/checks.json), [paired analysis](../experiments/simplex/ablations/results/paired.json), [references](references.bib) and [AI assistance record](../experiments/simplex/ablations/ai_usage.md).

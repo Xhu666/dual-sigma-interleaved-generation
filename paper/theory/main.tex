@@ -10,10 +10,10 @@
 \definecolor{pale}{HTML}{EBF5F3}
 \definecolor{line}{HTML}{A8BFC7}
 \definecolor{rust}{HTML}{AE4720}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={任务三｜仿射子空间积分与双尺度解码},pdfauthor={单纯形搜索项目组}}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={仿射子空间积分与双尺度解码},pdfauthor={单纯形搜索项目组}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{accent}\bfseries 异构模态思维链\quad /\quad 单纯形搜索}
-\fancyhead[R]{\sffamily\small\color{muted}任务三\quad 数学分析与算法改动}
+\fancyhead[R]{\sffamily\small\color{muted}双尺度解码与数学分析}
 \fancyfoot[L]{\sffamily\small\color{muted}Nelder--Mead\quad /\quad 异构自回归生成}
 \fancyfoot[R]{\sffamily\small\color{accent}\bfseries\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
@@ -29,7 +29,7 @@
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\op}[1]{\texttt{#1}}
 \newcommand{\emphc}[1]{{\bfseries\color{accent}#1}}
-\newcommand{\src}[2]{\href{https://github.com/Xhu666/dual-sigma-interleaved-generation/blob/397a556db8a7febe79e03d2b9d8937873bc4d061/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/Xhu666/UniSigma/blob/main/#1}{#2}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begin{document}
 \color{ink}\raggedbottom
@@ -126,8 +126,8 @@ g_v=\partial_v\ell_v&=d_k-\frac{\norm e^2}{\sigma_v^2},\qquad
 \sub{5\quad 在同一批题上改变尺度的共享方式}
 \textbf{事前预测}\quad 参考已公开的验证集结果，在本次测试前选定自由生成联合成功率，预期 $\Delta=\mathrm{Joint}_C-\mathrm{Joint}_A>0$。若 $\Delta\le0$，该方向性预测不获支持。预先选取有完整对照、成功数较充足的 1M 档。该预测属于已有探索后的复核。
 \par\textbf{实验设置}\quad 复用项目组 1M 规模、固定训练 3 轮的两份权重。相同的 10 万道训练题、种子 46、3 层 4 头、宽度 160、批量 64、AdamW 和 4,695 次更新。A、C 分别有 999,896 和 1,000,057 个参数，差值 161 对应一个读出。两组均从 8 个输入对象开始，每题贪心生成一次，上限 128 个位置。
-\par\textbf{评测口径}\quad 测试集种子为 20261219，预算 $K\in\{1,2,3\}$。这批题曾用于任务二选模后的复核。每组分母均为 5,000，解析失败计失败。答案正确要求返回点欧氏误差和返回值绝对误差均小于 0.1。整链合法要求指令、槽位、终止位置与参考一致，且对生成状态逐步回放通过。联合成功要求两者同时成立。
-\note{任务二的 62.18\% 来自 316 万参数、训练至第 38 轮的主模型。该结果单列，不能与这里的 A 组相减来估计双尺度的作用。}
+\par\textbf{评测口径}\quad 测试集种子为 20261219，预算 $K\in\{1,2,3\}$。这批题曾用于主实验选模后的复核。每组分母均为 5,000，解析失败计失败。答案正确要求返回点欧氏误差和返回值绝对误差均小于 0.1。整链合法要求指令、槽位、终止位置与参考一致，且对生成状态逐步回放通过。联合成功要求两者同时成立。
+\note{主模型的 62.18\% 来自 316 万参数、训练至第 38 轮的主模型。该结果单列，不能与这里的 A 组相减来估计双尺度的作用。}
 \sub{双尺度模型净多通过 63 题}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -183,9 +183,9 @@ g_v=\partial_v\ell_v&=d_k-\frac{\norm e^2}{\sigma_v^2},\qquad
 \toprule
 \thd 数学对象 & 实现与核查点\\
 \midrule
-$D_j,\mu_j,M_j$ & \src{simplex/simplex/joint_scalar.py}{\op{joint\_scalar.py}} 与 \src{simplex/simplex/joint_mixed.py}{\op{joint\_mixed.py}} 的 \op{joint\_masses} 省去所有候选共有的 $-\norm q^2/(2\sigma_s^2)$。\\
+$D_j,\mu_j,M_j$ & \src{experiments/simplex/simplex/joint_scalar.py}{\op{joint\_scalar.py}} 与 \src{experiments/simplex/simplex/joint_mixed.py}{\op{joint\_mixed.py}} 的 \op{joint\_masses} 省去所有候选共有的 $-\norm q^2/(2\sigma_s^2)$。\\
 $\ell_s+\ell_v$ & \op{MixedDecoder.nll} 用对数配分函数减真实槽位得分，再加条件高斯项。\op{teacher\_forced} 实现前缀错位和掩码。\\
-$s,v$ 与解码 & \op{SplitSigmaDecoder.forward} 读出两个尺度。\src{simplex/simplex/evaluate.py}{\op{evaluate.py}} 的 \op{generate} 实现回写，\src{simplex/simplex/scoring.py}{\op{scoring.py}} 执行评分。\\
+$s,v$ 与解码 & \op{SplitSigmaDecoder.forward} 读出两个尺度。\src{experiments/simplex/simplex/evaluate.py}{\op{evaluate.py}} 的 \op{generate} 实现回写，\src{experiments/simplex/simplex/scoring.py}{\op{scoring.py}} 执行评分。\\
 \bottomrule
 \end{tabularx}}
 \newpage
@@ -215,7 +215,7 @@ C 双尺度 & 4,998 & 0.24237 & 0.16117 & 13.10 秒\\
 \textbf{第 147 题，反射点误差。}\quad 两组均选择接受反射。位置 12 要求反射点为 $(-0.88999,0.13880)$。A 的坐标误差为 0.16317，首次超出容差 0.1，最终返回点误差却只有 0.07574。C 的反射点误差为 0.01664，整链及答案均通过。
 \par\textbf{第 117 题，分支与自身数值不一致。}\quad C 先生成 $f_B=0.42260$、$f_G=1.73841$、$f_R=0.48896$。由于 $f_B\le f_R<f_G$，位置 14 应直接接受反射。C 却先扩张，随后又接受反射，答案通过但链不合法。A 在该题联合成功。题号从 1 开始，位置从 0 开始且包含输入。
 \sub{证据边界与参考资料}
-\note{项目组固定三轮的历史验证集上，333K、1M、10M 的联合成功率差分别为 $-0.24$、$+1.44$、$+1.00$ 个百分点。规模间方向不完全一致。详见\src{simplex/task4/sigma/README.md}{历史对照}和\src{report/task3-theory.md}{项目组理论草稿}。本次新增检验及反例以归档提交 \op{397a556} 为基础。}
+\note{项目组固定三轮的历史验证集上，333K、1M、10M 的联合成功率差分别为 $-0.24$、$+1.44$、$+1.00$ 个百分点。规模间方向不完全一致。详见\src{experiments/simplex/baselines/sigma/README.md}{历史对照}和\src{docs/theory.zh-CN.md}{项目组理论草稿}。本次新增检验及反例以归档提交 \op{397a556} 为基础。}
 \note{[1] Farinhas et al. \href{https://arxiv.org/abs/2108.02658}{Sparse Communication via Mixed Distributions}. ICLR, 2022.\\{}
 [2] Simon et al. \href{https://openaccess.thecvf.com/content_CVPR_2020/html/Simon_Adaptive_Subspaces_for_Few-Shot_Learning_CVPR_2020_paper.html}{Adaptive Subspaces for Few-Shot Learning}. CVPR, 2020.\\{}
 [3] Seitzer et al. \href{https://openreview.net/forum?id=aPOpXlnV1T}{On the Pitfalls of Heteroscedastic Uncertainty Estimation with Probabilistic Neural Networks}. ICLR, 2022.}

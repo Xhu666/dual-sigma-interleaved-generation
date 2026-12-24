@@ -1,5 +1,5 @@
 """Check the two decoder heads, holding query and geometry fixed. CPU only.
-Run from any working directory. --root points to the repo's outer simplex/ folder.
+Run from any working directory. --root points to the repo's experiments/simplex/ folder.
 """
 from pathlib import Path
 import argparse, json, math, sys, copy, hashlib
@@ -14,7 +14,7 @@ def checks(root,out):
     from simplex.evaluate import generate
     from simplex.runtime import setup
     setup('cpu')
-    paths=[root/'task4/shared/1m/last.pt',root/'control-3epochs/1m/last.pt']
+    paths=[root/'baselines/shared/1m/last.pt',root/'control-3epochs/1m/last.pt']
     test=root/'data/short-test.jsonl'
     with test.open(encoding='utf-8') as f:
         rows=[json.loads(x)['sequence'] for x in f]

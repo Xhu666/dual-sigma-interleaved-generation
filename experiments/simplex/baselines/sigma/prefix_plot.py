@@ -4,7 +4,7 @@ import subprocess
 from html import escape
 from pathlib import Path
 
-base=Path(__file__).resolve().parents[2] / 'work' / 'task4' / 'sigma'
+base=Path(__file__).resolve().parents[2] / 'work' / 'baselines' / 'sigma'
 data=json.loads((base/'prefix.json').read_text())['models']
 ink,muted,grid='#132F42','#4B6272','#D9E4EB'
 series=(('shared','单 σ','#A45930'),('split','双 σ','#006F83'))

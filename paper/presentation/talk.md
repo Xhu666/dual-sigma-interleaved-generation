@@ -1,4 +1,4 @@
-**English** · [简体中文](逐页讲稿.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](talk.zh-CN.md)　|　[UniSigma](../../README.md)
 
 # Mixed-object generation and dual-scale decoding in simplex search
 
@@ -12,7 +12,7 @@ A single search trace requires the model to choose an action and predict continu
 
 The model must decide what to do next and calculate specific coordinates. Can one scale serve both purposes?
 
-> [Combined report](../report.pdf), Tasks 1–4. [Project snapshot](https://github.com/Xhu666/UniSigma/tree/397a556db8a7febe79e03d2b9d8937873bc4d061)
+> [Combined report](../report.pdf). [Project snapshot](https://github.com/Xhu666/UniSigma/tree/397a556db8a7febe79e03d2b9d8937873bc4d061)
 
 ## 2. Why does the same reflection value lead to different actions? (30 s)
 
@@ -20,7 +20,7 @@ In the first iteration, the reflected value is 0.28125, better than the current 
 
 Choosing the right action requires remembering the updated numerical state.
 
-> [Tasks 1–2](../../report/report.pdf), Figure 1 on page 1 and Tables 2–3 on page 2.
+> [Simplex study](../simplex.pdf), Figure 1 on page 1 and Tables 2–3 on page 2.
 
 ## 3. One probability model for commands, scalars and coordinates (37 s)
 
@@ -38,7 +38,7 @@ The dashed orange line represents a shared scale. A is its unique global minimum
 
 This gap applies only to one step with fixed geometry.
 
-> Report p. 10, Proposition 2. [Plot](../writing/figure.py) · [Calculation](../src/counterexample.py) · [Results](../results/counterexample.json)
+> Report p. 10, Proposition 2. [Plot](../figure.py) · [Calculation](../../experiments/simplex/ablations/src/counterexample.py) · [Results](../../experiments/simplex/ablations/results/counterexample.json)
 
 ## 5. Two heads recover the original model exactly (40 s)
 
@@ -46,7 +46,7 @@ We read both scales from one hidden state. Copy A’s weights and intercept to b
 
 Now double only the copied model’s value scale. Greedy decoding chooses the largest mass and writes back the mean, so the trace stays unchanged. During training, however, the same residual now produces a quarter of the mean gradient. This separates a training effect from greedy behavior at fixed weights.
 
-> Report pp. 9 and 12. [Decoder](../../simplex/simplex/joint_mixed.py) · [Generation](../../simplex/simplex/evaluate.py) · [Checks](../results/checks.json)
+> Report pp. 9 and 12. [Decoder](../../experiments/simplex/simplex/joint_mixed.py) · [Generation](../../experiments/simplex/simplex/evaluate.py) · [Checks](../../experiments/simplex/ablations/results/checks.json)
 
 ## 6. Dual scales gained 1.26 percentage points in joint success (42 s)
 
@@ -56,7 +56,7 @@ Only A versus C isolates scale sharing. B produces numbers character by characte
 
 The main model’s 62.18% comes from 3.16M parameters and epoch 38. We report it separately.
 
-> Report pp. 7, 11 and 14. [Results](../results/summary_abc.csv) · [Pairs](../results/paired_abc.csv) · [Rounding](../results/checks_abc.json). These are the original post-selection review cases.
+> Report pp. 7, 11 and 14. [Results](../../experiments/simplex/ablations/results/summary_abc.csv) · [Pairs](../../experiments/simplex/ablations/results/paired_abc.csv) · [Rounding](../../experiments/simplex/ablations/results/checks_abc.json). These are the original post-selection review cases.
 
 ## 7. A correct answer can conceal an intermediate error (34 s)
 
@@ -64,7 +64,7 @@ In case 147, A’s reflection point was too far from the required position. C co
 
 All four final answers were correct. Checking intermediate calculations and branches reveals where each model failed.
 
-> Report p. 13. Rows 117 and 147 in [A](../outputs/A/predictions.jsonl) and [C](../outputs/C/predictions.jsonl). Cases start at one and trace positions at zero.
+> Report p. 13. Rows 117 and 147 in [A](../../experiments/simplex/ablations/outputs/A/predictions.jsonl) and [C](../../experiments/simplex/ablations/outputs/C/predictions.jsonl). Cases start at one and trace positions at zero.
 
 ## 8. One-update problems account for 62 of 63 extra successes (35 s)
 
@@ -72,4 +72,4 @@ Group problems by actual reference updates. We gained 62 one-step cases. Across 
 
 We proved that sharing can constrain a single-step fit and observed an overall gain for these checkpoints. Multi-step search remains difficult. Current evidence cannot attribute the gain to reduced gradient cancellation.
 
-> Report pp. 11, 12 and 15. [Steps](../results/steps_abc.csv) · [Paired comparison](../results/paired.json) · [Checks](../results/checks.json). One seed per group. Intervals reflect paired problem sampling.
+> Report pp. 11, 12 and 15. [Steps](../../experiments/simplex/ablations/results/steps_abc.csv) · [Paired comparison](../../experiments/simplex/ablations/results/paired.json) · [Checks](../../experiments/simplex/ablations/results/checks.json). One seed per group. Intervals reflect paired problem sampling.

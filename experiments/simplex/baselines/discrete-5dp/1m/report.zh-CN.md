@@ -1,4 +1,4 @@
-[English](report.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
+[English](report.md) · **简体中文**　|　[UniSigma](../../../../../README.zh-CN.md)
 
 # 短预算单纯形任务中，扩大模型能否提高整题正确率？
 

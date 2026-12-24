@@ -1,10 +1,10 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../README.md)
 
 # Nelder–Mead search with dual σ
 
-[Task 4](task4/) includes the shared-σ, five-decimal discrete and dual-σ checkpoints, configurations and validation records after three epochs. The [paired 1M test](../task3-4/) is archived separately.
+[The baseline archive](baselines/) includes the shared-σ, five-decimal discrete and dual-σ checkpoints, configurations and validation records after three epochs. The [paired 1M test](ablations/) is archived separately.
 
-Run commands from `simplex/`. The training data, weights and individual predictions are included. See [training histories](runs/), [early-stopping fits](scaling/) and the [fixed-budget forecasts](control-3epochs/).
+Run commands from `experiments/simplex/`. The training data, weights and individual predictions are included. See [training histories](runs/), [early-stopping fits](scaling/) and the [fixed-budget forecasts](control-3epochs/).
 
 ## Environment
 

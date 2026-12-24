@@ -17,8 +17,8 @@ import sys
 import numpy as np
 
 CHECKPOINTS = {
-    'A': 'task4/shared/1m/last.pt',
-    'B': 'task4/discrete-5dp/1m/epoch-3.pt',
+    'A': 'baselines/shared/1m/last.pt',
+    'B': 'baselines/discrete-5dp/1m/epoch-3.pt',
     'C': 'control-3epochs/1m/last.pt',
 }
 EXPECTED = {
@@ -86,9 +86,9 @@ def grouped(rows, label):
 
 def main(root, ac, out):
     root, ac, out = root.resolve(), ac.resolve(), out.resolve()
-    if (root/'simplex/simplex/evaluate_discrete.py').is_file():
-        root = root/'simplex'
-    check((root/'simplex/evaluate_discrete.py').is_file(), 'Use --root REPOSITORY or REPOSITORY/simplex')
+    if (root/'experiments/simplex/simplex/evaluate_discrete.py').is_file():
+        root = root/'experiments/simplex'
+    check((root/'simplex/evaluate_discrete.py').is_file(), 'Use --root REPOSITORY or REPOSITORY/experiments/simplex')
     test = root/'data/short-test.jsonl'
     sources = {tag: root/path for tag, path in CHECKPOINTS.items()}
     sources['test'] = test
@@ -118,7 +118,7 @@ def main(root, ac, out):
     meta = {k: load(d/'metrics.json') for k,d in folders.items()}
     cfg = {k: load((root/p).with_name('config.json')) for k,p in CHECKPOINTS.items()}
     archived = {}
-    with (root/'task4/results.csv').open(encoding='utf-8-sig', newline='') as f:
+    with (root/'baselines/results.csv').open(encoding='utf-8-sig', newline='') as f:
         for x in csv.DictReader(f):
             if x['size'] == '1m':
                 archived[{'shared':'A','discrete':'B','split':'C'}[x['model']]] = float(x['train_s'])
@@ -210,7 +210,7 @@ def main(root, ac, out):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, required=True, help='Local project checkout or outer simplex/')
+    p.add_argument('--root', type=Path, required=True, help='Local project checkout or experiments/simplex/')
     p.add_argument('--ac', type=Path, required=True, help='Results folder with A/ and C/')
     p.add_argument('--out', type=Path, default=Path(__file__).resolve().parent,
                    help='Output folder. An existing B/ is reused, otherwise B is generated.')

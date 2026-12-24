@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
 
 # 单纯形短预算实验 · 6 层 10M 模型的扩容效果
 

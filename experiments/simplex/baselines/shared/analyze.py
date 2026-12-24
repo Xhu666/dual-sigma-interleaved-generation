@@ -3,10 +3,10 @@ from pathlib import Path
 import json
 import numpy as np
 
-from task4.shared.compare import rows, describe
+from baselines.shared.compare import rows, describe
 
 base=Path(__file__).resolve().parent
-out=base.parents[1]/'work'/'task4'/'shared'
+out=base.parents[1]/'work'/'baselines'/'shared'
 out.mkdir(parents=True, exist_ok=True)
 dirs=[base/size for size in ('333k','1m','10m')]
 def read(path):

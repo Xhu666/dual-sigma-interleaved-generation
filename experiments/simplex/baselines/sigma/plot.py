@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 from html import escape
 
-here=Path(__file__).resolve().parents[2] / 'work' / 'task4' / 'sigma'
+here=Path(__file__).resolve().parents[2] / 'work' / 'baselines' / 'sigma'
 fits=json.loads((here/'scaling.json').read_text())['fits']
 families=('shared','split')
 names={'shared':'单 σ','split':'双 σ'}

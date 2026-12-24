@@ -1,12 +1,12 @@
-[English](ai_usage.md) · **简体中文**　|　[UniSigma](README.zh-CN.md)
+[English](ai_usage.md) · **简体中文**　|　[UniSigma](../README.zh-CN.md)
 
 # AI 辅助记录
 
-任务三、四的数学论证、复测、报告与答辩分工见[组员研究记录](task3-4/ai_usage.zh-CN.md)。
+尺度消融的数学论证、复测、报告与答辩分工见[组员研究记录](../experiments/simplex/ablations/ai_usage.zh-CN.md)。
 
-## 任务一和任务二
+## 模型与基准构建
 
-下表记录任务一、任务二及两项补充实验的分工。核验依据来自研究期间留存的记录。
+下表记录主实验及两项补充实验的分工。核验依据来自研究期间留存的记录。
 
 | 环节 | 人员决策与 AI 辅助 | 核验依据 |
 |---|---|---|

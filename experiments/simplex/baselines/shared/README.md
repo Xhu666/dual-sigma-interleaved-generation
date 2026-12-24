@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../../README.md)
 
 # Scaling the shared-σ model to six layers and 10M parameters
 

@@ -5,10 +5,10 @@ import json
 import numpy as np
 
 base=Path(__file__).resolve().parents[2]
-root=base/'work'/'task4'/'sigma'
+root=base/'work'/'baselines'/'sigma'
 sizes=('333k','1m','10m')
 families=('shared','split')
-paths={'shared':{s:base/'task4'/'shared'/s for s in sizes},
+paths={'shared':{s:base/'baselines'/'shared'/s for s in sizes},
        'split':{s:base/'control-3epochs'/s for s in sizes}}
 
 

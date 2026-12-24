@@ -8,7 +8,7 @@ from simplex.simplex_discrete import Decoder, encode, decode, IDS, VOCAB, pack
 from simplex.data import validation_rows
 
 out=Path(__file__).resolve().parent
-result_dir=Path(__file__).resolve().parents[3] / 'work' / 'task4' / 'discrete-5dp' / '1m'
+result_dir=Path(__file__).resolve().parents[3] / 'work' / 'baselines' / 'discrete-5dp' / '1m'
 result_dir.mkdir(parents=True,exist_ok=True)
 base=out.parent
 rows=validation_rows()

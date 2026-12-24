@@ -1,4 +1,4 @@
-**English** · [简体中文](report.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](report.zh-CN.md)　|　[UniSigma](../../../README.md)
 
 # Five-decimal, shared-σ and dual-σ models on short simplex problems
 

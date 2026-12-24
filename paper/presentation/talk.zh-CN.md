@@ -1,4 +1,4 @@
-[English](逐页讲稿.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](talk.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
 
 # 单纯形搜索中的异构生成与双尺度解码
 
@@ -12,7 +12,7 @@
 
 模型在生成一条求解链时，要决定下一步做什么，还要算出具体坐标。我们想知道，同一个尺度能否兼顾这两件事。
 
-> 依据　项目组总报告，任务一至四。项目仓库 https://github.com/Xhu666/UniSigma/tree/397a556db8a7febe79e03d2b9d8937873bc4d061
+> 依据　完整研究报告。项目仓库 https://github.com/Xhu666/UniSigma/tree/397a556db8a7febe79e03d2b9d8937873bc4d061
 
 ## 第 2 页　反射值相同，为什么下一条指令不同？（30 秒）
 
@@ -20,7 +20,7 @@
 
 因此模型必须记住已更新的数值状态，才能选对下一条指令。
 
-> 依据　项目组《任务一与任务二报告》第 1 页图 1、第 2 页表 2 和表 3。
+> 依据　项目组《单纯形研究报告》第 1 页图 1、第 2 页表 2 和表 3。
 
 ## 第 3 页　把指令、标量和坐标放进同一个概率模型（37 秒）
 
@@ -38,7 +38,7 @@
 
 这个差值只针对固定几何表示下的单步损失。
 
-> 依据　总报告第 10 页命题二。绘图与数值核验见 writing/figure.py、src/counterexample.py 和 results/counterexample.json。
+> 依据　总报告第 10 页命题二。绘图与数值核验见 [绘图代码](../figure.py)、[反例计算](../../experiments/simplex/ablations/src/counterexample.py) 和 [计算结果](../../experiments/simplex/ablations/results/counterexample.json)。
 
 ## 第 5 页　拆开两个尺度后，原模型仍可精确复现（40 秒）
 
@@ -46,7 +46,7 @@
 
 再把复制模型的数值尺度加倍。贪心解码选质量最大的槽并回写均值，因此轨迹不变。训练时同样残差对应的均值梯度却缩为四分之一。这个实验区分了训练时的作用和固定模型的贪心生成。
 
-> 依据　总报告第 9、12 页。项目代码 simplex/simplex/joint_mixed.py、evaluate.py。数值记录见 results/checks.json。
+> 依据　总报告第 9、12 页。[联合解码器](../../experiments/simplex/simplex/joint_mixed.py)与[生成流程](../../experiments/simplex/simplex/evaluate.py)。数值记录见 [尺度检验](../../experiments/simplex/ablations/results/checks.json)。
 
 ## 第 6 页　双尺度模型的联合成功率提高了 1.26 个百分点（42 秒）
 
@@ -54,9 +54,9 @@
 
 只有 A 和 C 之间改变尺度共享方式。B 把数值逐字符生成，虽然格式通常正确，却没有一条链完整通过。把参考输出按同样规则取五位小数后，全部能通过，因此只靠输出舍入解释不了这个差距。
 
-任务二主模型的 62.18% 来自约三百一十六万参数和第三十八轮，单列报告。
+主模型的 62.18% 来自约三百一十六万参数和第三十八轮，单列报告。
 
-> 依据　总报告第 7、11、14 页。results/summary_abc.csv、paired_abc.csv、checks_abc.json。此次测试集沿用原选模后复核题。
+> 依据　总报告第 7、11、14 页。[总体结果](../../experiments/simplex/ablations/results/summary_abc.csv)、[配对差异](../../experiments/simplex/ablations/results/paired_abc.csv)、[舍入检验](../../experiments/simplex/ablations/results/checks_abc.json)。此次测试集沿用原选模后复核题。
 
 ## 第 7 页　最终答案正确，中间步骤仍可能出错（34 秒）
 
@@ -64,7 +64,7 @@
 
 这两道题的四份输出，最终答案都正确。只有检查中间运算和分支条件，才能发现两个模型各自犯的错误。
 
-> 依据　总报告第 13 页。outputs/A、outputs/C 下 predictions.jsonl 的第 117 和 147 行。题号从 1 开始，轨迹位置从 0 开始。
+> 依据　总报告第 13 页。[共享尺度预测](../../experiments/simplex/ablations/outputs/A/predictions.jsonl)和[双尺度预测](../../experiments/simplex/ablations/outputs/C/predictions.jsonl)的第 117 和 147 行。题号从 1 开始，轨迹位置从 0 开始。
 
 ## 第 8 页　净增的 63 道成功题中，62 道只需更新一次（35 秒）
 
@@ -72,4 +72,4 @@
 
 我们证明了共享约束可能妨碍单步拟合，也观察到这对固定权重的总体提升。多步求解仍然困难，现有证据也不足以把提升归因于梯度抵消减少。
 
-> 依据　总报告第 11、12、15 页。results/steps_abc.csv、paired.json、checks.json。每组一个训练种子，区间仅反映同题配对抽样波动。
+> 依据　总报告第 11、12、15 页。[分步统计](../../experiments/simplex/ablations/results/steps_abc.csv)、[配对比较](../../experiments/simplex/ablations/results/paired.json)、[尺度检验](../../experiments/simplex/ablations/results/checks.json)。每组一个训练种子，区间仅反映同题配对抽样波动。

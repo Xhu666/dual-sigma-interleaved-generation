@@ -1,12 +1,12 @@
-**English** · [简体中文](答辩问答.zh-CN.md)　|　[UniSigma](../../README.md)
+**English** · [简体中文](qa.zh-CN.md)　|　[UniSigma](../../README.md)
 
-# Task 3 · Defense questions
+# Questions about dual-scale decoding
 
 **Opening.** To generate a reflection point, the model must select the 2D slot and predict both coordinates. The two objectives can push a shared scale in opposite directions. Separate scales preserve the original distributions and strictly lower loss in a hand-computable example. On 5,000 matched problems the dual-scale model gained 63 successes, 62 of them on one-update problems.
 
-## 1. What did Task 3 add to the dual-σ model in Task 2?
+## 1. How does the ablation isolate the effect of the two scales?
 
-Task 2 supplied a trainable model capable of autonomous generation. Task 3 examines the reason for splitting scales. We prove that C contains the shared model A, construct a strict improvement and check the implementation under matched budgets. Task 4 reuses A and C and adds five-decimal discrete B under the same scorer. B changes representation and length as well.
+The main model uses two scales for autonomous generation. We study what this separation changes. We prove that C contains the shared model A, construct a strict improvement and check the implementation under matched budgets. The paired evaluation reuses A and C and adds five-decimal discrete B under the same scorer. B changes representation and length as well.
 
 ## 2. Why does a discrete action depend on continuous history?
 
@@ -48,7 +48,7 @@ Copy the scale weights and intercept to both heads and keep all other parameters
 
 Training uses mean gradient $(\mu_k-y)/\sigma_v^2$. Doubling the scale at fixed residual quarters that gradient and can change learning. At inference the greedy rule still selects the largest probability and writes the mean. All 5,000 paired traces matched. Sampling uses $\mu_j+\sigma_v\xi$, so its distribution changes.
 
-## 9. Why 62.18% in Task 2 and only 4.10% for C?
+## 9. Why 62.18% for the main model and only 4.10% for C?
 
 The first figure uses 3.16M parameters and epoch 38. The scale comparison uses two 1M models at epoch three, with 100,000 training problems, seed 46, three layers, four heads, width 160, 4,695 updates and identical greedy decoding. C adds 160 weights and one intercept. Estimate the effect only from A versus C. The test cases were used for prior post-selection review.
 
@@ -64,4 +64,4 @@ Cancellation is possible. At epoch three, 10.11% of A’s 60,622 numeric targets
 
 Of 4,992 parseable outputs, 110 answered correctly. The first value at position 8 caused 4,411 first replay failures. Only eight cases passed all three initial values. Encoding and decoding true outputs at five decimals with original prefixes preserved all 5,000 joint successes. Reference output rounding alone cannot explain the result. Input rounding may still influence predictions. Length, loss and network details also differ.
 
-**Evidence.** The [report](../report.pdf) covers the example on page 10, paired outcomes and steps on 11, checks on 12, cases 117 and 147 on 13 and discrete and branch analyses on 14–15. See [counterexample](../results/counterexample.json), [pairs](../results/paired.json), [mechanisms](../results/checks.json) and [rounding](../results/checks_abc.json).
+**Evidence.** The [report](../report.pdf) covers the example on page 10, paired outcomes and steps on 11, checks on 12, cases 117 and 147 on 13 and discrete and branch analyses on 14–15. See [counterexample](../../experiments/simplex/ablations/results/counterexample.json), [pairs](../../experiments/simplex/ablations/results/paired.json), [mechanisms](../../experiments/simplex/ablations/results/checks.json) and [rounding](../../experiments/simplex/ablations/results/checks_abc.json).

@@ -44,7 +44,7 @@ def verify(root):
     return {'A_nll':a,'C_at_copy':b,'C_nll':c,'C_gradient_at_copy':g,'A_gradient_at_optimum':h,'C_gradient_at_optimum':hc,'max_abs_error':max(errors)}
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('--root',type=Path,help="path to outer simplex/ for verification with PyTorch")
+    ap.add_argument('--root',type=Path,help="path to experiments/simplex/ for verification with PyTorch")
     ap.add_argument('--out',type=Path)
     args=ap.parse_args()
     r={'analytic':exact()}

@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[UniSigma](../../../../README.md)
 
 # Shared and dual σ on short simplex problems
 

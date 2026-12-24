@@ -1,4 +1,4 @@
-**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../../../../README.md)
+**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../../../../../README.md)
 
 # Protocol · 1M five-decimal discrete baseline
 

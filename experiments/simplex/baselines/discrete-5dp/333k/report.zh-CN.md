@@ -1,4 +1,4 @@
-[English](report.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
+[English](report.md) · **简体中文**　|　[UniSigma](../../../../../README.zh-CN.md)
 
 # 五位小数全离散基线与联合仿射模型的配对比较
 

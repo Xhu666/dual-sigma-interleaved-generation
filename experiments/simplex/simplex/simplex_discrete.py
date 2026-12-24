@@ -134,7 +134,7 @@ def pack(group, device):
 
 def train(size, device, output):
     base = Path(__file__).resolve().parents[1]
-    cfg = json.loads((base / "task4" / "discrete-5dp" / size / "config.json").read_text())
+    cfg = json.loads((base / "baselines" / "discrete-5dp" / size / "config.json").read_text())
     width, inner = cfg["width"], cfg["ff_width"]
     cfg["device"] = device
     setup(device)

@@ -3,7 +3,7 @@ import json, math, subprocess
 from pathlib import Path
 from html import escape
 
-here=Path(__file__).resolve().parents[2] / 'work' / 'task4' / 'shared'
+here=Path(__file__).resolve().parents[2] / 'work' / 'baselines' / 'shared'
 data=json.loads((here/'scaling.json').read_text())
 x=data['log10_params_in_millions']
 ink='#142E42'

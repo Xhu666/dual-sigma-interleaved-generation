@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
 
 # 三档双 σ 模型
 

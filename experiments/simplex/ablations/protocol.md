@@ -1,6 +1,6 @@
-**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../README.md)
+**English** · [简体中文](protocol.zh-CN.md)　|　[UniSigma](../../../README.md)
 
-# Task 3 · Protocol for additional comparisons
+# Protocol for additional comparisons
 
 Written after reviewing the three-epoch validation results and before the new tests. This is an internal analysis plan, without external registration.
 

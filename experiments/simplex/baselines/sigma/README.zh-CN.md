@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　|　[UniSigma](../../../README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[UniSigma](../../../../README.zh-CN.md)
 
 # 单纯形短预算实验中的单 σ 与双 σ
 

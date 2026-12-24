@@ -1,12 +1,12 @@
-**English** · [简体中文](ai_usage.zh-CN.md)　|　[UniSigma](README.md)
+**English** · [简体中文](ai_usage.zh-CN.md)　|　[UniSigma](../README.md)
 
 # AI assistance record
 
-See the [team record](task3-4/ai_usage.md) for the derivations, evaluations, report and defense in Tasks 3–4.
+See the [team record](../experiments/simplex/ablations/ai_usage.md) for the derivations, evaluations and writing for the scale ablation.
 
-## Tasks 1 and 2
+## Model and benchmark development
 
-This account covers the first two tasks and both supplementary studies. The evidence comes from records retained during the research.
+This account covers the model and benchmark and both supplementary studies. The evidence comes from records retained during the research.
 
 | Stage | Team decisions and AI assistance | Evidence |
 | --- | --- | --- |
